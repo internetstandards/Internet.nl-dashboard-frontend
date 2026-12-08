@@ -603,6 +603,73 @@
 		}
 	},
 	"domain": {
+		"batch": {
+			"cancel": "",
+			"cancelled": "",
+			"checkCorrections": "",
+			"chooseFile": "",
+			"clearFilter": "",
+			"clearRow": "",
+			"close": "",
+			"confirm": "",
+			"confirmOverwrite": "",
+			"continues": "",
+			"correct": "",
+			"correctList": "",
+			"correctRow": "",
+			"domains": "",
+			"dropzoneBrowse": "",
+			"dropzoneFormats": "",
+			"dropzoneTitle": "",
+			"duplicates": "",
+			"existing": "",
+			"filter": "",
+			"filterMatches": "",
+			"filterPlaceholder": "",
+			"finished": "",
+			"input": "",
+			"limit": "",
+			"list": "",
+			"merge": "",
+			"next": "",
+			"overwriteEnabled": "",
+			"overwriteHelp": "",
+			"overwriteLabel": "",
+			"overwritePrompt": "",
+			"pending": "",
+			"prepared": "",
+			"previous": "",
+			"progress": "",
+			"reason": "",
+			"recent": "",
+			"refresh": "",
+			"refreshImports": "",
+			"rejected": "",
+			"replaced": "",
+			"retry": "",
+			"retryUpload": "",
+			"row": "",
+			"savingReplacement": "",
+			"spreadsheetHelp": "",
+			"stage": {
+				"addition": "",
+				"validation": ""
+			},
+			"status": {
+				"cancelled": "",
+				"completed": "",
+				"failed": "",
+				"queued": "",
+				"review": "",
+				"running": ""
+			},
+			"uploading": "",
+			"valid": "",
+			"validate": "",
+			"viewList": "",
+			"viewLists": "",
+			"waiting": ""
+		},
 		"discover-subdomains": {
 			"add_domains_valid_urls_added": "Nye domæner er blevet behandlet, se statusrapporten for detaljer.",
 			"add_subdomains_button": "Tilføj {0} valgte underdomæner",
@@ -930,6 +997,9 @@
 		"category_mail_starttls_dane": {
 			"title": "DANE"
 		},
+		"category_mail_starttls_post_quantum": {
+			"title": "Post-kvant"
+		},
 		"category_mail_starttls_tls": {
 			"title": "TLS"
 		},
@@ -965,6 +1035,9 @@
 		},
 		"category_web_tls_http": {
 			"title": "HTTP"
+		},
+		"category_web_tls_post_quantum": {
+			"title": "Post-kvant"
 		},
 		"category_web_tls_tls": {
 			"title": "TLS"
@@ -1602,6 +1675,9 @@
 			},
 			"title": "Hash-funktion til nøgleudveksling"
 		},
+		"internet_nl_mail_starttls_tls_pqkexsupport": {
+			"title": "Kvantesikker nøgleudveksling"
+		},
 		"internet_nl_mail_starttls_tls_secreneg": {
 			"explanation": "<p>Vi tjekker, om dine mailservere (MX) understøtter sikker genforhandling. </p><p>Ældre versioner af TLS (før TLS 1.3) giver mulighed for at fremtvinge et nyt handshake. Denne såkaldte genforhandling var usikker i sit oprindelige design. Standarden blev repareret, og en mere sikker genforhandlingsmekanisme blev tilføjet. Den gamle version er siden blevet kaldt usikker genforhandling og bør deaktiveres.</p><p>Se <a href=\"https://english.ncsc.nl/publications/publications/2021/january/19/it-security-guidelines-for-transport-layer-security-2.1\">'IT Security Guidelines for Transport Layer Security (TLS) v2.1'</a> fra NCSC-NL, guideline B8-1 og tabel 12 (på engelsk).</p><hr /><p><strong>Usikker genforhandling</strong></p><ul><li>God: Fra (eller N/A for TLS 1.3)</li><li>Utilstrækkelig: Til</li></ul>",
 			"rating": {
@@ -2025,6 +2101,9 @@
 				"web_server_ip_address": ""
 			},
 			"title": "OCSP-hæftning"
+		},
+		"internet_nl_web_https_tls_pqkexsupport": {
+			"title": "Kvantesikker nøgleudveksling"
 		},
 		"internet_nl_web_https_tls_secreneg": {
 			"explanation": "<p>Vi tjekker, om din webserver understøtter sikker genforhandling. </p><p>Ældre versioner af TLS (før TLS 1.3) giver mulighed for at fremtvinge et nyt handshake. Denne såkaldte genforhandling var usikker i sit oprindelige design. Standarden blev repareret, og en mere sikker genforhandlingsmekanisme blev tilføjet. Den gamle version er siden blevet kaldt usikker genforhandling og bør deaktiveres.</p><p>Se <a href=\"https://english.ncsc.nl/publications/publications/2021/january/19/it-security-guidelines-for-transport-layer-security-2.1\">'IT Security Guidelines for Transport Layer Security (TLS) v2.1'</a> fra NCSC-NL, guideline B8-1 og tabel 12 (på engelsk).</p><hr /><p><strong>Usikker genforhandling</strong></p><ul><li>God: Fra (eller N/A for TLS 1.3)</li><li>Utilstrækkelig: Til</li></ul>",

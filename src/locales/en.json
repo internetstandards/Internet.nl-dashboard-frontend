@@ -603,6 +603,74 @@
 		}
 	},
 	"domain": {
+		"batch": {
+			"cancel": "Cancel import",
+			"cancelled": "Import cancelled. {0} domains were added before cancellation.",
+			"checkCorrections": "Check corrections",
+			"chooseFile": "Choose or drop a spreadsheet here",
+			"clearFilter": "Clear filter",
+			"clearRow": "Clear domain on row {0}",
+			"close": "Close",
+			"confirm": "Resolve and add valid domains",
+			"confirmOverwrite": "Confirm overwrite and process",
+			"continues": "Processing continues if you close this window. Find this import under Recent domain imports.",
+			"correct": "Correct the rejected input below. Leave an entry empty to remove it.",
+			"correctList": "Correct list name on row {0}",
+			"correctRow": "Correct domain on row {0}",
+			"domains": "Domain import",
+			"dropzoneBrowse": "or click to choose a file. Upload and validation start immediately.",
+			"dropzoneFormats": "CSV, XLS, XLSX and ODS",
+			"dropzoneTitle": "Drop a spreadsheet here",
+			"duplicates": "{0} duplicate entries skipped",
+			"existing": "{0} domains already in the list",
+			"filter": "Filter rejected domains",
+			"filterMatches": "{0} of {1} rejected domains match your filter.",
+			"filterPlaceholder": "Search by domain, list, row or reason",
+			"finished": "{0} domain has been added. | {0} domains have been added.",
+			"input": "Domain",
+			"limit": "List “{0}”: {1} new domains could exceed the available {2} places. Up to {3} domains may be skipped. Only resolvable new domains use places; domains are added in the supplied order.",
+			"list": "List",
+			"merge": "New domains and tags will be added to this list. Existing domains are counted separately.",
+			"next": "Next",
+			"overwriteEnabled": "Overwrite enabled. Confirm below to replace the current list.",
+			"overwriteHelp": "The spreadsheet will replace all domains and tags in this list. The current list stays intact until processing succeeds. Turn the switch off to add domains instead.",
+			"overwriteLabel": "Overwrite current list",
+			"overwritePrompt": "Type “{0}” to enable overwriting:",
+			"pending": "Pending domain imports",
+			"prepared": "{0} domains ready for replacement",
+			"previous": "Previous",
+			"progress": "Domain processing progress",
+			"reason": "Reason",
+			"recent": "Recent domain imports",
+			"refresh": "Refresh progress",
+			"refreshImports": "Refresh imports",
+			"rejected": "{0} rejected domain | {0} rejected domains",
+			"replaced": "List replaced with {0} domains.",
+			"retry": "Resume processing",
+			"retryUpload": "Retry upload",
+			"row": "Row",
+			"savingReplacement": "Saving domains…",
+			"spreadsheetHelp": "Use the sample spreadsheet headers: Category / List, Domain and Tags. Upload a file to check its contents, correct rejected rows, and review list limits before adding domains.",
+			"stalled": "This import has made no recent progress. You can resume processing.",
+			"stage": {
+				"addition": "Resolving and adding domains",
+				"validation": "Checking input"
+			},
+			"status": {
+				"cancelled": "Cancelled",
+				"completed": "Completed",
+				"failed": "Stopped",
+				"queued": "Waiting to start",
+				"review": "Ready for review",
+				"running": "Processing"
+			},
+			"uploading": "Sending input",
+			"valid": "{0} new valid domain | {0} new valid domains",
+			"validate": "Check domains",
+			"viewList": "Open list: {0}",
+			"viewLists": "Open imported lists",
+			"waiting": "Waiting for processing"
+		},
 		"discover-subdomains": {
 			"add_domains_valid_urls_added": "New domains have processed, see the status report for details.",
 			"add_subdomains_button": "Add {0} selected subdomains",
@@ -723,7 +791,7 @@
 				"microsoft_office_excel": "Excel Spreadsheet (Microsoft Office)",
 				"ok": "Overwrite domains",
 				"open_document_spreadsheet": "Open Document Spreadsheet (Libre Office)",
-				"title": "Upload domains (overwrite)",
+				"title": "Upload domains",
 				"too_many_domains": "The amount of domains in this list exceeds the total amount of domains allowed in a list.",
 				"warning": "Warning: Uploading a spreadsheet of domains will overwrite all domains in this list. This cannot be undone. Make you have downloaded a copy of this list in advance. A copy can be made with the 'Download domains' button on the domain list."
 			}
@@ -930,6 +998,9 @@
 		"category_mail_starttls_dane": {
 			"title": "DANE"
 		},
+		"category_mail_starttls_post_quantum": {
+			"title": "Post-Quantum"
+		},
 		"category_mail_starttls_tls": {
 			"title": "TLS"
 		},
@@ -965,6 +1036,9 @@
 		},
 		"category_web_tls_http": {
 			"title": "HTTP"
+		},
+		"category_web_tls_post_quantum": {
+			"title": "Post-Quantum"
 		},
 		"category_web_tls_tls": {
 			"title": "TLS"
@@ -1602,6 +1676,9 @@
 			},
 			"title": "Hash function for key exchange"
 		},
+		"internet_nl_mail_starttls_tls_pqkexsupport": {
+			"title": "Quantum-safe key exchange"
+		},
 		"internet_nl_mail_starttls_tls_secreneg": {
 			"explanation": "<p>We check if your mail servers (MX) support secure renegotiation. </p><p>Older versions of TLS (prior to TLS 1.3) allow forcing a new handshake. This so-called renegotiation was insecure in its original design. The standard was repaired and a safer renegotiation mechanism was added. The old version is since called insecure renegotiation and should be disabled.</p><p>See <a href=\"https://www.ncsc.nl/en/transport-layer-security/ICT-beveiligingsrichtlijnen-voor-TLS\">'Transport Layer Security (TLS), Security guidelines version 2025-05'</a> from NCSC-NL, paragraph 3.4.2.</p><hr /><p><strong>Security level of insecure renegotiation</strong></p><ul><li>Good: N/A (TLS 1.3)</li><li>Good: No insecure renegotiation (TLS 1.2)</li><li>Insufficient: Insecure renegotiation (TLS 1.2)</li></ul>",
 			"rating": {
@@ -2025,6 +2102,9 @@
 				"web_server_ip_address": "Web server IP address"
 			},
 			"title": "OCSP stapling"
+		},
+		"internet_nl_web_https_tls_pqkexsupport": {
+			"title": "Quantum-safe key exchange"
 		},
 		"internet_nl_web_https_tls_secreneg": {
 			"explanation": "<p>We check if your web server supports secure renegotiation. </p><p>Older versions of TLS (prior to TLS 1.3) allow forcing a new handshake. This so-called renegotiation was insecure in its original design. The standard was repaired and a safer renegotiation mechanism was added. The old version is since called insecure renegotiation and should be disabled.</p><p>See <a href=\"https://www.ncsc.nl/en/transport-layer-security/ICT-beveiligingsrichtlijnen-voor-TLS\">'Transport Layer Security (TLS), Security guidelines version 2025-05'</a> from NCSC-NL, paragraph 3.4.2.</p><hr /><p><strong>Security level of insecure renegotiation</strong></p><ul><li>Good: N/A (TLS 1.3)</li><li>Good: No insecure renegotiation (TLS 1.2)</li><li>Insufficient: Insecure renegotiation (TLS 1.2)</li></ul>",

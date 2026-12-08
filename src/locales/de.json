@@ -603,6 +603,73 @@
 		}
 	},
 	"domain": {
+		"batch": {
+			"cancel": "",
+			"cancelled": "",
+			"checkCorrections": "",
+			"chooseFile": "",
+			"clearFilter": "",
+			"clearRow": "",
+			"close": "",
+			"confirm": "",
+			"confirmOverwrite": "",
+			"continues": "",
+			"correct": "",
+			"correctList": "",
+			"correctRow": "",
+			"domains": "",
+			"dropzoneBrowse": "",
+			"dropzoneFormats": "",
+			"dropzoneTitle": "",
+			"duplicates": "",
+			"existing": "",
+			"filter": "",
+			"filterMatches": "",
+			"filterPlaceholder": "",
+			"finished": "",
+			"input": "",
+			"limit": "",
+			"list": "",
+			"merge": "",
+			"next": "",
+			"overwriteEnabled": "",
+			"overwriteHelp": "",
+			"overwriteLabel": "",
+			"overwritePrompt": "",
+			"pending": "",
+			"prepared": "",
+			"previous": "",
+			"progress": "",
+			"reason": "",
+			"recent": "",
+			"refresh": "",
+			"refreshImports": "",
+			"rejected": "",
+			"replaced": "",
+			"retry": "",
+			"retryUpload": "",
+			"row": "",
+			"savingReplacement": "",
+			"spreadsheetHelp": "",
+			"stage": {
+				"addition": "",
+				"validation": ""
+			},
+			"status": {
+				"cancelled": "",
+				"completed": "",
+				"failed": "",
+				"queued": "",
+				"review": "",
+				"running": ""
+			},
+			"uploading": "",
+			"valid": "",
+			"validate": "",
+			"viewList": "",
+			"viewLists": "",
+			"waiting": ""
+		},
 		"discover-subdomains": {
 			"add_domains_valid_urls_added": "Neue Domains wurden bearbeitet, Einzelheiten finden Sie im Statusbericht.",
 			"add_subdomains_button": "Füge {0} ausgewählte Subdomains hinzu",
@@ -930,6 +997,9 @@
 		"category_mail_starttls_dane": {
 			"title": "DANE"
 		},
+		"category_mail_starttls_post_quantum": {
+			"title": "Post-Quantum"
+		},
 		"category_mail_starttls_tls": {
 			"title": "TLS"
 		},
@@ -965,6 +1035,9 @@
 		},
 		"category_web_tls_http": {
 			"title": "HTTP"
+		},
+		"category_web_tls_post_quantum": {
+			"title": "Post-Quantum"
 		},
 		"category_web_tls_tls": {
 			"title": "TLS"
@@ -1602,6 +1675,9 @@
 			},
 			"title": "Hash-Funktion für den Schlüsselaustausch"
 		},
+		"internet_nl_mail_starttls_tls_pqkexsupport": {
+			"title": "Quantum-sichere Schlüsselübertragung"
+		},
 		"internet_nl_mail_starttls_tls_secreneg": {
 			"explanation": "<p>Wir prüfen, ob Ihre Mailserver (MX) eine sichere Neuaushandlung unterstützen. </p><p>Ältere Versionen von TLS (vor TLS 1.3) erlauben es, einen neuen Handshake zu erzwingen. Dieses so genannte Renegotiation war in seinem ursprünglichen Design unsicher. Der Standard wurde überarbeitet und ein sicherer Mechanismus für die Neuaushandlung wurde hinzugefügt. Die alte Version wird seitdem als unsichere Neuaushandlung bezeichnet und sollte deaktiviert werden.</p><p>Siehe <a href=\"https://english.ncsc.nl/publications/publications/2021/january/19/it-security-guidelines-for-transport-layer-security-2.1\">'IT Security Guidelines for Transport Layer Security (TLS) v2.1'</a> von NCSC-NL, Richtlinie B8-1 und Tabelle 12 (in Englisch).</p><hr /><p><strong>Unsichere Neuaushandlung</strong></p><ul><li>Gut: Aus (oder N/A für TLS 1.3)</li><li>Unzureichend: Ein</li></ul>",
 			"rating": {
@@ -2025,6 +2101,9 @@
 				"web_server_ip_address": ""
 			},
 			"title": "OCSP-Heftung"
+		},
+		"internet_nl_web_https_tls_pqkexsupport": {
+			"title": "Quantum-sichere Schlüsselübertragung"
 		},
 		"internet_nl_web_https_tls_secreneg": {
 			"explanation": "<p>Wir prüfen, ob Ihr Webserver die sichere Neuaushandlung unterstützt. </p><p>Ältere Versionen von TLS (vor TLS 1.3) erlauben es, einen neuen Handshake zu erzwingen. Diese so genannte Neuaushandlung war in ihrer ursprünglichen Form unsicher. Der Standard wurde überarbeitet und ein sicherer Mechanismus für die Neuverhandlung wurde hinzugefügt. Die alte Version wird seitdem als unsichere Neuaushandlung bezeichnet und sollte deaktiviert werden.</p><p>Siehe <a href=\"https://english.ncsc.nl/publications/publications/2021/january/19/it-security-guidelines-for-transport-layer-security-2.1\">'IT Security Guidelines for Transport Layer Security (TLS) v2.1'</a> von NCSC-NL, Richtlinie B8-1 und Tabelle 12 (in Englisch).</p><hr /><p><strong>Unsichere Neuaushandlung</strong></p><ul><li>Gut: Aus (oder N/A für TLS 1.3)</li><li>Unzureichend: Ein</li></ul>",

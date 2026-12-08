@@ -90,6 +90,7 @@ export default {
         internet_nl_web_https_tls_keyexchangehash: {visible: true},
         internet_nl_web_https_tls_ocsp: {visible: true},
         internet_nl_web_https_tls_extendedmastersecret: {visible: true},
+        internet_nl_web_https_tls_pqkexsupport: {visible: true},
         internet_nl_web_https_tls_caa: {visible: true},
         internet_nl_web_https_tls_0rtt: {visible: true},
         internet_nl_web_https_tls_cipherorder: {visible: true},
@@ -161,6 +162,7 @@ export default {
         internet_nl_mail_starttls_tls_keyexchangehash: {visible: true},
         internet_nl_mail_starttls_tls_0rtt: {visible: true},
         internet_nl_mail_starttls_tls_extendedmastersecret: {visible: true},
+        internet_nl_mail_starttls_tls_pqkexsupport: {visible: true},
         internet_nl_mail_starttls_tls_caa: {visible: true},
         internet_nl_web_legacy_tls_1_3: {visible: true},
         internet_nl_mail_legacy_mail_sending_domain: {visible: false},
@@ -188,12 +190,12 @@ export default {
 
       http.get(`/api/v1/settings/account/report`).then(settings => {
         const data = settings.data;
-        if (!this.isEmptyObject(data.data)) {
+        if (!this.isEmptyObject(data)) {
           // Get all possible issue fields before overwriting them with whatever is stored.
           const all_possible_fields = Object.keys(default_metric_visibility);
 
           // now overwrite with the custom settings
-          const issue_filters = data.data;
+          const issue_filters = data;
 
           // upgrade the saved issue filters with all fields we know. In case of missing fields, those will
           // be added with a default value (invisible).
@@ -303,7 +305,9 @@ export default {
           "internet_nl_web_https_tls_caa",
           "internet_nl_mail_starttls_tls_caa",
           "internet_nl_mail_starttls_tls_extendedmastersecret",
-          "internet_nl_web_https_tls_extendedmastersecret"
+          "internet_nl_mail_starttls_tls_pqkexsupport",
+          "internet_nl_web_https_tls_extendedmastersecret",
+          "internet_nl_web_https_tls_pqkexsupport",
         ].includes(field_name)) {
           issue_filters[field_name] = {
             visible: true,
@@ -430,6 +434,14 @@ export default {
                     {name: 'internet_nl_web_https_tls_0rtt'},
                     {name: 'internet_nl_web_https_tls_ocsp'},
                     {name: 'internet_nl_web_https_tls_extendedmastersecret'},
+                  ],
+                },
+                {
+                  name: 'Post-Quantum',
+                  key: 'category_web_tls_post_quantum',
+                  label: this.$i18n.t("metric.category_web_tls_post_quantum.title"),
+                  fields: [
+                    {name: 'internet_nl_web_https_tls_pqkexsupport'},
                   ],
                 },
                 {
@@ -722,7 +734,14 @@ export default {
                     {name: 'internet_nl_mail_starttls_tls_0rtt'},
                     {name: 'internet_nl_mail_starttls_tls_extendedmastersecret'},
                   ],
-
+                },
+                {
+                  name: 'Post-Quantum',
+                  key: 'category_mail_starttls_post_quantum',
+                  label: this.$i18n.t("metric.category_mail_starttls_post_quantum.title"),
+                  fields: [
+                    {name: 'internet_nl_mail_starttls_tls_pqkexsupport'},
+                  ],
                 },
                 {
                   name: 'Certificate',
