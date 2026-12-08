@@ -90,7 +90,7 @@ const authStore = allauthStore()
 
 authStore.bootstrap().catch(error => {
   console.error('Unable to bootstrap allauth configuration/session.', error)
-}).then(() => {
+}).then(async () => {
   router.beforeEach((to, from, next) => {
     if (to.fullPath.startsWith('/#')) {
       window.location = to.fullPath.substring(2)
@@ -131,6 +131,11 @@ authStore.bootstrap().catch(error => {
 
     next({name: 'login'})
   })
+
+  if (__TRANSLATION_EDITOR__) {
+    const {setupPageTranslationKeyCollector} = await import('./dev/translationKeyCollector')
+    setupPageTranslationKeyCollector(i18n.global, router)
+  }
 
   app.use(router)
   installAuthChangeRedirector(router)

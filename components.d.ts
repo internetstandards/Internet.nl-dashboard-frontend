@@ -183,6 +183,7 @@ declare module 'vue' {
     SwitchAccount: typeof import('./src/components/admin/SwitchAccount.vue')['default']
     Tag: typeof import('./src/components/domains/domain/tag.vue')['default']
     Timeline: typeof import('./src/components/charts/timeline.vue')['default']
+    TranslationKeyPanel: typeof import('./src/components/dev/TranslationKeyPanel.vue')['default']
     Unsubscribe: typeof import('./src/components/mail/Unsubscribe.vue')['default']
     UploadModal: typeof import('./src/components/domains/list/UploadModal.vue')['default']
     UrlList: typeof import('./src/components/domains/UrlList.vue')['default']

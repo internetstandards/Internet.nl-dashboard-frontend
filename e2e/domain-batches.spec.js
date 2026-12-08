@@ -103,6 +103,37 @@ test('drop instantly uploads the example XLSX without a submit click and recover
   await page.screenshot({path: info.outputPath('history-completed.png'), fullPage: true})
 })
 
+test('list modal translation keys stay keyboard-accessible while adding domains', async ({page}) => {
+  await openList(page)
+  await page.getByRole('button', {name: /Free text/}).click()
+  const modal = page.locator('.modal.show').filter({has: page.getByRole('heading', {name: /Add domains/})})
+  const domains = modal.getByLabel('Add domains in the text field below')
+  await domains.fill('example.nl')
+
+  await page.getByRole('button', {name: /i18n keys/i}).click()
+  const filter = page.getByRole('searchbox', {name: 'Filter translation keys and values'})
+  await expect(filter).toBeFocused()
+  const key = 'domain.list.add-domains.domains_label'
+  await page.keyboard.type(key)
+  await expect(filter).toHaveValue(key)
+  await page.getByTitle(`Edit ${key}`).click()
+
+  const editor = page.getByRole('dialog', {name: 'Edit translations'})
+  const translation = editor.getByRole('textbox', {name: `en translation for ${key}`, exact: true})
+  await translation.click()
+  await expect(translation).toBeFocused()
+  const lastTranslation = editor.getByRole('textbox').last()
+  await lastTranslation.focus()
+  await expect(lastTranslation).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(lastTranslation).not.toBeFocused()
+  await translation.focus()
+  await page.keyboard.press('Escape')
+  await expect(editor).toHaveCount(0)
+  await expect(domains).toHaveValue('example.nl')
+  await expect(filter).toHaveValue(key)
+})
+
 test('list uploads a dropped spreadsheet through the list modal and retains existing domains', async ({page}) => {
   await openList(page)
   const list = (await (await page.request.get('/api/v1/urllists')).json()).lists.find(list => list.name === 'Browser uploads')

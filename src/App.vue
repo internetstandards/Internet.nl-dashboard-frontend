@@ -62,8 +62,17 @@
       </div>
     </footer>
   </div>
+  <TranslationKeyPanel v-if="TranslationKeyPanel"/>
   </b-app>
 </template>
+
+<script setup>
+import {defineAsyncComponent} from 'vue'
+
+const TranslationKeyPanel = __TRANSLATION_EDITOR__
+  ? defineAsyncComponent(() => import('./components/dev/TranslationKeyPanel.vue'))
+  : null
+</script>
 
 <script>
 import {dashboardStore} from '@/dashboardStore'
