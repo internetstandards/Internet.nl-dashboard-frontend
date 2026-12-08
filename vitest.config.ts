@@ -7,7 +7,13 @@ export default mergeConfig(
   defineConfig({
     test: {
       environment: 'jsdom',
-      exclude: [...configDefaults.exclude, 'e2e/**', 'src/components/allauth-react/**'],
+      exclude: [
+        ...configDefaults.exclude,
+        '**/.direnv/**',
+        '**/.cache/**',
+        'e2e/**',
+        'src/components/allauth-react/**',
+      ],
       root: fileURLToPath(new URL('./', import.meta.url)),
     },
   }),

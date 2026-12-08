@@ -1,5 +1,7 @@
 docker_image_name = internetstandards/dashboard-static
 
+.PHONY: run run-internetnl run-acc-internetnl
+
 all: lint audit test
 
 setup: node_modules/.modules.yaml
@@ -11,13 +13,25 @@ audit:
 	pnpm audit
 
 test:
-	# TODO
+	pnpm run test:unit --run
+
+setup-e2e: setup
+	pnpm run setup:e2e
+
+test-e2e:
+	pnpm run test:e2e
 
 node_modules/.modules.yaml: package.json pnpm-lock.yaml
 	pnpm install --frozen-lockfile
 
 run: setup
 	pnpm run dev --host 0.0.0.0
+
+run-internetnl: setup
+	VITE_VUE_APP_DJANGO_PATH= DASHBOARD_BACKEND_PROXY=https://dashboard.internet.nl pnpm run dev --host localhost --strictPort
+
+run-acc-internetnl: setup
+	VITE_VUE_APP_DJANGO_PATH= DASHBOARD_BACKEND_PROXY=https://acc.dashboard.internet.nl pnpm run dev --host localhost --strictPort
 
 # This option takes the env.deploy file and applies it during build.
 build: setup

@@ -1,0 +1,694 @@
+[
+  {
+    "name": "web",
+    "fields": [],
+    "label": "metric.web.title",
+    "categories": [
+      {
+        "name": "ipv6",
+        "label": "metric.internet_nl_web_ipv6.title",
+        "key": "internet_nl_web_ipv6",
+        "fields": [
+          {
+            "name": "internet_nl_web_ipv6"
+          }
+        ],
+        "categories": [
+          {
+            "name": "Name servers",
+            "key": "category_web_ipv6_name_server",
+            "label": "metric.category_web_ipv6_name_server.title",
+            "fields": [
+              {
+                "name": "internet_nl_web_ipv6_ns_address"
+              },
+              {
+                "name": "internet_nl_web_ipv6_ns_reach"
+              }
+            ]
+          },
+          {
+            "name": "Web server",
+            "key": "category_web_ipv6_web_server",
+            "label": "metric.category_web_ipv6_web_server.title",
+            "fields": [
+              {
+                "name": "internet_nl_web_ipv6_ws_address"
+              },
+              {
+                "name": "internet_nl_web_ipv6_ws_reach"
+              },
+              {
+                "name": "internet_nl_web_ipv6_ws_similar"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "dnssec",
+        "label": "metric.internet_nl_web_dnssec.title",
+        "key": "internet_nl_web_dnssec",
+        "fields": [
+          {
+            "name": "internet_nl_web_dnssec"
+          }
+        ],
+        "categories": [
+          {
+            "name": "DNSSEC",
+            "key": "category_web_dnssec_dnssec",
+            "label": "metric.category_web_dnssec_dnssec.title",
+            "fields": [
+              {
+                "name": "internet_nl_web_dnssec_exist"
+              },
+              {
+                "name": "internet_nl_web_dnssec_valid"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "tls",
+        "label": "metric.internet_nl_web_tls.title",
+        "key": "internet_nl_web_tls",
+        "fields": [
+          {
+            "name": "internet_nl_web_tls"
+          }
+        ],
+        "categories": [
+          {
+            "name": "HTTP",
+            "key": "category_web_tls_http",
+            "label": "metric.category_web_tls_http.title",
+            "fields": [
+              {
+                "name": "internet_nl_web_https_http_available"
+              },
+              {
+                "name": "internet_nl_web_https_http_redirect"
+              },
+              {
+                "name": "internet_nl_web_https_http_compress"
+              },
+              {
+                "name": "internet_nl_web_https_http_hsts"
+              }
+            ]
+          },
+          {
+            "name": "TLS",
+            "key": "category_web_tls_tls",
+            "label": "metric.category_web_tls_tls.title",
+            "fields": [
+              {
+                "name": "internet_nl_web_https_tls_version"
+              },
+              {
+                "name": "internet_nl_web_https_tls_ciphers"
+              },
+              {
+                "name": "internet_nl_web_https_tls_cipherorder"
+              },
+              {
+                "name": "internet_nl_web_https_tls_keyexchange"
+              },
+              {
+                "name": "internet_nl_web_https_tls_keyexchangehash"
+              },
+              {
+                "name": "internet_nl_web_https_tls_compress"
+              },
+              {
+                "name": "internet_nl_web_https_tls_secreneg"
+              },
+              {
+                "name": "internet_nl_web_https_tls_clientreneg"
+              },
+              {
+                "name": "internet_nl_web_https_tls_0rtt"
+              },
+              {
+                "name": "internet_nl_web_https_tls_ocsp"
+              },
+              {
+                "name": "internet_nl_web_https_tls_extendedmastersecret"
+              },
+              {
+                "name": "internet_nl_web_https_tls_pqkexsupport"
+              }
+            ]
+          },
+          {
+            "name": "Certificate",
+            "key": "category_web_tls_certificate",
+            "label": "metric.category_web_tls_certificate.title",
+            "fields": [
+              {
+                "name": "internet_nl_web_https_cert_chain"
+              },
+              {
+                "name": "internet_nl_web_https_cert_pubkey"
+              },
+              {
+                "name": "internet_nl_web_https_cert_sig"
+              },
+              {
+                "name": "internet_nl_web_https_cert_domain"
+              },
+              {
+                "name": "internet_nl_web_https_tls_caa"
+              }
+            ]
+          },
+          {
+            "name": "DANE",
+            "key": "category_web_tls_dane",
+            "label": "metric.category_web_tls_dane.title",
+            "fields": [
+              {
+                "name": "internet_nl_web_https_dane_exist"
+              },
+              {
+                "name": "internet_nl_web_https_dane_valid"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "security_options",
+        "label": "metric.internet_nl_web_appsecpriv.title",
+        "key": "internet_nl_web_appsecpriv",
+        "fields": [
+          {
+            "name": "internet_nl_web_appsecpriv"
+          }
+        ],
+        "categories": [
+          {
+            "name": "HTTP security headers",
+            "key": "category_web_security_options_appsecpriv",
+            "label": "metric.category_web_security_options_appsecpriv.title",
+            "fields": [
+              {
+                "name": "internet_nl_web_appsecpriv_x_frame_options"
+              },
+              {
+                "name": "internet_nl_web_appsecpriv_x_content_type_options"
+              },
+              {
+                "name": "internet_nl_web_appsecpriv_csp"
+              },
+              {
+                "name": "internet_nl_web_appsecpriv_referrer_policy"
+              }
+            ]
+          },
+          {
+            "name": "Other options",
+            "key": "category_web_security_options_other",
+            "label": "metric.category_web_security_options_other.title",
+            "fields": [
+              {
+                "name": "internet_nl_web_appsecpriv_securitytxt"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "rpki",
+        "label": "metric.internet_nl_web_rpki.title",
+        "key": "internet_nl_web_rpki",
+        "fields": [
+          {
+            "name": "internet_nl_web_rpki"
+          }
+        ],
+        "categories": [
+          {
+            "name": "Name Server",
+            "key": "category_web_rpki_name_server",
+            "label": "metric.category_web_rpki_name_server.title",
+            "fields": [
+              {
+                "name": "internet_nl_web_rpki_exists"
+              },
+              {
+                "name": "internet_nl_web_rpki_valid"
+              }
+            ]
+          },
+          {
+            "name": "Web Server",
+            "key": "category_web_rpki_web_server",
+            "label": "metric.category_web_rpki_web_server.title",
+            "fields": [
+              {
+                "name": "internet_nl_web_ns_rpki_exists"
+              },
+              {
+                "name": "internet_nl_web_ns_rpki_valid"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "forum_standardisation",
+        "label": "metric.internet_nl_web_legacy_category.title",
+        "key": "internet_nl_web_legacy_category",
+        "fields": [
+          {
+            "name": "internet_nl_web_legacy_category"
+          }
+        ],
+        "categories": [
+          {
+            "name": "Baseline NL Government",
+            "key": "category_web_forum_standardisation_magazine",
+            "label": "Baseline NL Government",
+            "fields": [
+              {
+                "name": "internet_nl_web_legacy_dnssec",
+                "explanation": "fields.forum_standardistation.internet_nl_web_legacy_dnssec_explanation"
+              },
+              {
+                "name": "internet_nl_web_legacy_tls_available",
+                "explanation": "fields.forum_standardistation.internet_nl_web_legacy_tls_available_explanation"
+              },
+              {
+                "name": "internet_nl_web_legacy_tls_ncsc_web",
+                "explanation": "fields.forum_standardistation.internet_nl_web_legacy_tls_ncsc_web_explanation"
+              },
+              {
+                "name": "internet_nl_web_legacy_https_enforced",
+                "explanation": "fields.forum_standardistation.internet_nl_web_legacy_https_enforced_explanation"
+              },
+              {
+                "name": "internet_nl_web_legacy_hsts",
+                "explanation": "fields.forum_standardistation.internet_nl_web_legacy_hsts_explanation"
+              },
+              {
+                "name": "internet_nl_web_legacy_category_ipv6",
+                "explanation": "fields.forum_standardistation.internet_nl_web_legacy_ipv6_nameserver_explanation"
+              },
+              {
+                "name": "internet_nl_web_legacy_ipv6_nameserver",
+                "explanation": "fields.forum_standardistation.internet_nl_web_legacy_ipv6_nameserver_explanation"
+              },
+              {
+                "name": "internet_nl_web_legacy_ipv6_webserver",
+                "explanation": "fields.forum_standardistation.internet_nl_web_legacy_ipv6_webserver_explanation"
+              }
+            ]
+          },
+          {
+            "name": "Status Fields",
+            "key": "category_web_forum_standardisation_status_fields",
+            "label": "metric.internet_nl_legacy.status_fields.title",
+            "fields": [
+              {
+                "name": "internet_nl_web_legacy_tls_1_3",
+                "explanation": "fields.forum_standardistation.internet_nl_web_legacy_tls_1_3_explanation"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "mail",
+    "fields": [],
+    "label": "metric.category_mail.title",
+    "categories": [
+      {
+        "name": "IPv6",
+        "label": "metric.internet_nl_mail_dashboard_ipv6.title",
+        "key": "internet_nl_mail_dashboard_ipv6",
+        "fields": [
+          {
+            "name": "internet_nl_mail_dashboard_ipv6"
+          }
+        ],
+        "categories": [
+          {
+            "name": "Name servers",
+            "key": "category_mail_ipv6_name_servers",
+            "label": "metric.category_mail_ipv6_name_servers.title",
+            "fields": [
+              {
+                "name": "internet_nl_mail_ipv6_ns_address"
+              },
+              {
+                "name": "internet_nl_mail_ipv6_ns_reach"
+              }
+            ]
+          },
+          {
+            "name": "Mail server(s)",
+            "key": "category_mail_ipv6_mail_servers",
+            "label": "metric.category_mail_ipv6_mail_servers.title",
+            "fields": [
+              {
+                "name": "internet_nl_mail_ipv6_mx_address"
+              },
+              {
+                "name": "internet_nl_mail_ipv6_mx_reach"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DNSSEC",
+        "label": "metric.internet_nl_mail_dashboard_dnssec.title",
+        "key": "internet_nl_mail_dashboard_dnssec",
+        "fields": [
+          {
+            "name": "internet_nl_mail_dashboard_dnssec"
+          }
+        ],
+        "categories": [
+          {
+            "name": "Email address domain",
+            "key": "category_mail_dnssec_email_address_domain",
+            "label": "metric.category_mail_dnssec_email_address_domain.title",
+            "fields": [
+              {
+                "name": "internet_nl_mail_dnssec_mailto_exist"
+              },
+              {
+                "name": "internet_nl_mail_dnssec_mailto_valid"
+              }
+            ]
+          },
+          {
+            "name": "Mail server domain(s)",
+            "key": "category_mail_dnssec_mail_server_domain",
+            "label": "metric.category_mail_dnssec_mail_server_domain.title",
+            "fields": [
+              {
+                "name": "internet_nl_mail_dnssec_mx_exist"
+              },
+              {
+                "name": "internet_nl_mail_dnssec_mx_valid"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DMARC, DKIM and SPF",
+        "label": "metric.internet_nl_mail_dashboard_auth.title",
+        "key": "internet_nl_mail_dashboard_auth",
+        "fields": [
+          {
+            "name": "internet_nl_mail_dashboard_auth"
+          }
+        ],
+        "categories": [
+          {
+            "name": "DMARC",
+            "key": "category_mail_dashboard_auth_dmarc",
+            "label": "metric.category_mail_dashboard_auth_dmarc.title",
+            "fields": [
+              {
+                "name": "internet_nl_mail_auth_dmarc_exist"
+              },
+              {
+                "name": "internet_nl_mail_auth_dmarc_policy"
+              }
+            ]
+          },
+          {
+            "name": "DKIM",
+            "key": "category_mail_dashboard_aut_dkim",
+            "label": "metric.category_mail_dashboard_auth_dkim.title",
+            "fields": [
+              {
+                "name": "internet_nl_mail_auth_dkim_exist"
+              }
+            ]
+          },
+          {
+            "name": "SPF",
+            "key": "category_mail_dashboard_aut_spf",
+            "label": "metric.category_mail_dashboard_auth_spf.title",
+            "fields": [
+              {
+                "name": "internet_nl_mail_auth_spf_exist"
+              },
+              {
+                "name": "internet_nl_mail_auth_spf_policy"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "STARTTLS and DANE",
+        "label": "metric.internet_nl_mail_dashboard_tls.title",
+        "key": "internet_nl_mail_dashboard_tls",
+        "fields": [
+          {
+            "name": "internet_nl_mail_dashboard_tls"
+          }
+        ],
+        "categories": [
+          {
+            "name": "TLS",
+            "key": "category_mail_starttls_tls",
+            "label": "metric.category_mail_starttls_tls.title",
+            "fields": [
+              {
+                "name": "internet_nl_mail_starttls_tls_available"
+              },
+              {
+                "name": "internet_nl_mail_starttls_tls_version"
+              },
+              {
+                "name": "internet_nl_mail_starttls_tls_ciphers"
+              },
+              {
+                "name": "internet_nl_mail_starttls_tls_cipherorder"
+              },
+              {
+                "name": "internet_nl_mail_starttls_tls_keyexchange"
+              },
+              {
+                "name": "internet_nl_mail_starttls_tls_keyexchangehash"
+              },
+              {
+                "name": "internet_nl_mail_starttls_tls_compress"
+              },
+              {
+                "name": "internet_nl_mail_starttls_tls_secreneg"
+              },
+              {
+                "name": "internet_nl_mail_starttls_tls_clientreneg"
+              },
+              {
+                "name": "internet_nl_mail_starttls_tls_0rtt"
+              },
+              {
+                "name": "internet_nl_mail_starttls_tls_extendedmastersecret"
+              },
+              {
+                "name": "internet_nl_mail_starttls_tls_pqkexsupport"
+              }
+            ]
+          },
+          {
+            "name": "Certificate",
+            "key": "category_mail_starttls_certificate",
+            "label": "metric.category_mail_starttls_certificate.title",
+            "fields": [
+              {
+                "name": "internet_nl_mail_starttls_cert_chain"
+              },
+              {
+                "name": "internet_nl_mail_starttls_cert_pubkey"
+              },
+              {
+                "name": "internet_nl_mail_starttls_cert_sig"
+              },
+              {
+                "name": "internet_nl_mail_starttls_cert_domain"
+              },
+              {
+                "name": "internet_nl_mail_starttls_tls_caa"
+              }
+            ]
+          },
+          {
+            "name": "DANE",
+            "key": "category_mail_starttls_dane",
+            "label": "metric.category_mail_starttls_dane.title",
+            "fields": [
+              {
+                "name": "internet_nl_mail_starttls_dane_exist"
+              },
+              {
+                "name": "internet_nl_mail_starttls_dane_valid"
+              },
+              {
+                "name": "internet_nl_mail_starttls_dane_rollover"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "rpki",
+        "label": "metric.internet_nl_mail_dashboard_rpki.title",
+        "key": "internet_nl_mail_dashboard_rpki",
+        "fields": [
+          {
+            "name": "internet_nl_mail_dashboard_rpki"
+          }
+        ],
+        "categories": [
+          {
+            "name": "Name Server Domain",
+            "key": "category_mail_rpki_name_server",
+            "label": "metric.category_mail_rpki_name_server.title",
+            "fields": [
+              {
+                "name": "internet_nl_mail_rpki_exists"
+              },
+              {
+                "name": "internet_nl_mail_rpki_valid"
+              }
+            ]
+          },
+          {
+            "name": "Name Server Mail Server(s)",
+            "key": "category_mail_rpki_name_mail_server",
+            "label": "metric.category_mail_rpki_name_mail_server.title",
+            "fields": [
+              {
+                "name": "internet_nl_mail_ns_rpki_exists"
+              },
+              {
+                "name": "internet_nl_mail_ns_rpki_valid"
+              }
+            ]
+          },
+          {
+            "name": "Mail Server(s)",
+            "key": "category_mail_rpki_mail_server",
+            "label": "metric.category_mail_rpki_mail_server.title",
+            "fields": [
+              {
+                "name": "internet_nl_mail_mx_ns_rpki_exists"
+              },
+              {
+                "name": "internet_nl_mail_mx_ns_rpki_valid"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "forum_standardisation",
+        "label": "metric.internet_nl_mail_legacy_category.title",
+        "key": "internet_nl_mail_legacy_category",
+        "fields": [
+          {
+            "name": "internet_nl_mail_legacy_category"
+          }
+        ],
+        "categories": [
+          {
+            "name": "Baseline NL Government",
+            "label": "Baseline NL Government",
+            "key": "category_mail_forum_standardisation_magazine",
+            "fields": [
+              {
+                "name": "internet_nl_mail_legacy_dmarc",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_dmarc_explanation"
+              },
+              {
+                "name": "internet_nl_mail_legacy_dkim",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_dkim_explanation"
+              },
+              {
+                "name": "internet_nl_mail_legacy_spf",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_spf_explanation"
+              },
+              {
+                "name": "internet_nl_mail_legacy_dmarc_policy",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_dmarc_policy_explanation"
+              },
+              {
+                "name": "internet_nl_mail_legacy_spf_policy",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_spf_policy_explanation"
+              },
+              {
+                "name": "internet_nl_mail_legacy_start_tls",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_start_tls_explanation"
+              },
+              {
+                "name": "internet_nl_mail_legacy_start_tls_ncsc",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_start_tls_ncsc_explanation"
+              },
+              {
+                "name": "internet_nl_mail_legacy_dnssec_mx",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_dnssec_mx_explanation"
+              },
+              {
+                "name": "internet_nl_mail_legacy_dane",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_dane_explanation"
+              },
+              {
+                "name": "internet_nl_mail_legacy_category_ipv6",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_ipv6_category_explanation"
+              },
+              {
+                "name": "internet_nl_mail_legacy_ipv6_nameserver",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_ipv6_nameserver_explanation"
+              },
+              {
+                "name": "internet_nl_mail_legacy_ipv6_mailserver",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_ipv6_mailserver_explanation"
+              }
+            ]
+          },
+          {
+            "name": "Status Fields",
+            "key": "category_web_forum_standardisation_status_fields",
+            "label": "metric.internet_nl_legacy.status_fields.title",
+            "fields": [
+              {
+                "name": "internet_nl_mail_legacy_tls_1_3",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_tls_1_3_explanation"
+              },
+              {
+                "name": "internet_nl_mail_legacy_domain_has_mx",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_domain_has_mx_explanation"
+              },
+              {
+                "name": "internet_nl_mail_legacy_mail_server_reachable",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_mail_server_reachable_explanation"
+              },
+              {
+                "name": "internet_nl_mail_legacy_mail_server_testable",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_mail_server_testable_explanation"
+              },
+              {
+                "name": "internet_nl_mail_legacy_mail_sending_domain",
+                "explanation": "fields.forum_standardistation.internet_nl_mail_legacy_mail_sending_domain_explanation"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

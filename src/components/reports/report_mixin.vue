@@ -90,6 +90,7 @@ export default {
         internet_nl_web_https_tls_keyexchangehash: {visible: true},
         internet_nl_web_https_tls_ocsp: {visible: true},
         internet_nl_web_https_tls_extendedmastersecret: {visible: true},
+        internet_nl_web_https_tls_pqkexsupport: {visible: true},
         internet_nl_web_https_tls_caa: {visible: true},
         internet_nl_web_https_tls_0rtt: {visible: true},
         internet_nl_web_https_tls_cipherorder: {visible: true},
@@ -161,6 +162,7 @@ export default {
         internet_nl_mail_starttls_tls_keyexchangehash: {visible: true},
         internet_nl_mail_starttls_tls_0rtt: {visible: true},
         internet_nl_mail_starttls_tls_extendedmastersecret: {visible: true},
+        internet_nl_mail_starttls_tls_pqkexsupport: {visible: true},
         internet_nl_mail_starttls_tls_caa: {visible: true},
         internet_nl_web_legacy_tls_1_3: {visible: true},
         internet_nl_mail_legacy_mail_sending_domain: {visible: false},
@@ -303,7 +305,9 @@ export default {
           "internet_nl_web_https_tls_caa",
           "internet_nl_mail_starttls_tls_caa",
           "internet_nl_mail_starttls_tls_extendedmastersecret",
-          "internet_nl_web_https_tls_extendedmastersecret"
+          "internet_nl_web_https_tls_extendedmastersecret",
+          "internet_nl_web_https_tls_pqkexsupport",
+          "internet_nl_mail_starttls_tls_pqkexsupport",
         ].includes(field_name)) {
           issue_filters[field_name] = {
             visible: true,
@@ -430,6 +434,7 @@ export default {
                     {name: 'internet_nl_web_https_tls_0rtt'},
                     {name: 'internet_nl_web_https_tls_ocsp'},
                     {name: 'internet_nl_web_https_tls_extendedmastersecret'},
+                    {name: 'internet_nl_web_https_tls_pqkexsupport'},
                   ],
                 },
                 {
@@ -721,6 +726,7 @@ export default {
                     {name: 'internet_nl_mail_starttls_tls_clientreneg'},
                     {name: 'internet_nl_mail_starttls_tls_0rtt'},
                     {name: 'internet_nl_mail_starttls_tls_extendedmastersecret'},
+                    {name: 'internet_nl_mail_starttls_tls_pqkexsupport'},
                   ],
 
                 },

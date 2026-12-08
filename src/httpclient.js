@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 import axios from "axios";
+import { CSRF_COOKIE_NAME } from '@/allauth/lib/django'
 
 // https://stackoverflow.com/questions/39254562/csrf-with-django-reactredux-using-axios
-axios.defaults.xsrfCookieName = 'csrftoken';
+axios.defaults.xsrfCookieName = CSRF_COOKIE_NAME;
 axios.defaults.xsrfHeaderName = "X-CSRFToken";
 axios.defaults.withXSRFToken = true;
 axios.defaults.withCredentials = true;

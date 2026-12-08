@@ -2,9 +2,11 @@ import { defineStore } from 'pinia'
 import * as allauth from '@/allauth/lib/allauth'
 import { pathForPendingFlow } from '@/allauth/flows'
 import { dashboardStore } from '@/dashboardStore'
+import http from '@/httpclient'
 
 let authListenerInstalled = false
 let authChangeHandler = null
+const metadataRequests = new WeakMap()
 
 export const allauthStore = defineStore('allauth', {
   state: () => ({
@@ -12,7 +14,7 @@ export const allauthStore = defineStore('allauth', {
     config: null,
     loading: false,
     bootstrapped: false,
-    lastError: null
+    lastError: null,
   }),
 
   getters: {
@@ -20,7 +22,10 @@ export const allauthStore = defineStore('allauth', {
       if (!state.auth) {
         return false
       }
-      return state.auth.status === 200 || (state.auth.status === 401 && state.auth.meta?.is_authenticated === true)
+      return (
+        state.auth.status === 200 ||
+        (state.auth.status === 401 && state.auth.meta?.is_authenticated === true)
+      )
     },
 
     requiresReauthentication(state) {
@@ -36,7 +41,7 @@ export const allauthStore = defineStore('allauth', {
 
     pendingFlowPath() {
       return pathForPendingFlow(this.auth)
-    }
+    },
   },
 
   actions: {
@@ -61,7 +66,7 @@ export const allauthStore = defineStore('allauth', {
 
     async loadAuth() {
       this.auth = await allauth.getAuth()
-      this.syncDashboardSession()
+      await this.syncDashboardSession()
       return this.auth
     },
 
@@ -74,9 +79,43 @@ export const allauthStore = defineStore('allauth', {
         is_authenticated: this.isAuthenticated,
         is_superuser: user?.is_superuser === true,
         account_name: user?.account_name ?? '',
-        account_id: user?.account_id ?? null
+        account_id: user?.account_id ?? null,
       }
       dashboard.set_user(dashboardUser)
+      // The remote preview targets can run a backend predating the Allauth
+      // account adapter. Bridge metadata only in development and only when
+      // those fields are missing. Authentication/logout remain Allauth's job.
+      if (
+        import.meta.env.DEV &&
+        import.meta.env.VITE_DEV_LEGACY_ACCOUNT_METADATA === 'true' &&
+        user &&
+        !Object.prototype.hasOwnProperty.call(user, 'account_id')
+      ) {
+        const snapshot = this.auth
+        let pending = metadataRequests.get(snapshot)
+        if (!pending) {
+          pending = http
+            .get('/api/v1/session/status')
+            .then(({ data }) => {
+              if (this.auth !== snapshot || !this.isAuthenticated) return dashboard.user
+              if (data.is_authenticated !== true || data.account_id == null)
+                throw new Error('Dashboard account metadata is unavailable.')
+              snapshot.data.user = {
+                ...snapshot.data.user,
+                account_id: data.account_id,
+                account_name: data.account_name || '',
+                is_superuser: data.is_superuser === true,
+              }
+              return this.syncDashboardSession()
+            })
+            .catch((error) => {
+              if (this.auth === snapshot) this.lastError = error
+              return dashboard.user
+            })
+          metadataRequests.set(snapshot, pending)
+        }
+        return pending
+      }
       return dashboardUser
     },
 
@@ -92,7 +131,7 @@ export const allauthStore = defineStore('allauth', {
         this.installAuthChangeListener()
         // Routing still needs the session result when loading config fails.
         const results = await Promise.allSettled([this.loadConfig(), this.loadAuth()])
-        const failure = results.find(result => result.status === 'rejected')
+        const failure = results.find((result) => result.status === 'rejected')
         if (failure) {
           throw failure.reason
         }
@@ -106,6 +145,7 @@ export const allauthStore = defineStore('allauth', {
     },
 
     async refreshAuth() {
+      this.lastError = null
       return await this.loadAuth()
     },
 
@@ -118,6 +158,6 @@ export const allauthStore = defineStore('allauth', {
       this.auth = response
       this.syncDashboardSession()
       return response
-    }
-  }
+    },
+  },
 })

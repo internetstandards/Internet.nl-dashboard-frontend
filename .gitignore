@@ -33,6 +33,7 @@ coverage
 .env.development
 template_app
 .direnv/
+.cache/
 
 # Browser test artifacts
 /playwright-report/

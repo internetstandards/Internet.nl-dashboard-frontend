@@ -11,7 +11,7 @@ export default [
 
   {
     name: 'app/files-to-ignore',
-    ignores: ['**/dist/**', '**/dist-ssr/**', '**/coverage/**'],
+    ignores: ['**/dist/**', '**/dist-ssr/**', '**/coverage/**', '**/.direnv/**', '**/.cache/**'],
   },
 
   ...pluginVue.configs['flat/essential'],
@@ -22,4 +22,12 @@ export default [
     files: ['src/**/__tests__/*'],
   },
   skipFormatting,
+  {
+    files: ['src/design/**/*.vue'],
+    rules: {
+      // This prototype deliberately keeps JavaScript; a TS migration is out of scope.
+      'vue/block-lang': ['error', {script: {lang: ['js'], allowNoLang: true}}],
+      'vue/valid-v-slot': ['error', {allowModifiers: true}],
+    },
+  },
 ]
