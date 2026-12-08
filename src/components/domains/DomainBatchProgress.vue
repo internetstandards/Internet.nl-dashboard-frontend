@@ -150,7 +150,10 @@
     <p v-if="current.counts.prepared">
       {{ $t('domain.batch.prepared', [current.counts.prepared]) }}
     </p>
-    <p v-if="busy">{{ $t('domain.batch.continues') }}</p>
+    <p v-if="stalled" class="alert alert-warning" role="status">
+      {{ $t('domain.batch.stalled') }}
+    </p>
+    <p v-else-if="busy">{{ $t('domain.batch.continues') }}</p>
     <p v-if="current.status === 'failed'" class="alert alert-danger" role="alert">
       {{ current.message }}
     </p>
@@ -269,6 +272,10 @@ import { BProgress, BProgressBar, BSpinner } from 'bootstrap-vue-next'
 import http from '@/httpclient'
 import { requestError } from '@/requestError'
 
+const POLL_INTERVAL = 1500
+const STALLED_POLL_INTERVAL = 15000
+const STATUS_TIMEOUT = 10000
+
 export default {
   components: { RouterLink, BProgress, BProgressBar, BSpinner },
   props: {
@@ -369,6 +376,7 @@ export default {
       )
     },
     progressLabel() {
+      if (this.current.status === 'queued') return this.$t('domain.batch.waiting')
       if (this.savingReplacement) return this.$t('domain.batch.savingReplacement')
       return this.current.total
         ? `${this.current.processed} / ${this.current.total}`
@@ -385,6 +393,9 @@ export default {
     },
     busy() {
       return ['queued', 'running'].includes(this.current.status)
+    },
+    stalled() {
+      return this.busy && this.current.resumable
     },
     resultCounts() {
       return [
@@ -444,7 +455,9 @@ export default {
       const version = ++this.refreshVersion
       const id = this.current.id
       try {
-        const { data } = await http.get(`/api/v1/urllists/domain-batches/${id}`)
+        const { data } = await http.get(`/api/v1/urllists/domain-batches/${id}`, {
+          timeout: STATUS_TIMEOUT,
+        })
         if (this.stopped || this.current.id !== id || version !== this.refreshVersion) return
         this.current = data
         this.$emit('updated', data)
@@ -464,8 +477,14 @@ export default {
       } finally {
         if (!this.stopped && this.current.id === id && version === this.refreshVersion) {
           this.loading = false
-          if (this.busy) this.timer = setTimeout(() => this.refresh(), 1500)
+          this.scheduleRefresh()
         }
+      }
+    },
+    scheduleRefresh() {
+      if (!this.stopped && this.busy && this.timer === null) {
+        const interval = this.stalled ? STALLED_POLL_INTERVAL : POLL_INTERVAL
+        this.timer = setTimeout(() => this.refresh(), interval)
       }
     },
     async loadRejections() {
@@ -536,8 +555,7 @@ export default {
         if (!this.stopped) this.response = requestError(error)
       } finally {
         this.acting = false
-        if (!this.stopped && this.busy && this.timer === null)
-          this.timer = setTimeout(() => this.refresh(), 1500)
+        this.scheduleRefresh()
       }
     },
   },
@@ -616,7 +634,7 @@ export default {
     transparent 75%,
     transparent
   );
-  background-size: 2rem 2rem;
+  background-size: var(--bs-progress-height) var(--bs-progress-height);
 }
 @media (prefers-reduced-motion: reduce) {
   .batch-progress-fill {

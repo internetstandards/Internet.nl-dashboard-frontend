@@ -218,6 +218,19 @@ test('text submits over 500 domains as JSON and processes the ordered batch', as
   expect(feedbackRequests).toEqual([])
 })
 
+test('single validates and adds one domain from free text', async ({page}) => {
+  await openList(page)
+  await page.getByRole('button', {name: /Free text/}).click()
+  const dialog = page.getByRole('dialog')
+  const progress = dialog.getByRole('region', {name: 'Domain processing progress'})
+  await dialog.locator('textarea').fill('example.nl')
+  await dialog.getByRole('button', {name: 'Check domains', exact: true}).click()
+  await progress.getByRole('button', {name: 'Resolve and add valid domains'}).click()
+  await expect(progress.getByText('1 domains have been added.', {exact: true})).toBeVisible()
+  await dialog.getByRole('button', {name: 'Close', exact: true}).click()
+  await expect(page.locator('.domain-table').getByText('example.nl', {exact: true})).toBeVisible()
+})
+
 test('failure shows an unreadable file error and accepts a replacement without reloading', async ({page}) => {
   await page.goto('/domains/upload')
   const responsePromise = page.waitForResponse(response => response.request().method() === 'POST'
@@ -263,7 +276,10 @@ test('stalled cancels a crashed worker from history and uses a striped waiting b
   const progress = page.getByRole('region', {name: 'Domain processing progress'})
   const fill = progress.locator('.batch-progress-fill')
   await expect(progress.getByRole('progressbar')).not.toHaveAttribute('aria-valuenow')
+  await expect(progress.getByText('This import has made no recent progress.', {exact: false})).toBeVisible()
   expect(await fill.evaluate(element => getComputedStyle(element).animationName)).toBe('progress-bar-stripes')
+  const stripeOffset = await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)
+  await expect(fill).toHaveCSS('background-size', `${stripeOffset} ${stripeOffset}`)
   expect(await fill.evaluate(element => getComputedStyle(element).transform)).toBe('none')
   await progress.screenshot({path: info.outputPath('waiting-progress.png')})
   await page.screenshot({path: info.outputPath('import-history.png'), fullPage: true})

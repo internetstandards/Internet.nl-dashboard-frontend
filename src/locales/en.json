@@ -651,6 +651,7 @@
 			"row": "Row",
 			"savingReplacement": "Saving domains…",
 			"spreadsheetHelp": "Use the sample spreadsheet headers: Category / List, Domain and Tags. Upload a file to check its contents, correct rejected rows, and review list limits before adding domains.",
+			"stalled": "This import has made no recent progress. You can resume processing.",
 			"stage": {
 				"addition": "Resolving and adding domains",
 				"validation": "Checking input"

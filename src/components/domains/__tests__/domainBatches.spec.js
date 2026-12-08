@@ -77,12 +77,39 @@ describe('domain batch progress', () => {
     http.get.mockRejectedValueOnce(new Error('offline')).mockResolvedValue({data: batch()})
     const wrapper = mount(DomainBatchProgress, {props: {batch: batch()}, global})
     await flushPromises()
+    expect(http.get).toHaveBeenCalledWith('/api/v1/urllists/domain-batches/42', {timeout: 10000})
     expect(wrapper.get('[role="alert"]').text()).toContain('Unable to contact the server.')
     await vi.advanceTimersByTimeAsync(1500)
     expect(http.get).toHaveBeenCalledTimes(2)
     wrapper.unmount()
     await vi.advanceTimersByTimeAsync(3000)
     expect(http.get).toHaveBeenCalledTimes(2)
+  })
+
+  it.each(['validation', 'addition'])('slows progress checks when %s can be resumed', async stage => {
+    let current = batch({stage})
+    http.get.mockImplementation(() => Promise.resolve({data: current}))
+    const wrapper = mount(DomainBatchProgress, {props: {batch: current}, global})
+    await flushPromises()
+    const progressBar = wrapper.get('[role=progressbar]').element
+    expect(progressBar.textContent).toContain('domain.batch.waiting')
+
+    current = {...current, resumable: true}
+    await vi.advanceTimersByTimeAsync(1500)
+    expect(wrapper.get('[role=progressbar]').element).toBe(progressBar)
+    expect(wrapper.get('[role=status]').text()).toContain('domain.batch.stalled')
+    await vi.advanceTimersByTimeAsync(4500)
+    expect(http.get).toHaveBeenCalledTimes(2)
+
+    current = {...current, resumable: false}
+    http.post.mockResolvedValue({data: current})
+    await wrapper.findAll('button').find(button => button.text().includes('domain.batch.retry')).trigger('click')
+    await flushPromises()
+    expect(http.post).toHaveBeenCalledWith('/api/v1/urllists/domain-batches/42/retry', {})
+    expect(wrapper.find('[role=status]').exists()).toBe(false)
+    await vi.advanceTimersByTimeAsync(1500)
+    expect(http.get).toHaveBeenCalledTimes(4)
+    wrapper.unmount()
   })
 })
 
