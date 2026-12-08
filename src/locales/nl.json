@@ -603,73 +603,73 @@
 		}
 	},
 	"domain": {
-    "batch": {
-      "progress": "Voortgang domeinverwerking",
-      "domains": "Domeinimport",
-      "stage": {
-        "validation": "Invoer controleren",
-        "addition": "Domeinen opzoeken en toevoegen"
-      },
-      "status": {
-        "cancelled": "Geannuleerd",
-        "queued": "Wachten op verwerking",
-        "running": "Bezig met verwerken",
-        "review": "Klaar voor controle",
-        "completed": "Voltooid",
-        "failed": "Gestopt"
-      },
-      "continues": "De verwerking gaat door als u dit venster sluit. U vindt deze import bij recente domeinimports.",
-      "finished": "{0} domeinen zijn toegevoegd.",
-      "valid": "{0} nieuwe geldige domeinen",
-      "existing": "{0} domeinen staan al in de lijst",
-      "duplicates": "{0} dubbele vermeldingen overgeslagen",
-      "rejected": "{0} afgewezen domeinen",
-      "limit": "Lijst “{0}”: {1} nieuwe domeinen passen mogelijk niet in de {2} beschikbare plaatsen. Maximaal {3} domeinen worden overgeslagen. Alleen nieuwe domeinen met DNS-resultaten tellen mee; de invoervolgorde blijft behouden.",
-      "refresh": "Voortgang vernieuwen",
-      "retry": "Verwerking hervatten",
-      "correct": "Verbeter de afgewezen invoer hieronder. Maak een veld leeg om de regel te verwijderen.",
-      "row": "Regel",
-      "list": "Lijst",
-      "input": "Domein",
-      "reason": "Reden",
-      "filter": "Afgewezen domeinen filteren",
-      "filterPlaceholder": "Zoeken op domein, lijst, regel of reden",
-      "clearFilter": "Filter wissen",
-      "filterMatches": "{0} van de {1} afgewezen domeinen voldoen aan uw filter.",
-      "correctList": "Lijstnaam op regel {0} verbeteren",
-      "correctRow": "Domein op regel {0} verbeteren",
-      "clearRow": "Domein op regel {0} wissen",
-      "previous": "Vorige",
-      "next": "Volgende",
-      "checkCorrections": "Verbeteringen controleren",
-      "confirm": "Domeinen toevoegen",
-      "cancel": "Import annuleren",
-      "cancelled": "Import geannuleerd. Voor het annuleren zijn {0} domeinen toegevoegd.",
-      "waiting": "Wachten op verwerking",
-      "savingReplacement": "Domeinen opslaan…",
-      "viewLists": "Geïmporteerde lijsten openen",
-      "viewList": "Lijst openen: {0}",
-      "prepared": "{0} domeinen klaar om de lijst te vervangen",
-      "replaced": "Lijst vervangen door {0} domeinen.",
-      "overwriteLabel": "Huidige lijst overschrijven",
-      "overwriteHelp": "De spreadsheet vervangt alle domeinen en tags in deze lijst. De huidige lijst blijft intact totdat de verwerking is geslaagd. Zet de schakelaar uit om domeinen toe te voegen.",
-      "overwritePrompt": "Typ “{0}” om overschrijven te activeren:",
-      "overwriteEnabled": "Overschrijven is ingeschakeld. Bevestig hieronder om de huidige lijst te vervangen.",
-      "confirmOverwrite": "Overschrijven bevestigen en verwerken",
-      "refreshImports": "Imports vernieuwen",
-      "dropzoneTitle": "Sleep hier een spreadsheet naartoe",
-      "dropzoneBrowse": "of klik om een bestand te kiezen. Uploaden en controleren starten direct.",
-      "dropzoneFormats": "CSV, XLS, XLSX en ODS",
-      "retryUpload": "Upload opnieuw proberen",
-      "chooseFile": "Kies of sleep hier een spreadsheet",
-      "validate": "Domeinen controleren",
-      "uploading": "Invoer verzenden",
-      "recent": "Recente domeinimports",
-      "pending": "Openstaande domeinimports",
-      "close": "Sluiten",
-      "merge": "Nieuwe domeinen en tags worden aan deze lijst toegevoegd. Bestaande domeinen worden apart geteld.",
-      "spreadsheetHelp": "Gebruik de kolomkoppen uit het voorbeeldbestand: Category / List, Domain en Tags. Upload een bestand om de inhoud te controleren, afgewezen regels te verbeteren en lijstlimieten te bekijken voordat u domeinen toevoegt."
-    },
+		"batch": {
+			"cancel": "Import annuleren",
+			"cancelled": "Import geannuleerd. Voor het annuleren zijn {0} domeinen toegevoegd.",
+			"checkCorrections": "Verbeteringen controleren",
+			"chooseFile": "Kies of sleep hier een spreadsheet",
+			"clearFilter": "Filter wissen",
+			"clearRow": "Domein op regel {0} wissen",
+			"close": "Sluiten",
+			"confirm": "Domeinen toevoegen",
+			"confirmOverwrite": "Overschrijven bevestigen en verwerken",
+			"continues": "De verwerking gaat door als u dit venster sluit. U vindt deze import bij recente domeinimports.",
+			"correct": "Verbeter de afgewezen invoer hieronder. Maak een veld leeg om de regel te verwijderen.",
+			"correctList": "Lijstnaam op regel {0} verbeteren",
+			"correctRow": "Domein op regel {0} verbeteren",
+			"domains": "Domeinimport",
+			"dropzoneBrowse": "of klik om een bestand te kiezen. Uploaden en controleren starten direct.",
+			"dropzoneFormats": "CSV, XLS, XLSX en ODS",
+			"dropzoneTitle": "Sleep hier een spreadsheet naartoe",
+			"duplicates": "{0} dubbele vermeldingen overgeslagen",
+			"existing": "{0} domeinen staan al in de lijst",
+			"filter": "Afgewezen domeinen filteren",
+			"filterMatches": "{0} van de {1} afgewezen domeinen voldoen aan uw filter.",
+			"filterPlaceholder": "Zoeken op domein, lijst, regel of reden",
+			"finished": "{0} domeinen zijn toegevoegd.",
+			"input": "Domein",
+			"limit": "Lijst “{0}”: {1} nieuwe domeinen passen mogelijk niet in de {2} beschikbare plaatsen. Maximaal {3} domeinen worden overgeslagen. Alleen nieuwe domeinen met DNS-resultaten tellen mee; de invoervolgorde blijft behouden.",
+			"list": "Lijst",
+			"merge": "Nieuwe domeinen en tags worden aan deze lijst toegevoegd. Bestaande domeinen worden apart geteld.",
+			"next": "Volgende",
+			"overwriteEnabled": "Overschrijven is ingeschakeld. Bevestig hieronder om de huidige lijst te vervangen.",
+			"overwriteHelp": "De spreadsheet vervangt alle domeinen en tags in deze lijst. De huidige lijst blijft intact totdat de verwerking is geslaagd. Zet de schakelaar uit om domeinen toe te voegen.",
+			"overwriteLabel": "Huidige lijst overschrijven",
+			"overwritePrompt": "Typ “{0}” om overschrijven te activeren:",
+			"pending": "Openstaande domeinimports",
+			"prepared": "{0} domeinen klaar om de lijst te vervangen",
+			"previous": "Vorige",
+			"progress": "Voortgang domeinverwerking",
+			"reason": "Reden",
+			"recent": "Recente domeinimports",
+			"refresh": "Voortgang vernieuwen",
+			"refreshImports": "Imports vernieuwen",
+			"rejected": "{0} afgewezen domeinen",
+			"replaced": "Lijst vervangen door {0} domeinen.",
+			"retry": "Verwerking hervatten",
+			"retryUpload": "Upload opnieuw proberen",
+			"row": "Regel",
+			"savingReplacement": "Domeinen opslaan…",
+			"spreadsheetHelp": "Gebruik de kolomkoppen uit het voorbeeldbestand: Category / List, Domain en Tags. Upload een bestand om de inhoud te controleren, afgewezen regels te verbeteren en lijstlimieten te bekijken voordat u domeinen toevoegt.",
+			"stage": {
+				"addition": "Domeinen opzoeken en toevoegen",
+				"validation": "Invoer controleren"
+			},
+			"status": {
+				"cancelled": "Geannuleerd",
+				"completed": "Voltooid",
+				"failed": "Gestopt",
+				"queued": "Wachten op verwerking",
+				"review": "Klaar voor controle",
+				"running": "Bezig met verwerken"
+			},
+			"uploading": "Invoer verzenden",
+			"valid": "{0} nieuwe geldige domeinen",
+			"validate": "Domeinen controleren",
+			"viewList": "Lijst openen: {0}",
+			"viewLists": "Geïmporteerde lijsten openen",
+			"waiting": "Wachten op verwerking"
+		},
 		"discover-subdomains": {
 			"add_domains_valid_urls_added": "Nieuwe domeinen zijn verwerkt, zie het statusoverzicht voor details.",
 			"add_subdomains_button": "Voeg {0} geselecteerde subdomeinen toe",
@@ -997,6 +997,9 @@
 		"category_mail_starttls_dane": {
 			"title": "DANE"
 		},
+		"category_mail_starttls_post_quantum": {
+			"title": "Post-Quantum"
+		},
 		"category_mail_starttls_tls": {
 			"title": "TLS"
 		},
@@ -1032,6 +1035,9 @@
 		},
 		"category_web_tls_http": {
 			"title": "HTTP"
+		},
+		"category_web_tls_post_quantum": {
+			"title": "Post-Quantum"
 		},
 		"category_web_tls_tls": {
 			"title": "TLS"
@@ -1669,6 +1675,9 @@
 			},
 			"title": "Hashfunctie voor sleuteluitwisseling"
 		},
+		"internet_nl_mail_starttls_tls_pqkexsupport": {
+			"title": "Quantumveilige sleuteluitwisseling"
+		},
 		"internet_nl_mail_starttls_tls_secreneg": {
 			"explanation": "<p>We testen of je mailservers (MX) secure renegotiation ondersteunen. </p><p>In de oudere versies van TLS (vóór TLS 1.3) is het tot stand brengen van een nieuwe handshake toegestaan. Dit zogeheten 'opnieuw onderhandelen' (renegotiation) was in het oorspronkelijke ontwerp onveilig. Inmiddels is de standaard gerepareerd en is er een veiliger renegotiation-mechanisme beschikbaar. De oude versie wordt sindsdien als insecure renegotiation aangeduid en deze moet derhalve uitgeschakeld worden.</p><p>Zie <a href=\"https://www.ncsc.nl/transport-layer-security/ICT-beveiligingsrichtlijnen-voor-TLS\">'Transport Layer Security (TLS), Beveiligingsrichtlijnen versie 2025-05'</a> van NCSC, paragraaf 3.4.2.</p><hr /><p><strong>Insecure renegotiation</strong></p><ul><li>Goed: N.v.t. (TLS 1.3)</li><li>Goed: Geen insecure renegotiation (TLS 1.2)</li><li>Onvoldoende: Insecure renegotiation (TLS 1.2)</li></ul>",
 			"rating": {
@@ -2092,6 +2101,9 @@
 				"web_server_ip_address": "Webserver-IP-adres"
 			},
 			"title": "OCSP stapling"
+		},
+		"internet_nl_web_https_tls_pqkexsupport": {
+			"title": "Quantumveilige sleuteluitwisseling"
 		},
 		"internet_nl_web_https_tls_secreneg": {
 			"explanation": "<p>We testen of je webserver secure renegotiation ondersteunt. </p><p>In de oudere versies van TLS (vóór TLS 1.3) is het tot stand brengen van een nieuwe handshake toegestaan. Dit zogeheten 'opnieuw onderhandelen' (renegotiation) was in het oorspronkelijke ontwerp onveilig. Inmiddels is de standaard gerepareerd en is er een veiliger renegotiation-mechanisme beschikbaar. De oude versie wordt sindsdien als insecure renegotiation aangeduid en deze moet derhalve uitgeschakeld worden.</p><p>Zie <a href=\"https://www.ncsc.nl/transport-layer-security/ICT-beveiligingsrichtlijnen-voor-TLS\">'Transport Layer Security (TLS), Beveiligingsrichtlijnen versie 2025-05'</a> van NCSC, paragraaf 3.4.2.</p><hr /><p><strong>Insecure renegotiation</strong></p><ul><li>Goed: N.v.t. (TLS 1.3)</li><li>Goed: Geen insecure renegotiation (TLS 1.2)</li><li>Onvoldoende: Insecure renegotiation (TLS 1.2)</li></ul>",

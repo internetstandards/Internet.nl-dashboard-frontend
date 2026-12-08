@@ -603,6 +603,73 @@
 		}
 	},
 	"domain": {
+		"batch": {
+			"cancel": "",
+			"cancelled": "",
+			"checkCorrections": "",
+			"chooseFile": "",
+			"clearFilter": "",
+			"clearRow": "",
+			"close": "",
+			"confirm": "",
+			"confirmOverwrite": "",
+			"continues": "",
+			"correct": "",
+			"correctList": "",
+			"correctRow": "",
+			"domains": "",
+			"dropzoneBrowse": "",
+			"dropzoneFormats": "",
+			"dropzoneTitle": "",
+			"duplicates": "",
+			"existing": "",
+			"filter": "",
+			"filterMatches": "",
+			"filterPlaceholder": "",
+			"finished": "",
+			"input": "",
+			"limit": "",
+			"list": "",
+			"merge": "",
+			"next": "",
+			"overwriteEnabled": "",
+			"overwriteHelp": "",
+			"overwriteLabel": "",
+			"overwritePrompt": "",
+			"pending": "",
+			"prepared": "",
+			"previous": "",
+			"progress": "",
+			"reason": "",
+			"recent": "",
+			"refresh": "",
+			"refreshImports": "",
+			"rejected": "",
+			"replaced": "",
+			"retry": "",
+			"retryUpload": "",
+			"row": "",
+			"savingReplacement": "",
+			"spreadsheetHelp": "",
+			"stage": {
+				"addition": "",
+				"validation": ""
+			},
+			"status": {
+				"cancelled": "",
+				"completed": "",
+				"failed": "",
+				"queued": "",
+				"review": "",
+				"running": ""
+			},
+			"uploading": "",
+			"valid": "",
+			"validate": "",
+			"viewList": "",
+			"viewLists": "",
+			"waiting": ""
+		},
 		"discover-subdomains": {
 			"add_domains_valid_urls_added": "De nouveaux domaines ont été traités, voir le rapport d'état pour plus de détails.",
 			"add_subdomains_button": "Ajouter {0} sous-domaines sélectionnés",
@@ -930,6 +997,9 @@
 		"category_mail_starttls_dane": {
 			"title": "DANE"
 		},
+		"category_mail_starttls_post_quantum": {
+			"title": "Post-quantique"
+		},
 		"category_mail_starttls_tls": {
 			"title": "TLS"
 		},
@@ -965,6 +1035,9 @@
 		},
 		"category_web_tls_http": {
 			"title": "HTTP"
+		},
+		"category_web_tls_post_quantum": {
+			"title": "Post-quantique"
 		},
 		"category_web_tls_tls": {
 			"title": "TLS"
@@ -1602,6 +1675,9 @@
 			},
 			"title": "Fonction de hachage pour l'échange de clés"
 		},
+		"internet_nl_mail_starttls_tls_pqkexsupport": {
+			"title": "Échange de clés résistant à l'informatique quantique"
+		},
 		"internet_nl_mail_starttls_tls_secreneg": {
 			"explanation": "<p>Nous vérifions si vos serveurs de messagerie (MX) prennent en charge la renégociation sécurisée. </p><p>Les anciennes versions de TLS (antérieures à TLS 1.3) permettent de forcer une nouvelle poignée de main. Cette renégociation n'était pas sécurisée dans sa conception originale. La norme a été réparée et un mécanisme de renégociation plus sûr a été ajouté. L'ancienne version est désormais appelée renégociation non sécurisée et doit être désactivée.</p><p>Voir <a href=\"https://english.ncsc.nl/publications/publications/2021/january/19/it-security-guidelines-for-transport-layer-security-2.1\">IT Security Guidelines for Transport Layer Security (TLS) v2.1\"</a> du NCSC-NL, ligne directrice B8-1 et tableau 12 (en anglais).</p><hr /><p><strong>Renégociation non sécurisée</strong></p><ul><li>Bon : Désactivé (ou N/A pour TLS 1.3)</li><li>Insuffisant : Activé</li></ul>",
 			"rating": {
@@ -2025,6 +2101,9 @@
 				"web_server_ip_address": ""
 			},
 			"title": "Agrafage OCSP"
+		},
+		"internet_nl_web_https_tls_pqkexsupport": {
+			"title": "Échange de clés résistant à l'informatique quantique"
 		},
 		"internet_nl_web_https_tls_secreneg": {
 			"explanation": "<p>Nous vérifions si votre serveur web prend en charge la renégociation sécurisée. </p><p>Les anciennes versions de TLS (antérieures à TLS 1.3) permettent de forcer une nouvelle poignée de main. Cette renégociation n'était pas sécurisée dans sa conception originale. La norme a été réparée et un mécanisme de renégociation plus sûr a été ajouté. L'ancienne version est désormais appelée renégociation non sécurisée et doit être désactivée.</p><p>Voir <a href=\"https://english.ncsc.nl/publications/publications/2021/january/19/it-security-guidelines-for-transport-layer-security-2.1\">IT Security Guidelines for Transport Layer Security (TLS) v2.1\"</a> du NCSC-NL, ligne directrice B8-1 et tableau 12 (en anglais).</p><hr /><p><strong>Renégociation non sécurisée</strong></p><ul><li>Bon : Désactivé (ou N/A pour TLS 1.3)</li><li>Insuffisant : Activé</li></ul>",

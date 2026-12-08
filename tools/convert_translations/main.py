@@ -78,6 +78,8 @@ mapping = {
         "internet_nl_web_appsecpriv_securitytxt": 'detail_web_appsecpriv_http_securitytxt',
         "internet_nl_web_https_tls_extendedmastersecret": "detail_web_tls_extended_master_secret",
         "internet_nl_mail_starttls_tls_extendedmastersecret": "detail_mail_tls_extended_master_secret",
+        "internet_nl_mail_starttls_tls_pqkexsupport": "detail_mail_tls_pq_kex_support_label",
+        "internet_nl_web_https_tls_pqkexsupport": "detail_web_tls_pq_kex_support_label",
     },
 
     "categories": {

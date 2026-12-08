@@ -603,6 +603,73 @@
 		}
 	},
 	"domain": {
+		"batch": {
+			"cancel": "",
+			"cancelled": "",
+			"checkCorrections": "",
+			"chooseFile": "",
+			"clearFilter": "",
+			"clearRow": "",
+			"close": "",
+			"confirm": "",
+			"confirmOverwrite": "",
+			"continues": "",
+			"correct": "",
+			"correctList": "",
+			"correctRow": "",
+			"domains": "",
+			"dropzoneBrowse": "",
+			"dropzoneFormats": "",
+			"dropzoneTitle": "",
+			"duplicates": "",
+			"existing": "",
+			"filter": "",
+			"filterMatches": "",
+			"filterPlaceholder": "",
+			"finished": "",
+			"input": "",
+			"limit": "",
+			"list": "",
+			"merge": "",
+			"next": "",
+			"overwriteEnabled": "",
+			"overwriteHelp": "",
+			"overwriteLabel": "",
+			"overwritePrompt": "",
+			"pending": "",
+			"prepared": "",
+			"previous": "",
+			"progress": "",
+			"reason": "",
+			"recent": "",
+			"refresh": "",
+			"refreshImports": "",
+			"rejected": "",
+			"replaced": "",
+			"retry": "",
+			"retryUpload": "",
+			"row": "",
+			"savingReplacement": "",
+			"spreadsheetHelp": "",
+			"stage": {
+				"addition": "",
+				"validation": ""
+			},
+			"status": {
+				"cancelled": "",
+				"completed": "",
+				"failed": "",
+				"queued": "",
+				"review": "",
+				"running": ""
+			},
+			"uploading": "",
+			"valid": "",
+			"validate": "",
+			"viewList": "",
+			"viewLists": "",
+			"waiting": ""
+		},
 		"discover-subdomains": {
 			"add_domains_valid_urls_added": "Os novos domínios foram processados, consulte o relatório de estado para obter mais informações.",
 			"add_subdomains_button": "Adicionar {0} subdomínios selecionados",
@@ -930,6 +997,9 @@
 		"category_mail_starttls_dane": {
 			"title": "DANE"
 		},
+		"category_mail_starttls_post_quantum": {
+			"title": "Pós-quântico"
+		},
 		"category_mail_starttls_tls": {
 			"title": "TLS"
 		},
@@ -965,6 +1035,9 @@
 		},
 		"category_web_tls_http": {
 			"title": "HTTP"
+		},
+		"category_web_tls_post_quantum": {
+			"title": "Pós-quântico"
 		},
 		"category_web_tls_tls": {
 			"title": "TLS"
@@ -1602,6 +1675,9 @@
 			},
 			"title": "Função de hash para troca de chaves"
 		},
+		"internet_nl_mail_starttls_tls_pqkexsupport": {
+			"title": "Troca de chaves à prova de computação quântica"
+		},
 		"internet_nl_mail_starttls_tls_secreneg": {
 			"explanation": "<p>Verificamos se os seus servidores de correio (MX) suportam a renegociação segura. </p><p>As versões mais antigas do TLS (anteriores ao TLS 1.3) permitem forçar um novo aperto de mão. Esta chamada renegociação era insegura na sua conceção original. A norma foi reparada e foi acrescentado um mecanismo de renegociação mais seguro. A versão antiga é desde então designada por renegociação insegura e deve ser desactivada.</p><p>Ver <a href=\"https://english.ncsc.nl/publications/publications/2021/january/19/it-security-guidelines-for-transport-layer-security-2.1\">\"IT Security Guidelines for Transport Layer Security (TLS) v2.1\"</a> do NCSC-NL, diretriz B8-1 e quadro 12 (em inglês).</p><hr /><p><strong>Renegociação insegura</strong></p><ul><li>Bom: Desligado (ou N/A para TLS 1.3)</li><li>Insuficiente: Ligado</li></ul>",
 			"rating": {
@@ -2025,6 +2101,9 @@
 				"web_server_ip_address": ""
 			},
 			"title": "Agrafagem OCSP"
+		},
+		"internet_nl_web_https_tls_pqkexsupport": {
+			"title": "Troca de chaves à prova de computação quântica"
 		},
 		"internet_nl_web_https_tls_secreneg": {
 			"explanation": "",

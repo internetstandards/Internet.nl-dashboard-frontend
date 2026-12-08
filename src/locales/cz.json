@@ -603,6 +603,73 @@
 		}
 	},
 	"domain": {
+		"batch": {
+			"cancel": "",
+			"cancelled": "",
+			"checkCorrections": "",
+			"chooseFile": "",
+			"clearFilter": "",
+			"clearRow": "",
+			"close": "",
+			"confirm": "",
+			"confirmOverwrite": "",
+			"continues": "",
+			"correct": "",
+			"correctList": "",
+			"correctRow": "",
+			"domains": "",
+			"dropzoneBrowse": "",
+			"dropzoneFormats": "",
+			"dropzoneTitle": "",
+			"duplicates": "",
+			"existing": "",
+			"filter": "",
+			"filterMatches": "",
+			"filterPlaceholder": "",
+			"finished": "",
+			"input": "",
+			"limit": "",
+			"list": "",
+			"merge": "",
+			"next": "",
+			"overwriteEnabled": "",
+			"overwriteHelp": "",
+			"overwriteLabel": "",
+			"overwritePrompt": "",
+			"pending": "",
+			"prepared": "",
+			"previous": "",
+			"progress": "",
+			"reason": "",
+			"recent": "",
+			"refresh": "",
+			"refreshImports": "",
+			"rejected": "",
+			"replaced": "",
+			"retry": "",
+			"retryUpload": "",
+			"row": "",
+			"savingReplacement": "",
+			"spreadsheetHelp": "",
+			"stage": {
+				"addition": "",
+				"validation": ""
+			},
+			"status": {
+				"cancelled": "",
+				"completed": "",
+				"failed": "",
+				"queued": "",
+				"review": "",
+				"running": ""
+			},
+			"uploading": "",
+			"valid": "",
+			"validate": "",
+			"viewList": "",
+			"viewLists": "",
+			"waiting": ""
+		},
 		"discover-subdomains": {
 			"add_domains_valid_urls_added": "Nové domény byly zpracovány, podrobnosti naleznete ve zprávě o stavu.",
 			"add_subdomains_button": "Přidat {0} vybraných subdomén",
@@ -930,6 +997,9 @@
 		"category_mail_starttls_dane": {
 			"title": "Daně"
 		},
+		"category_mail_starttls_post_quantum": {
+			"title": "Postkvantové"
+		},
 		"category_mail_starttls_tls": {
 			"title": "TLS"
 		},
@@ -965,6 +1035,9 @@
 		},
 		"category_web_tls_http": {
 			"title": "HTTP"
+		},
+		"category_web_tls_post_quantum": {
+			"title": "Postkvantové"
 		},
 		"category_web_tls_tls": {
 			"title": "TLS"
@@ -1602,6 +1675,9 @@
 			},
 			"title": "Hašovací funkce pro výměnu klíčů"
 		},
+		"internet_nl_mail_starttls_tls_pqkexsupport": {
+			"title": "Výměna klíčů odolná proti kvantovým útokům"
+		},
 		"internet_nl_mail_starttls_tls_secreneg": {
 			"explanation": "<p>Zjišťujeme, zda vaše poštovní servery (MX) podporují bezpečné opětovné vyjednávání. </p><p>Starší verze TLS (před TLS 1.3) umožňují vynucení nového handshake. Toto tzv. renegociace bylo v původním návrhu nezabezpečené. Standard byl opraven a byl přidán bezpečnější mechanismus renegociace. Stará verze se od té doby nazývá insecure renegotiation a měla by být zakázána.</p><p>Viz <a href=\"https://english.ncsc.nl/publications/publications/2021/january/19/it-security-guidelines-for-transport-layer-security-2.1\">'IT Security Guidelines for Transport Layer Security (TLS) v2.1'</a> od NCSC-NL, pokyn B8-1 a tabulka 12 (v angličtině).</p><hr /><p><strong>Nezabezpečené opětovné vyjednávání</strong></p><ul><li>Dobré: Vypnuto (nebo N/A pro TLS 1.3)</li><li>Nedostatečné: Zapnuto</li></ul>",
 			"rating": {
@@ -2025,6 +2101,9 @@
 				"web_server_ip_address": ""
 			},
 			"title": "Sešívání OCSP"
+		},
+		"internet_nl_web_https_tls_pqkexsupport": {
+			"title": "Výměna klíčů odolná proti kvantovým útokům"
 		},
 		"internet_nl_web_https_tls_secreneg": {
 			"explanation": "<p>Ověřujeme, zda váš webový server podporuje bezpečné opětovné vyjednávání. </p><p>Starší verze TLS (před TLS 1.3) umožňují vynucení nového handshake. Toto tzv. renegociace bylo v původním návrhu nezabezpečené. Standard byl opraven a byl přidán bezpečnější mechanismus renegociace. Stará verze se od té doby nazývá insecure renegotiation a měla by být zakázána.</p><p>Viz <a href=\"https://english.ncsc.nl/publications/publications/2021/january/19/it-security-guidelines-for-transport-layer-security-2.1\">'IT Security Guidelines for Transport Layer Security (TLS) v2.1'</a> od NCSC-NL, pokyn B8-1 a tabulka 12 (v angličtině).</p><hr /><p><strong>Nezabezpečené opětovné vyjednávání</strong></p><ul><li>Dobré: Vypnuto (nebo N/A pro TLS 1.3)</li><li>Nedostatečné: Zapnuto</li></ul>",
