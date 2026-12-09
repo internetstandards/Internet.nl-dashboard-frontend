@@ -22,7 +22,7 @@
               {{ $t("app.core.reload_application") }}
             </b-button>
           </b-alert>
-          <b-alert variant="danger" :model-value="error_connecting_to_backend">
+          <b-alert variant="danger" :model-value="error_connecting_to_backend || sessionUnavailable">
             {{ $t("app.core.error_connecting_to_backend") }}
             <b-button style="float:right" size="sm" variant="success" v-on:click="reload">
               {{ $t("app.core.reload_application") }}
@@ -76,6 +76,7 @@ const TranslationKeyPanel = __TRANSLATION_EDITOR__
 
 <script>
 import {dashboardStore} from '@/dashboardStore'
+import {allauthStore} from '@/allauthStore'
 import Headroom from "headroom.js";
 import SiteMenu from './components/SiteMenu.vue'
 import {mapState} from 'pinia'
@@ -185,7 +186,10 @@ export default {
     GithubMessage,
     SiteMenu
   },
-  computed: mapState(dashboardStore, ['user', 'config']),
+  computed: {
+    ...mapState(dashboardStore, ['user', 'config']),
+    ...mapState(allauthStore, ['sessionUnavailable']),
+  },
 }
 </script>
 

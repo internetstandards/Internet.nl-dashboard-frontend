@@ -55,6 +55,18 @@ describe('allauth dashboard session', () => {
     expect(dashboard.user).toEqual(anonymousUser)
   })
 
+  it('clears a session service failure after a successful authenticated check', async () => {
+    const error = new Error('Session service unavailable')
+    allauth.getAuth.mockRejectedValueOnce(error)
+    await expect(auth.bootstrap()).rejects.toThrow(error.message)
+    expect(auth.auth).toBeNull()
+    expect(auth.sessionUnavailable).toBe(true)
+
+    await auth.refreshAuth()
+    expect(auth.sessionUnavailable).toBe(false)
+    expect(dashboard.user.account_id).toBe(42)
+  })
+
   it('finishes loading the session even when configuration fails', async () => {
     const error = new Error('Configuration unavailable')
     allauth.getConfig.mockRejectedValue(error)
