@@ -113,6 +113,7 @@ export function getSessionToken() {
 }
 
 async function request(method, path, data, headers) {
+  const checkingSession = method === 'GET' && path === URLs.SESSION
   const options = {
     method,
     headers: {
@@ -123,6 +124,10 @@ async function request(method, path, data, headers) {
 
   if (settings.withCredentials) {
     options.credentials = 'include'
+  }
+
+  if (checkingSession) {
+    options.cache = 'no-store'
   }
 
   if (path !== URLs.CONFIG) {
@@ -143,7 +148,13 @@ async function request(method, path, data, headers) {
   }
 
   const response = await fetch(settings.baseUrl + path, options)
+  if (checkingSession && ![200, 401, 410].includes(response.status)) {
+    throw new Error(`Unable to check the session (HTTP ${response.status}).`)
+  }
   const message = await response.json()
+  if (checkingSession && message?.status !== response.status) {
+    throw new Error('Allauth returned an invalid session response.')
+  }
 
   if (message.status === 410) {
     tokenStorage.removeItem('sessionToken')

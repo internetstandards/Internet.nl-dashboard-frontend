@@ -21,6 +21,15 @@ test('allauth provides dashboard account data across login, reload and logout', 
   await expect(page).toHaveURL(/\/domains$/)
   await expect(page.getByRole('button', {name: /Browser uploads/})).toBeVisible()
 
+  // An initial anonymous response can be stale even while the browser has a valid session cookie.
+  await page.route('**/auth/session', route => route.fulfill({
+    status: 401,
+    json: {status: 401, data: {flows: [{id: 'login'}]}, meta: {is_authenticated: false}},
+  }), {times: 1})
+  await page.goto('/domains')
+  await expect(page.getByRole('button', {name: /Browser uploads/})).toBeVisible()
+  await expect(page).toHaveURL(/\/domains$/)
+
   await page.reload()
   await expect(page).toHaveURL(/\/domains$/)
   await page.getByRole('button', {name: 'Account', exact: true}).click()
@@ -37,4 +46,14 @@ test('allauth provides dashboard account data across login, reload and logout', 
   await expect(page).toHaveURL(/\/account\/login$/)
   expect(legacyRequests).toEqual([])
   expect(pageErrors).toEqual([])
+})
+
+test('a session service failure leaves the protected URL open with a connection error', async ({page}) => {
+  await page.route('https://matomo.internet.nl/**', route => route.abort())
+  await page.route('**/auth/session', route => route.fulfill({status: 503, json: {status: 503}}))
+
+  await page.goto('/domains')
+  await expect(page.getByRole('alert').filter({hasText: 'Could not connect to data server.'})).toBeVisible()
+  await expect(page).toHaveURL(/\/domains$/)
+  await expect(page.locator('#login-identifier')).toHaveCount(0)
 })

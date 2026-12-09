@@ -12,6 +12,7 @@ export const allauthStore = defineStore('allauth', {
     config: null,
     loading: false,
     bootstrapped: false,
+    sessionUnavailable: false,
     lastError: null
   }),
 
@@ -47,6 +48,7 @@ export const allauthStore = defineStore('allauth', {
 
       authChangeHandler = (event) => {
         this.auth = event.detail
+        this.sessionUnavailable = false
         this.syncDashboardSession()
       }
 
@@ -60,7 +62,13 @@ export const allauthStore = defineStore('allauth', {
     },
 
     async loadAuth() {
-      this.auth = await allauth.getAuth()
+      try {
+        this.auth = await allauth.getAuth()
+      } catch (error) {
+        this.sessionUnavailable = true
+        throw error
+      }
+      this.sessionUnavailable = false
       this.syncDashboardSession()
       return this.auth
     },

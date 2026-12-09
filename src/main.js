@@ -85,51 +85,42 @@ app.mixin(
   }
 )
 
-const store = dashboardStore()
 const authStore = allauthStore()
+let sessionCheck
 
 authStore.bootstrap().catch(error => {
   console.error('Unable to bootstrap allauth configuration/session.', error)
 }).then(async () => {
-  router.beforeEach((to, from, next) => {
+  router.beforeEach(async to => {
     if (to.fullPath.startsWith('/#')) {
       window.location = to.fullPath.substring(2)
-      return
+      return false
     }
 
-    const isAllauthRoute = to.matched.some((route) => route.meta?.allauth)
-    if (isAllauthRoute) {
-      const requiresAuth = to.matched.some((route) => route.meta?.requiresAuth)
-      const requiresAnon = to.matched.some((route) => route.meta?.requiresAnon)
-      const requiresSignupOpen = to.matched.some((route) => route.meta?.requiresSignupOpen)
-
-      if (requiresAuth && !store.user.is_authenticated) {
-        const nextParam = encodeURIComponent(to.fullPath)
-        next(`/account/login?next=${nextParam}`)
-        return
+    const {allauth, access, requiresAuth, requiresAnon, requiresSignupOpen} = to.meta
+    const needsAuth = requiresAuth || access === 'private'
+    if ((needsAuth && !authStore.isAuthenticated) || (requiresAnon && authStore.sessionUnavailable)) {
+      // Confirm the session before redirecting, including when another tab signed in.
+      sessionCheck ??= authStore.refreshAuth().finally(() => { sessionCheck = undefined })
+      try {
+        await sessionCheck
+      } catch (error) {
+        console.error('Unable to verify the dashboard session.', error)
+        return false
       }
-
-      if (requiresAnon && store.user.is_authenticated) {
-        next('/domains')
-        return
-      }
-
-      if (requiresSignupOpen && authStore.config?.data?.account?.is_open_for_signup === false) {
-        next('/account/login')
-        return
-      }
-
-      next()
-      return
     }
 
-    const nearestWithAccess = to.matched.slice().reverse().find((route) => route.meta && route.meta.access)
-    if (!nearestWithAccess || nearestWithAccess.meta.access === 'public' || store.user.is_authenticated) {
-      next()
-      return
+    if (needsAuth && !authStore.isAuthenticated) {
+      return allauth ? {path: '/account/login', query: {next: to.fullPath}} : {name: 'login'}
     }
 
-    next({name: 'login'})
+    if (requiresAnon && authStore.isAuthenticated) {
+      return '/domains'
+    }
+
+    if (requiresSignupOpen && authStore.config?.data?.account?.is_open_for_signup === false) {
+      return '/account/login'
+    }
   })
 
   if (__TRANSLATION_EDITOR__) {
