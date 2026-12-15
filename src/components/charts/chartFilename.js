@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import {format} from 'date-fns'
+import {format} from 'date-fns/format'
 
 // Base name without the image extension.
 export function chartFilename(reports, chartType, category, date = new Date()) {

@@ -1,22 +1,49 @@
 import {createI18n} from 'vue-i18n'
-
-
-import nl from "./locales/nl.json";
-import en from "./locales/en.json";
-import fr from "./locales/fr.json";
-import de from "./locales/de.json";
-import pt from "./locales/pt.json";
-import dk from "./locales/dk.json";
-import cz from "./locales/cz.json";
-
+import {enGB} from 'date-fns/locale/en-GB'
+import en from './locales/en.json'
 
 const i18n = createI18n({
-  // todo: locale from store
-  // locale: store.state.locale || 'en',
-  // something vue-i18n options here ...
+  locale: 'en',
   warnHtmlMessage: false,
   fallbackLocale: 'en',
-  messages: {nl: nl, en: en, fr: fr, de: de, pt: pt, dk: dk, cz: cz},
+  messages: {en},
 })
+
+export const dateLocales = {en: enGB}
+
+const loadDates = {
+  nl: () => import('date-fns/locale/nl'),
+  fr: () => import('date-fns/locale/fr'),
+  de: () => import('date-fns/locale/de'),
+  pt: () => import('date-fns/locale/pt'),
+  dk: () => import('date-fns/locale/da'),
+  cz: () => import('date-fns/locale/cs'),
+}
+const messages = import.meta.glob(['./locales/*.json', '!./locales/en.json'], {import: 'default'})
+let latestRequest = 0
+
+export async function activateLocale(locale) {
+  const request = ++latestRequest
+  if (!Object.hasOwn(dateLocales, locale)) {
+    if (!Object.hasOwn(loadDates, locale)) return false
+    try {
+      const [translations, dates] = await Promise.all([
+        messages[`./locales/${locale}.json`](),
+        loadDates[locale](),
+      ])
+      i18n.global.setLocaleMessage(locale, translations)
+      dateLocales[locale] = dates.default
+    } catch (error) {
+      console.error('Unable to load locale', locale, error)
+      return false
+    }
+  }
+
+  // A later language selection may have finished while this download was in flight.
+  if (request !== latestRequest) return false
+  i18n.global.locale = locale
+  document.documentElement.lang = {dk: 'da', cz: 'cs'}[locale] ?? locale
+  return true
+}
 
 export default i18n

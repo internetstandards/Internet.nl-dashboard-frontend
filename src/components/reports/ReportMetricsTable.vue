@@ -16,7 +16,7 @@
     <div class="d-flex flex-wrap gap-2 align-items-center my-3">
       <label class="visually-hidden" for="url_filter">{{ $t('report.report-table-virtual-list.report.url_filter') }}</label>
       <b-input
-        id="url_filter" v-model="query" type="search" debounce="150"
+        id="url_filter" v-model="query" type="search" :debounce="rows.length <= 1000 ? 75 : 150"
         :placeholder="$t('report.report-table-virtual-list.report.url_filter')"
       />
       <span class="text-secondary" role="status">{{ count }} / {{ rows.length }}</span>

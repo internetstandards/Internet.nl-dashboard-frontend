@@ -67,11 +67,11 @@
 
 
         <b-tab id="report-graphs" :title='$t("report.page.tab_graphs")' lazy>
-          <ReportCharts :reports="reports" :show_timeline="!tags_applied"/>
+          <AsyncReportCharts :reports="reports" :show_timeline="!tags_applied"/>
         </b-tab>
 
         <b-tab id="report-changes" :title='$t("report.page.tab_changes")' lazy>
-          <ReportImprovementAndRegressions :report_id="reports[0].id"/>
+          <AsyncReportChanges :report_id="reports[0].id"/>
         </b-tab>
 
       </b-tabs>
@@ -80,7 +80,7 @@
 </template>
 
 <script lang="ts">
-import ReportCharts from '@/components/reports/ReportCharts.vue'
+import {defineAsyncComponent} from 'vue'
 
 import ReportMetricsTable from '@/components/reports/ReportMetricsTable.vue'
 import report_mixin from '@/components/reports/report_mixin.vue'
@@ -91,7 +91,6 @@ import ReportDownload from '@/components/reports/ReportDownload.vue'
 import ReportSelection from "@/components/reports/ReportSelection.vue";
 import {mapState} from 'pinia'
 import SharingConfiguration from '@/components/reports/SharingConfiguration.vue'
-import ReportImprovementAndRegressions from "@/components/reports/ReportImprovementAndRegressions.vue";
 import ReportTableWidthToggle from '@/components/reports/ReportTableWidthToggle.vue'
 
 import {dashboardStore} from '@/dashboardStore'
@@ -100,9 +99,9 @@ import {reportIdsFromRoute, routeForReportIds, sameReportIds} from '@/components
 export default {
   components: {
     ReportTableWidthToggle,
-    ReportImprovementAndRegressions,
+    AsyncReportChanges: defineAsyncComponent(() => import('./ReportImprovementAndRegressions.vue')),
     ReportSelection,
-    ReportCharts,
+    AsyncReportCharts: defineAsyncComponent(() => import('./ReportCharts.vue')),
 
     ReportComparisonPicker,
     ReportHeader,

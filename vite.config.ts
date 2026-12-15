@@ -14,6 +14,11 @@ const liveApi = process.env.INTERNETNL_API
 
 // https://vite.dev/config/
 export default defineConfig({
+  optimizeDeps: {
+    // The component resolver adds these imports after Vite's initial dependency scan.
+    entries: ['index.html'],
+    include: ['bootstrap-vue-next/components/*', 'bootstrap-vue-next/directives/*'],
+  },
   server: {
     // Keep Django session and CSRF cookies on the development origin.
     proxy: liveApi ? {

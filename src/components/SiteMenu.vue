@@ -152,7 +152,7 @@
               <template #button-content><i-bi-flag />  {{ $t("app.locale." + $i18n.locale) }}</template>
               <b-dropdown-item v-for="(lang_code, index) in supported_languages" :key="index" :disabled="lang_code === $i18n.locale" @click="set_locale(lang_code)">
                 <span>
-                <i-bi-check v-if="lang_code === locale"/>
+                <i-bi-check v-if="lang_code === $i18n.locale"/>
                 {{ $t("app.locale." + lang_code) }}
                 </span>
               </b-dropdown-item>
@@ -169,6 +169,7 @@
 </template>
 <script lang="ts">
 import ScanTypeIcon from "@/components/ScanTypeIcon.vue";
+import {activateLocale} from '@/i18n'
 import { dashboardStore } from '@/dashboardStore'
 import {mapState} from "pinia";
 
@@ -202,13 +203,10 @@ export default {
   },
 
   methods: {
-    set_locale: function (locale) {
-      // console.log(`Switching app to language: ${locale}.`);
-      if (!this.config.app.supported_languages.includes(locale))
-        return
-
-      this.store.set_locale(locale);
-      this.$i18n.locale = locale;
+    async set_locale(locale) {
+      if (this.config.app.supported_languages.includes(locale) && await activateLocale(locale)) {
+        this.store.set_locale(locale)
+      }
     },
   },
   watch: {

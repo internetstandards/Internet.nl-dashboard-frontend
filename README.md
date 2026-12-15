@@ -44,6 +44,25 @@ make test
 pnpm run lint
 ```
 
+### Measure page and report performance
+
+```sh
+pnpm exec playwright install --only-shell chromium
+pnpm run perf
+```
+
+This builds the deploy version and serves it locally. Chromium runs each page
+five times with a fresh browser context, 2× CPU slowdown and a 100 ms delay per
+mock API response. No backend or account is required. Compare medians on the
+same machine under similar load.
+
+The home page uses 68 public reports across four timelines. The signed-in
+report uses 500 domains. `rowsMs` measures navigation to the first table row,
+`fcpMs` and `lcpMs` measure first and largest contentful paint, and `filterMs`
+measures input to a single matching row, including the debounce delay. `jsKB`
+is the decoded JavaScript size in decimal kilobytes. The benchmark excludes
+real server latency, external analytics and production network conditions.
+
 
 
 ## Translations

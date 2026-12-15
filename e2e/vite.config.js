@@ -2,6 +2,7 @@ import {mergeConfig} from 'vite'
 import config from '../vite.config.ts'
 
 export default mergeConfig(config, {
+  cacheDir: 'node_modules/.vite-e2e',
   server: {
     host: '127.0.0.1', port: 4173, strictPort: true,
     // Keep Vite from reloading a page in the middle of a browser test.

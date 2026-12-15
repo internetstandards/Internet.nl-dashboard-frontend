@@ -176,6 +176,7 @@ declare module 'vue' {
     ScanMonitor: typeof import('./src/components/scans/ScanMonitor.vue')['default']
     ScanMonitorScan: typeof import('./src/components/scans/ScanMonitorScan.vue')['default']
     ScanTypeIcon: typeof import('./src/components/ScanTypeIcon.vue')['default']
+    ScoreRing: typeof import('./src/components/charts/ScoreRing.vue')['default']
     ServerResponse: typeof import('./src/components/ServerResponse.vue')['default']
     SharedReport: typeof import('./src/components/reports/SharedReport.vue')['default']
     SharedReportLatest: typeof import('./src/components/reports/SharedReportLatest.vue')['default']

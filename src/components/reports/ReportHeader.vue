@@ -8,11 +8,7 @@
         class="card w-100 border-0 shadow-sm" :aria-labelledby="`report-title-${index}`"
       >
         <div class="card-body d-flex align-items-center gap-3">
-          <Donut
-            class="flex-shrink-0"
-            :data="{score: report.average_internet_nl_score, rest: 100 - report.average_internet_nl_score}"
-            :axis="['score', 'rest']" :elements="['donut']" :tooltip="false" :width="96" :height="96"
-          />
+          <ScoreRing class="flex-shrink-0" :score="report.average_internet_nl_score" :size="96" show-label />
           <div class="text-break w-100">
             <h2 :id="`report-title-${index}`" class="mt-0 mb-1">
               <span class="d-block fs-6 lh-sm mb-1" :style="{color: comparisonColors[index]}">
@@ -49,12 +45,12 @@
 
 <script lang="ts">
 import ScanTypeIcon from '@/components/ScanTypeIcon.vue'
-import Donut from '@/components/charts/donut.vue'
+import ScoreRing from '@/components/charts/ScoreRing.vue'
 import {comparisonColors} from '@/components/charts/reportColors'
 import AppliedTags from '@/components/reports/AppliedTags.vue'
 
 export default {
-  components: {AppliedTags, Donut, ScanTypeIcon},
+  components: {AppliedTags, ScoreRing, ScanTypeIcon},
   setup: () => ({comparisonColors}),
   props: {
     reports: {type: Array, required: true},
