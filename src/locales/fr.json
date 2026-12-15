@@ -2506,6 +2506,7 @@
 			},
 			"report": {
 				"empty_report": "Il semble que ce rapport soit vide... avez-vous trop filtré ?",
+				"hide_empty_domains": "Masquer les domaines sans résultats de mesure",
 				"intro": "Ce tableau présente les résultats détaillés par catégorie. Il est possible de comparer ce rapport à un second rapport. Dans ce cas, les indicateurs de progrès sont ajoutés au premier rapport, le cas échéant. Les domaines du second rapport sont seulement comparés, ils ne sont pas affichés.",
 				"title": "Tableau des métriques",
 				"url_filter": "Filtre sur le domaine...",

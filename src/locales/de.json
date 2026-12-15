@@ -2506,6 +2506,7 @@
 			},
 			"report": {
 				"empty_report": "Es sieht so aus, als ob dieser Bericht leer ist... haben Sie zu viel gefiltert?",
+				"hide_empty_domains": "Domains ohne Messergebnisse ausblenden",
 				"intro": "Diese Tabelle zeigt detaillierte Ergebnisse pro Kategorie. Es ist möglich, diesen Bericht mit einem zweiten Bericht zu vergleichen. In diesem Fall werden die Fortschrittsindikatoren dem ersten Bericht hinzugefügt, sofern zutreffend. Die Bereiche des zweiten Berichts werden nur verglichen, nicht angezeigt.",
 				"title": "Tabelle der Metriken",
 				"url_filter": "Filter auf Domäne...",

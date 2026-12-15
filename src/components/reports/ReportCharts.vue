@@ -62,3 +62,12 @@ export default {
   }
 }
 </script>
+
+<style>
+@media print {
+  #report-template canvas.graph-image {
+    height: 60% !important;
+    width: 60% !important;
+  }
+}
+</style>

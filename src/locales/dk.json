@@ -2506,6 +2506,7 @@
 			},
 			"report": {
 				"empty_report": "Det ser ud til, at denne rapport er tom ... har du filtreret for meget?",
+				"hide_empty_domains": "Skjul domæner uden måleresultater",
 				"intro": "Denne tabel viser detaljerede resultater pr. kategori. Det er muligt at sammenligne denne rapport med en anden rapport. I så fald tilføjes fremskridtsindikatorer til den første rapport, hvor det er relevant. Domænerne i den anden rapport sammenlignes kun, de vises ikke.",
 				"title": "Tabel med målinger",
 				"url_filter": "Filtrer på domæne...",

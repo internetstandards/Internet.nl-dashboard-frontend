@@ -42,8 +42,11 @@
           class="start-on-new-page"
           :full-width="metrics_full_width"
         >
-          <ReportTableWidthToggle v-model="metrics_full_width" />
-          <ReportTableVirtualList :reports="reports" :load_comparison_with_current="false"/>
+          <ReportMetricsTable :reports="reports" :load_comparison_with_current="false">
+            <template #actions>
+              <ReportTableWidthToggle v-model="metrics_full_width" />
+            </template>
+          </ReportMetricsTable>
         </content-block>
       </template>
     </div>
@@ -57,14 +60,14 @@ import ReportPasswords from './ReportPasswords.vue'
 import report_mixin from './report_mixin.vue'
 import report_mixin_2 from './report_mixin_2.vue'
 import ReportHeader from './ReportHeader.vue'
-import ReportTableVirtualList from "@/components/reports/ReportTableVirtualList.vue";
+import ReportMetricsTable from "@/components/reports/ReportMetricsTable.vue";
 import ReportTableWidthToggle from '@/components/reports/ReportTableWidthToggle.vue'
 
 
 export default {
   components: {
     ReportTableWidthToggle,
-    ReportTableVirtualList,
+    ReportMetricsTable,
     ReportCharts,
     ReportPasswords,
     ReportHeader,

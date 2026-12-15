@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <template>
-  <div class="d-none d-xl-flex justify-content-end mb-3 do-not-print">
+  <div class="d-none d-xl-flex do-not-print">
     <b-button
       type="button"
       size="sm"

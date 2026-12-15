@@ -2506,6 +2506,7 @@
 			},
 			"report": {
 				"empty_report": "Parece que este relatório está vazio... filtrou demasiado?",
+				"hide_empty_domains": "Ocultar domínios sem resultados de medição",
 				"intro": "Este quadro apresenta resultados pormenorizados por categoria. É possível comparar este relatório com um segundo relatório. Nesse caso, os indicadores de progresso são acrescentados ao primeiro relatório, quando aplicável. Os domínios do segundo relatório são apenas comparados, não apresentados.",
 				"title": "Tabela de métricas",
 				"url_filter": "Filtro no domínio...",

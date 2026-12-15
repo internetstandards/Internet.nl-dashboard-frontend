@@ -44,6 +44,9 @@ importers:
       qrcode.vue:
         specifier: ^3.9.1
         version: 3.9.1(vue@3.5.35(typescript@5.6.3))
+      tabulator-tables:
+        specifier: ^6.7.1
+        version: 6.7.1
       vue:
         specifier: ^3.5.35
         version: 3.5.35(typescript@5.6.3)
@@ -2451,6 +2454,9 @@ packages:
   synckit@0.11.13:
     resolution: {integrity: sha512-eNRKgb3z66Yp3D2CixVujOUvXLFUTij/zVnV8KRyvFdQwpz7I5DS8UfRkTeLzb64u+dkzDSdelE24izu+zSSUg==}
     engines: {node: ^14.18.0 || >=16.0.0}
+
+  tabulator-tables@6.7.1:
+    resolution: {integrity: sha512-6CMy17XdemQaIdg1BOqD5K6nzF2xoD47eRNiBYJBK+QrLWji7sgukyPjKXYrjRdWLwbGENdUsiAYJrNS3XeUfw==}
 
   tinybench@2.9.0:
     resolution: {integrity: sha512-0+DUvqWMValLmha6lr4kD8iAMK1HzV0/aKnCtWb9v9641TnP/MFb7Pc2bxoxQjTXAErryXVgUOfv2YqNllqGeg==}
@@ -5104,6 +5110,8 @@ snapshots:
   synckit@0.11.13:
     dependencies:
       '@pkgr/core': 0.3.6
+
+  tabulator-tables@6.7.1: {}
 
   tinybench@2.9.0: {}
 

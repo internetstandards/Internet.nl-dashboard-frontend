@@ -45,8 +45,11 @@
             class="start-on-new-page"
             :full-width="metrics_full_width"
           >
-            <ReportTableWidthToggle v-model="metrics_full_width" />
-            <ReportTableVirtualList :reports="reports" :load_comparison_with_current="!tags_applied"/>
+            <ReportMetricsTable :reports="reports" :load_comparison_with_current="!tags_applied">
+              <template #actions>
+                <ReportTableWidthToggle v-model="metrics_full_width" />
+              </template>
+            </ReportMetricsTable>
           </content-block>
         </b-tab>
 
@@ -67,7 +70,7 @@
 <script>
 import ReportCharts from '@/components/reports/ReportCharts.vue'
 
-import ReportTableVirtualList from '@/components/reports/ReportTableVirtualList.vue'
+import ReportMetricsTable from '@/components/reports/ReportMetricsTable.vue'
 import report_mixin from '@/components/reports/report_mixin.vue'
 import report_mixin_2 from '@/components/reports/report_mixin_2.vue'
 import ReportHeader from '@/components/reports/ReportHeader.vue'
@@ -91,7 +94,7 @@ export default {
     ReportHeader,
     ReportDownload,
     SharingConfiguration,
-    ReportTableVirtualList
+    ReportMetricsTable
   },
   mixins: [report_mixin, report_mixin_2],
   name: 'report',

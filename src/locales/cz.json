@@ -2506,6 +2506,7 @@
 			},
 			"report": {
 				"empty_report": "Vypadá to, že tato zpráva je prázdná... filtrovali jste příliš mnoho?",
+				"hide_empty_domains": "Skrýt domény bez výsledků měření",
 				"intro": "V této tabulce jsou uvedeny podrobné výsledky pro jednotlivé kategorie. Tuto zprávu je možné porovnat s druhou zprávou. V takovém případě jsou ukazatele pokroku případně doplněny do první zprávy. Domény druhé zprávy se pouze porovnávají, nezobrazují se.",
 				"title": "Tabulka metrik",
 				"url_filter": "Filtr na doméně...",

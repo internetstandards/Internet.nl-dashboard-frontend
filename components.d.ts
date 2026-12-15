@@ -66,6 +66,7 @@ declare module 'vue' {
     BTd: typeof import('bootstrap-vue-next/components/BTable')['BTd']
     BTh: typeof import('bootstrap-vue-next/components/BTable')['BTh']
     BThead: typeof import('bootstrap-vue-next/components/BTable')['BThead']
+    BTooltip: typeof import('bootstrap-vue-next/components/BTooltip')['BTooltip']
     BTr: typeof import('bootstrap-vue-next/components/BTable')['BTr']
     Chart_mixin: typeof import('./src/components/charts/chart_mixin.vue')['default']
     ChartDataTable: typeof import('./src/components/charts/ChartDataTable.vue')['default']
@@ -93,6 +94,7 @@ declare module 'vue' {
     GithubMessage: typeof import('./src/components/GithubMessage.vue')['default']
     HomePage: typeof import('./src/components/home/HomePage.vue')['default']
     IBiArrowCounterclockwise: typeof import('~icons/bi/arrow-counterclockwise')['default']
+    IBiArrowLeft: typeof import('~icons/bi/arrow-left')['default']
     IBiArrowRepeat: typeof import('~icons/bi/arrow-repeat')['default']
     IBiArrowsFullscreen: typeof import('~icons/bi/arrows-fullscreen')['default']
     IBiBoxArrowInRight: typeof import('~icons/bi/box-arrow-in-right')['default']
@@ -156,11 +158,10 @@ declare module 'vue' {
     ReportHeader: typeof import('./src/components/reports/ReportHeader.vue')['default']
     ReportImprovementAndRegressions: typeof import('./src/components/reports/ReportImprovementAndRegressions.vue')['default']
     ReportImprovementAndRegressionsTable: typeof import('./src/components/reports/ReportImprovementAndRegressionsTable.vue')['default']
+    ReportMetricsTable: typeof import('./src/components/reports/ReportMetricsTable.vue')['default']
     ReportPasswords: typeof import('./src/components/reports/ReportPasswords.vue')['default']
     ReportSelection: typeof import('./src/components/reports/ReportSelection.vue')['default']
     ReportTableLegend: typeof import('./src/components/reports/ReportTableLegend.vue')['default']
-    ReportTableVirtualList: typeof import('./src/components/reports/ReportTableVirtualList.vue')['default']
-    ReportTableVirtualListRecord: typeof import('./src/components/reports/ReportTableVirtualListRecord.vue')['default']
     ReportTableWidthToggle: typeof import('./src/components/reports/ReportTableWidthToggle.vue')['default']
     ReportTagFilter: typeof import('./src/components/reports/ReportTagFilter.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
@@ -198,6 +199,5 @@ declare module 'vue' {
   export interface ComponentCustomProperties {
     vBModal: typeof import('bootstrap-vue-next/directives/BModal')['vBModal']
     vBToggle: typeof import('bootstrap-vue-next/directives/BToggle')['vBToggle']
-    vBTooltip: typeof import('bootstrap-vue-next/directives/BTooltip')['vBTooltip']
   }
 }

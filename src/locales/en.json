@@ -2507,6 +2507,7 @@
 			},
 			"report": {
 				"empty_report": "It looks like this report is empty... did you filter too much?",
+				"hide_empty_domains": "Hide domains without metric results",
 				"intro": "This table shows detailed results per category. It is possible to compare this report to a second report. In that case, progress indicators are added to the first report where applicable. The domains of the second report are only compared, not displayed.",
 				"title": "Metrics table",
 				"url_filter": "Filter on domain...",

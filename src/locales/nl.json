@@ -2507,6 +2507,7 @@
 			},
 			"report": {
 				"empty_report": "Geen meetgegevens gevonden, wordt er misschien teveel gefilterd?",
+				"hide_empty_domains": "Domeinen zonder meetresultaten verbergen",
 				"intro": "Deze tabel toont de details van het rapport. Het is mogelijk dit rapport te vergelijken met een vorig of ander rapport. Wanneer deze vergelijking wordt gemaakt, wordt bij de gegevens van het eerste rapport voortgangsindicatoren geplaats waar relevant. De domeinen van het tweede rapport worden alleen vergeleken, niet getoond.",
 				"title": "Meetwaardentabel",
 				"url_filter": "Filter op domein...",
