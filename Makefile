@@ -19,6 +19,10 @@ node_modules/.modules.yaml: package.json pnpm-lock.yaml
 run: setup
 	pnpm run dev --host 0.0.0.0
 
+run-internetnl: setup
+	@echo "Using the live Internet.nl dashboard. Changes affect production data."
+	VITE_VUE_APP_DJANGO_PATH= INTERNETNL_API=https://dashboard.internet.nl pnpm run dev --host 127.0.0.1
+
 # This option takes the env.deploy file and applies it during build.
 build: setup
 	pnpm run build --mode deploy

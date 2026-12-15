@@ -14,6 +14,15 @@ npm install
 make run
 ```
 
+To develop against the live API at `https://dashboard.internet.nl`, run
+
+```sh
+make run-internetnl
+```
+
+Open the `127.0.0.1` URL printed by Vite. Use a separate browser profile to keep
+live session cookies separate from other local apps. **Changes affect production data.**
+
 ### Type-Check, Compile and Minify for Production
 
 ```sh

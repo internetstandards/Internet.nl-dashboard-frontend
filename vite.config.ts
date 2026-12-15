@@ -10,8 +10,26 @@ import Components from 'unplugin-vue-components/vite'
 import {BootstrapVueNextResolver} from 'bootstrap-vue-next'
 import {translationEditorPlugin} from './vite.translation-editor'
 
+const liveApi = process.env.INTERNETNL_API
+
 // https://vite.dev/config/
 export default defineConfig({
+  server: {
+    // Keep Django session and CSRF cookies on the development origin.
+    proxy: liveApi ? {
+      '/api/': {
+        target: liveApi,
+        changeOrigin: true,
+        configure(proxy) {
+          proxy.on('proxyReq', (proxyReq, req) => {
+            if (req.headers.origin === `http://127.0.0.1:${req.socket.localPort}`) {
+              proxyReq.setHeader('Origin', liveApi)
+            }
+          })
+        },
+      },
+    } : undefined,
+  },
   define: {
     __TRANSLATION_EDITOR__: false,
   },
