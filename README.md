@@ -1,11 +1,14 @@
 # dashboard_frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+The dashboard uses Vue 3 and Vite.
 
 ## Project Setup
 
+Use Node.js 26 and the pnpm version pinned in `package.json`. With Nix,
+run `nix develop` to enter the development shell.
+
 ```sh
-npm install
+make setup
 ```
 
 ### Compile and Hot-Reload for Development
@@ -23,7 +26,7 @@ make run-internetnl
 Open the `127.0.0.1` URL printed by Vite. Use a separate browser profile to keep
 live session cookies separate from other local apps. **Changes affect production data.**
 
-### Type-Check, Compile and Minify for Production
+### Compile and Minify for Production
 
 ```sh
 make build
@@ -32,13 +35,13 @@ make build
 ### Run Unit Tests with [Vitest](https://vitest.dev/)
 
 ```sh
-npm run test:unit
+make test
 ```
 
 ### Lint with [ESLint](https://eslint.org/)
 
 ```sh
-npm run lint
+pnpm run lint
 ```
 
 

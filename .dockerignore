@@ -1,6 +1,10 @@
 .git
 .github
 .idea
+.cache
+.direnv
 .pnpm-store
 dist
 node_modules
+playwright-report
+test-results

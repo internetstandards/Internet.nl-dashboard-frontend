@@ -20,7 +20,8 @@ app.config.globalProperties.$baseUrl = import.meta.env.VITE_VUE_APP_DJANGO_PATH;
 const pinia = createPinia()
 pinia.use(piniaPluginPersistedstate)
 app.use(pinia)
-app.use(VueMatomo, matomoConfig)
+// Vite can expose the UMD module with its plugin under the default export.
+app.use(VueMatomo.default ?? VueMatomo, matomoConfig)
 app.component('content-block', ContentBlock)
 app.component('loading', loading)
 app.component('server-response', server_response)

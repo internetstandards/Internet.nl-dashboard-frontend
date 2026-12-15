@@ -257,7 +257,7 @@ test('single validates and adds one domain from free text', async ({page}) => {
   await dialog.locator('textarea').fill('example.nl')
   await dialog.getByRole('button', {name: 'Check domains', exact: true}).click()
   await progress.getByRole('button', {name: 'Resolve and add valid domains'}).click()
-  await expect(progress.getByText('1 domains have been added.', {exact: true})).toBeVisible()
+  await expect(progress.getByText('1 domain has been added.', {exact: true})).toBeVisible()
   await dialog.getByRole('button', {name: 'Close', exact: true}).click()
   await expect(page.locator('.domain-table').getByText('example.nl', {exact: true})).toBeVisible()
 })

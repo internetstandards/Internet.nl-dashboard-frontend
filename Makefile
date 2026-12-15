@@ -10,10 +10,10 @@ lint:
 audit:
 	pnpm audit
 
-test:
-	# TODO
+test: setup
+	pnpm run test:unit --run
 
-node_modules/.modules.yaml: package.json pnpm-lock.yaml
+node_modules/.modules.yaml: package.json pnpm-lock.yaml pnpm-workspace.yaml
 	pnpm install --frozen-lockfile
 
 run: setup

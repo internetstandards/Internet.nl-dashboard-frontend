@@ -37,18 +37,16 @@ const publicRoutes = [
     meta: {title: 'login', access: 'public'}
   },
   {
-    path: '/shared/report/:report',
+    path: '/shared/report/:report/:compare_with?',
     component: SharedReportViaNumbersInUrl,
     meta: {title: 'reports', access: 'public'},
-    'name': 'shared_report',
-    alias: ['/shared/report/:report/:compare_with']
+    name: 'shared_report'
   },
   {
-    path: '/published/:account/',
+    path: '/published/:account/:list_id?/',
     component: PublicReportsPerAccount,
     meta: {title: 'reports', access: 'public'},
-    'name': 'published_report',
-    alias: ['/published/:account/:list_id/']
+    name: 'published_report'
   },
   {
     path: '/latest/:list_id/',

@@ -1,4 +1,5 @@
-import {describe, expect, it, vi} from 'vitest'
+import {describe, expect, it} from 'vitest'
+import router from '@/router/router'
 
 import {
   reportIdsFromRoute,
@@ -13,9 +14,17 @@ describe('report routes', () => {
     })).toEqual([48, 49, 50])
   })
 
-  it('builds a three-report Vue Router destination', async () => {
-    const consoleWarning = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const {default: router} = await import('@/router/router')
+  it.each([
+    ['/shared/report/48', 'shared_report', {report: '48'}],
+    ['/shared/report/48/49', 'shared_report', {report: '48', compare_with: '49'}],
+    ['/published/1/', 'published_report', {account: '1'}],
+    ['/published/1/2/', 'published_report', {account: '1', list_id: '2'}],
+  ])('resolves and rebuilds public report URL %s', (path, name, params) => {
+    expect(router.resolve(path)).toMatchObject({name, params})
+    expect(router.resolve({name, params}).fullPath).toBe(path)
+  })
+
+  it('builds a three-report Vue Router destination', () => {
     const destination = routeForReportIds([48, 49, 50])
 
     expect(destination).toEqual({
@@ -23,7 +32,6 @@ describe('report routes', () => {
       params: {report: 48, compare_with: 49, compare_with_2: 50},
     })
     expect(router.resolve(destination).fullPath).toBe('/report/48/49/50')
-    consoleWarning.mockRestore()
   })
 
   it('builds the empty, single, and two-report destinations', () => {

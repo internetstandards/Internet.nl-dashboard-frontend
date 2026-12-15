@@ -361,10 +361,7 @@ describe('instant spreadsheet uploads', () => {
       Object.defineProperty(input.element, 'files', {value: [file]})
       await input.trigger('change')
     } else {
-      await wrapper.get('.spreadsheet-drop-zone').trigger('dragenter')
-      expect(wrapper.get('.spreadsheet-drop-zone').classes()).toContain('is-dragging')
       await wrapper.get('.spreadsheet-drop-zone').trigger('drop', {dataTransfer: {files: [file]}})
-      expect(wrapper.get('.spreadsheet-drop-zone').classes()).not.toContain('is-dragging')
     }
     await flushPromises()
     expect(http.post).toHaveBeenCalledTimes(1)
@@ -383,14 +380,18 @@ describe('instant spreadsheet uploads', () => {
     let rejectUpload
     http.post.mockReturnValue(new Promise((resolve, reject) => {rejectUpload = reject}))
     const file = new File(['first'], 'first.xlsx')
-    await wrapper.get('.spreadsheet-drop-zone').trigger('drop', {dataTransfer: {files: [file]}})
-    expect(wrapper.get('.spreadsheet-drop-zone').attributes('disabled')).toBeDefined()
-    await wrapper.get('.spreadsheet-drop-zone').trigger('drop', {dataTransfer: {files: [new File(['next'], 'next.xlsx')]}})
+    const zone = wrapper.get('.spreadsheet-drop-zone')
+    await zone.trigger('dragenter')
+    expect(zone.classes()).toContain('is-dragging')
+    await zone.trigger('drop', {dataTransfer: {files: [file]}})
+    expect(zone.classes()).not.toContain('is-dragging')
+    expect(zone.attributes('disabled')).toBeDefined()
+    await zone.trigger('drop', {dataTransfer: {files: [new File(['next'], 'next.xlsx')]}})
     expect(http.post).toHaveBeenCalledTimes(1)
     expect(wrapper.vm.file).toBe(file)
     rejectUpload(new Error('offline'))
     await flushPromises()
-    expect(wrapper.get('.spreadsheet-drop-zone').attributes('disabled')).toBeUndefined()
+    expect(zone.attributes('disabled')).toBeUndefined()
     wrapper.unmount()
   })
 

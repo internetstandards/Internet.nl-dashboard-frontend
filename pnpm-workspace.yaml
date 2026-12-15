@@ -1,0 +1,15 @@
+allowBuilds:
+  '@parcel/watcher': false
+
+# js-beautify still pulls in vulnerable glob and minimatch releases via @vue/test-utils.
+overrides:
+  'js-beautify>glob': ^14.0.6
+  'editorconfig>minimatch': ^11.0.8
+
+minimumReleaseAgeExclude:
+  - '@intlify/core-base@11.5.1'
+  - '@intlify/devtools-types@11.5.1'
+  - '@intlify/message-compiler@11.5.1'
+  - '@intlify/shared@11.5.1'
+  - vite@8.4.4
+  - vue-i18n@11.5.1

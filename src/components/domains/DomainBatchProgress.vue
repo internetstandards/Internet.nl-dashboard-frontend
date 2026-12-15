@@ -29,7 +29,7 @@
     </BProgress>
     <ul v-if="resultCounts.length" class="batch-counts">
       <li v-for="result in resultCounts" :key="result.label">
-        {{ $t(`domain.batch.${result.label}`, [result.count]) }}
+        {{ $t(`domain.batch.${result.label}`, [result.count], result.count) }}
       </li>
     </ul>
     <div
@@ -159,9 +159,11 @@
     </p>
     <p v-if="current.status === 'completed'" role="status">
       {{
-        $t(current.overwrite ? 'domain.batch.replaced' : 'domain.batch.finished', [
+        $t(
+          current.overwrite ? 'domain.batch.replaced' : 'domain.batch.finished',
+          [current.counts.added || 0],
           current.counts.added || 0,
-        ])
+        )
       }}
     </p>
     <p v-if="current.status === 'cancelled'" class="batch-cancelled" role="status">

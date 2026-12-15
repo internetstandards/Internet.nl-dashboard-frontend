@@ -55,8 +55,7 @@ describe('NotificationSettings', () => {
     await wrapper.get('form').trigger('submit')
     await flushPromises()
 
-    expect(http.post).toHaveBeenCalledOnce()
-    expect(http.post).toHaveBeenCalledWith('/api/v1/settings/user', expect.objectContaining({
+    expect(http.post).toHaveBeenCalledExactlyOnceWith('/api/v1/settings/user', expect.objectContaining({
       mail_preferred_language: 'en',
     }))
   })

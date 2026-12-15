@@ -8,7 +8,7 @@ import Icons from 'unplugin-icons/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 import Components from 'unplugin-vue-components/vite'
 import {BootstrapVueNextResolver} from 'bootstrap-vue-next'
-import {translationEditorPlugin} from './vite.translation-editor'
+import {translationEditorPlugin} from './vite.translation-editor.ts'
 
 const liveApi = process.env.INTERNETNL_API
 
