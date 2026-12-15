@@ -6,6 +6,14 @@ test.beforeEach(async ({page}) => {
   await page.route('**/api/v1/settings/account/report', route => route.fulfill({json: {}}))
 })
 
+function headerLayout(table) {
+  return table.evaluate(grid => ({
+    height: grid.querySelector('.tabulator-header').offsetHeight,
+    bodyTop: grid.querySelector('.tabulator-tableholder').getBoundingClientRect().top
+      - grid.closest('.report-metrics').getBoundingClientRect().top,
+  }))
+}
+
 function mailReport(id) {
   const passed = {test_result: 'passed', simple_progression: 400, since: 1700000000, evidence: '{"example":"<b>text</b>"}'}
   const failed = {test_result: 'failed', simple_progression: 100}
@@ -49,6 +57,7 @@ test('normal reports retain filtering and comparisons when zooming into mail met
   await expect(rows.first().locator('.score img')).toHaveAttribute('src', /improved/)
   await page.locator('#url_filter').fill('MaIL-1.ExAmPlE')
   await expect(rows).toHaveCount(1)
+  const overview = await headerLayout(table)
   await table.locator('[data-zoom="internet_nl_mail_dashboard_tls"]').click()
   await expect(table.locator('.tabulator-col.group-start').first()).toBeVisible()
   await expect(rows).toHaveCount(1)
@@ -58,10 +67,12 @@ test('normal reports retain filtering and comparisons when zooming into mail met
   await expect(page.getByRole('tooltip')).toContainText('<b>text</b>')
   const back = page.getByRole('button', {name: 'Back to the category view'})
   const filterBox = await page.locator('#url_filter').boundingBox()
+  expect(await headerLayout(table)).toEqual(overview)
   const backBox = await back.boundingBox()
   expect(backBox.x).toBe(filterBox.x)
   expect(backBox.y).toBeGreaterThan(filterBox.y + filterBox.height)
   await back.click()
+  expect(await headerLayout(table)).toEqual(overview)
   await expect(table.locator('[data-zoom="internet_nl_mail_dashboard_tls"]')).toBeVisible()
   await expect(rows).toHaveCount(1)
   await page.locator('#url_filter').fill('no-match')
@@ -132,9 +143,11 @@ test.describe('mobile shared reports', () => {
     // Let Playwright bring the tap target into view before recording its position.
     await result.tap({trial: true})
     const summaryLeft = await body.evaluate(el => el.scrollLeft)
+    const overview = await headerLayout(table)
     await result.tap()
     await expect(table.locator('.tabulator-col.group-start').first()).toBeVisible()
     await expect(result).toHaveCSS('cursor', 'zoom-out')
+    expect(await headerLayout(table)).toEqual(overview)
     await expect(page.getByRole('tooltip')).toHaveCount(0)
     await body.evaluate(el => {el.scrollLeft = el.scrollWidth})
     await expect.poll(() => header.evaluate(el => el.scrollLeft)).toBe(await body.evaluate(el => el.scrollLeft))
@@ -148,6 +161,7 @@ test.describe('mobile shared reports', () => {
     await expect(rows.last()).toContainText('mail-99.example')
     await expect(rows.last().locator('.metric-result')).toHaveCSS('cursor', 'zoom-in')
     await expect(rows.last().locator('.metric-result')).toBeInViewport()
+    expect(await headerLayout(table)).toEqual(overview)
     await expect.poll(() => body.evaluate(el => el.scrollLeft)).toBe(summaryLeft)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   })

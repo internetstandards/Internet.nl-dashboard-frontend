@@ -19,14 +19,19 @@
       />
       <span class="text-secondary" role="status">{{ count }} / {{ rows.length }}</span>
     </div>
-    <div v-if="category" class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3" :class="{invisible: !category}">
       <b-button ref="back" variant="warning" size="sm" @click="zoom(null)">
         <i-bi-arrow-left aria-hidden="true" />
         {{ $t('report.report-table-virtual-list.report.zoom.buttons.remove_zoom') }}
       </b-button>
-      <strong>{{ category.label }}</strong>
+      <!-- Reserve the same space even when a translated category wraps. -->
+      <div class="category-labels">
+        <strong v-for="group in visibleCategories" :key="group.key" :class="{invisible: group !== category}">
+          {{ group.label }}
+        </strong>
+      </div>
     </div>
-    <span v-else class="visually-hidden">{{ $t('report.report-table-virtual-list.report.zoom.explanation') }}</span>
+    <span v-if="!category" class="visually-hidden">{{ $t('report.report-table-virtual-list.report.zoom.explanation') }}</span>
 
     <div
       id="report-table" ref="grid" class="report-grid"
@@ -85,6 +90,19 @@ function sortButton(cell) {
   return button(cell.getValue(), 'sort-label')
 }
 
+function createHeading(title, subtitle, summary) {
+  const header = document.createElement('div')
+  header.className = summary ? 'metric-heading summary' : 'metric-heading'
+  const sort = button(title, 'sort-label')
+  header.append(sort)
+  if (subtitle) {
+    const sub = document.createElement('small')
+    sub.textContent = subtitle
+    sort.append(sub)
+  }
+  return header
+}
+
 const resultAliases = {good_not_tested: 'not_tested', no_mx: 'not_applicable', untestable: 'not_testable'}
 
 export default {
@@ -112,8 +130,11 @@ export default {
     categories() {
       return this.scan_methods.find(method => method.name === this.reports[0].report_type)?.categories ?? []
     },
+    visibleCategories() {
+      return this.categories.filter(group => this.visible_metrics[group.key]?.visible)
+    },
     category() {
-      return this.categories.find(group => group.key === this.selected && this.visible_metrics[group.key]?.visible)
+      return this.visibleCategories.find(group => group.key === this.selected)
     },
     resultLabels() {
       const results = ['passed', 'failed', 'warning', 'info', 'error', 'error_in_test',
@@ -159,7 +180,7 @@ export default {
   },
   mounted() {
     this.mobile = window.matchMedia('(max-width: 700px)')
-    this.mobile.addEventListener('change', this.sizeHeadings)
+    this.mobile.addEventListener('change', this.measureHeader)
     const table = new Tabulator(this.$refs.grid, {
       data: this.rows, index: 'url', columns: this.columns,
       columnDefaults: {titleFormatter: sortButton, vertAlign: 'middle'},
@@ -170,8 +191,8 @@ export default {
     table.on('tableBuilt', () => {
       if (!this.$refs.grid) return table.destroy()
       this.table = markRaw(table)
-      this.sizeHeadings()
-      if (document.fonts?.status === 'loading') document.fonts.ready.then(this.sizeHeadings)
+      this.measureHeader()
+      if (document.fonts?.status === 'loading') document.fonts.ready.then(this.measureHeader)
     })
     table.on('renderComplete', () => {
       this.hideTip()
@@ -179,11 +200,12 @@ export default {
     })
   },
   beforeUnmount() {
-    this.mobile.removeEventListener('change', this.sizeHeadings)
+    this.mobile.removeEventListener('change', this.measureHeader)
     this.table?.destroy()
     this.table = null
   },
   watch: {
+    visibleCategories: 'measureHeader',
     rows(rows) {
       this.table?.setData(rows)
     },
@@ -199,7 +221,7 @@ export default {
       } else {
         this.table.setSort('url', 'asc')
       }
-      this.sizeHeadings()
+      this.updateHeaderOverhang()
     },
   },
   methods: {
@@ -214,29 +236,23 @@ export default {
     zoom(key, row = null) {
       const previous = this.selected
       const body = this.$refs.grid.querySelector('.tabulator-tableholder')
+      const top = body.scrollTop
+      const [sort] = this.table.getSorters()
       if (key) this.summaryLeft = body.scrollLeft
       this.hideTip()
       this.selected = key
       this.$nextTick(() => {
-        // Keep the clicked domain in view even if the sorted column disappeared.
-        row?.scrollTo('center', false)
+        // Only reposition the domain if changing columns changed the sort order.
+        if (sort?.field === this.table.getSorters()[0]?.field) body.scrollTop = top
+        else row?.scrollTo('center', false)
         body.scrollLeft = key ? 0 : this.summaryLeft
         const target = key ? this.$refs.back.$el : this.$refs.grid.querySelector(`[data-zoom="${previous}"]`)
         target?.focus({preventScroll: true})
       })
     },
     metricHeader(title, subtitle, group, action) {
-      const header = document.createElement('div')
-      header.className = 'metric-heading'
-      const sort = button(title, 'sort-label')
-      header.append(sort)
-      if (subtitle) {
-        const sub = document.createElement('small')
-        sub.textContent = subtitle
-        sort.append(sub)
-      }
+      const header = createHeading(title, subtitle, !!group)
       if (group) {
-        header.classList.add('summary')
         const zoom = button(this.$t('report.report-table-virtual-list.report.zoom.buttons.zoom'), 'btn btn-sm btn-warning')
         zoom.dataset.zoom = group.key
         zoom.setAttribute('aria-label', action)
@@ -248,7 +264,27 @@ export default {
       }
       return header
     },
-    sizeHeadings() {
+    measureHeader() {
+      if (!this.table) return
+      // Measure every available view together, only when the report, fonts
+      // or responsive layout change. Include the space below summary labels.
+      const grid = this.$refs.grid
+      const sample = document.createElement('div')
+      sample.className = 'heading-measurements'
+      for (const category of this.visibleCategories) {
+        sample.append(createHeading(category.label, '', true))
+        for (const {name, group} of visibleFields(category.categories, this.visible_metrics)) {
+          sample.append(createHeading(this.$t(`metric.${name}.title`), group.label, false))
+        }
+      }
+      grid.append(sample)
+      const heights = [...sample.children].map(heading =>
+        heading.getBoundingClientRect().bottom - heading.firstElementChild.getBoundingClientRect().top)
+      sample.remove()
+      grid.style.setProperty('--heading-height', Math.ceil(Math.max(0, ...heights) + 12) + 'px')
+      this.updateHeaderOverhang()
+    },
+    updateHeaderOverhang() {
       if (!this.table) return
       const grid = this.$refs.grid
       // Transforms don't reserve space. Measure the rotated labels together
@@ -256,9 +292,7 @@ export default {
       const labels = [...grid.querySelectorAll('.metric-heading .sort-label')]
       const bounds = labels.map(label => label.getBoundingClientRect())
       const end = labels.at(-1)?.parentElement.getBoundingClientRect().right ?? 0
-      const height = Math.max(0, ...bounds.map(rect => rect.height))
       const overhang = Math.max(0, ...bounds.map(rect => rect.right - end))
-      grid.style.setProperty('--heading-height', Math.ceil(height + 12) + 'px')
       grid.style.setProperty('--heading-space', Math.ceil(overhang + 8) + 'px')
       this.table.redraw()
     },
@@ -330,6 +364,11 @@ export default {
 
 <style lang="scss">
 .report-metrics {
+  .category-labels {
+    display: grid;
+    align-items: center;
+    strong { grid-area: 1 / 1; }
+  }
   --metric-cursor: zoom-in;
   &.group-detail { --metric-cursor: zoom-out; }
   #url_filter { max-width: min(100%, 20rem); }
@@ -374,6 +413,7 @@ export default {
     }
     .tabulator-col {
       justify-content: flex-end;
+      min-height: var(--heading-height);
       background: white;
       border: 0;
       .tabulator-col-content { padding: 0; }
@@ -405,6 +445,12 @@ export default {
   }
   [aria-sort="ascending"] .sort-label::before { content: '↑'; color: var(--accent); }
   [aria-sort="descending"] .sort-label::before { content: '↓'; color: var(--accent); }
+  .heading-measurements {
+    position: absolute;
+    visibility: hidden;
+    white-space: nowrap;
+    .metric-heading { height: 0; }
+  }
   .metric-heading {
     position: relative;
     height: var(--heading-height, 220px);
@@ -413,6 +459,9 @@ export default {
       bottom: 0;
       left: 50%;
       width: max-content;
+      max-width: 320px;
+      white-space: normal;
+      overflow-wrap: anywhere;
       padding: 4px;
       font-size: 14px;
       line-height: 1.2;
@@ -428,11 +477,9 @@ export default {
       color: #53636b;
     }
     &.summary {
-      height: calc(var(--heading-height, 220px) + 44px);
       .sort-label {
         bottom: 44px;
         max-width: 220px;
-        white-space: normal;
       }
     }
     .btn {
@@ -495,7 +542,10 @@ export default {
   .tabulator-placeholder { white-space: normal; }
 
   @media (max-width: 700px) {
-    .metric-heading .sort-label { transform: translateX(20px) rotate(-72deg); }
+    .metric-heading .sort-label {
+      max-width: 260px;
+      transform: translateX(20px) rotate(-72deg);
+    }
     .metric-heading.summary .sort-label { max-width: 164px; }
     .tabulator-header .tabulator-col, .tabulator-row .tabulator-cell {
       &.score { position: relative; width: 86px !important; }
