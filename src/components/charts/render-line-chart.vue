@@ -59,7 +59,7 @@ function options(width: number) {
       text: props.title, top: 0, left: width < 700 ? 0 : 'center',
       textStyle: {fontSize: 14, width: width - (width < 700 ? 84 : 158), overflow: 'truncate'},
     },
-    legend: {show: props.show_legend, type: 'scroll', top: titleHeight, left: 'center'},
+    legend: {show: props.show_legend, type: 'scroll', top: titleHeight, left: 'center', icon: 'rect', itemHeight: 3},
     grid: {
       top: titleHeight + (props.show_legend ? 30 : 0) + 35,
       bottom: props.x_axis_label ? 46 : 10,
@@ -78,20 +78,21 @@ function options(width: number) {
       name: props.y_axis_label, nameLocation: 'middle', nameGap: 52,
     },
     series: props.timeline_data.map(series => ({
-      type: 'line', name: series.name, connectNulls: true, showAllSymbol: true,
+      type: 'line', name: series.name, connectNulls: true, smooth: 0.35, smoothMonotone: 'x',
+      // ECharts attaches labels, tooltips and report clicks to the symbols. Keep their hit areas.
+      showAllSymbol: true, symbol: 'rect', emphasis: {scale: false},
+      symbolSize: series.data.length === 1 ? [18, 6] : 12,
       cursor: props.clickable_reports ? 'pointer' : 'default',
       label: {
-        show: true, position: 'top',
+        show: true, position: 'top', opacity: 1,
         formatter: ({data}) => (data.selected ? '#' + data.report + ' · ' : '') + Math.round(data.value[1]) + '%',
       },
       labelLayout: {hideOverlap: true},
-      data: series.data.map(item => {
-        const selected = props.highlight_report_ids.includes(item.report)
-        return {
-          value: [item.date, item.average_internet_nl_score],
-          report: item.report, selected, symbolSize: selected ? 12 : 7,
-        }
-      }),
+      data: series.data.map(item => ({
+        value: [item.date, item.average_internet_nl_score],
+        report: item.report, selected: props.highlight_report_ids.includes(item.report),
+        itemStyle: {opacity: series.data.length === 1 ? 1 : 0},
+      })),
     })),
   }
 }

@@ -35,8 +35,10 @@ function options(width: number) {
       nameLocation: 'middle', nameGap: 54,
     },
     series: [{
-      type: 'line', name: 'Amount', data: props.values, smooth: 0.2,
-      color: '#154273', symbolSize: 5, cursor: 'default',
+      type: 'line', name: 'Amount', data: props.values, smooth: 0.35, smoothMonotone: 'x',
+      color: '#154273', cursor: 'default',
+      // A single month has no line segment to draw.
+      symbol: props.values.length === 1 ? 'rect' : 'none', symbolSize: [12, 2],
     }],
   }
 }
