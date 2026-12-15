@@ -1,30 +1,5 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<style scoped>
-.donut-layout {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  justify-content: center;
-}
-
-.donut-layout__item {
-  flex: 1 1 100%;
-  max-width: 300px;
-  min-width: 0;
-}
-
-@media (min-width: 576px) {
-  .donut-layout__item {
-    flex-basis: 260px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .donut-layout__item {
-    flex-basis: 165px;
-  }
-}
-</style>
+<style scoped src="./donut-layout.css"></style>
 
 <template>
   <div>
@@ -38,6 +13,8 @@
             v-for="item in donut_items(report)"
             :key="item">
           <donut :height='300'
+                 :report="report"
+                 :comparison="reports.length > 1"
                  :tooltip="false"
                  :data="report['calculation']['statistics_per_issue_type'][item]"
                  :elements="['donut', 'subtitle']"
@@ -49,12 +26,12 @@
   </div>
 </template>
 
-<script>
+<script lang="ts">
 import Donut from "@/components/charts/donut.vue";
 import VisibleFields from "@/components/reports/VisibleFields.vue";
 
 export default {
-  name: "donuts",
+  name: 'ReportDonuts',
   mixins: [VisibleFields],
   components: {Donut},
   props: {

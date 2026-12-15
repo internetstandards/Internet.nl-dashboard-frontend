@@ -1,77 +1,40 @@
-import {shallowMount} from "@vue/test-utils";
-import {describe, expect, it, vi} from "vitest";
+// SPDX-License-Identifier: Apache-2.0
+import {shallowMount} from '@vue/test-utils'
+import {describe, expect, it} from 'vitest'
+import RenderLineChart from '../render-line-chart.vue'
+import EChart from '../EChart.vue'
 
-import RenderLineChart from "@/components/charts/render-line-chart.vue";
+function mountChart(clickable_reports) {
+  const wrapper = shallowMount(RenderLineChart, {
+    props: {
+      timeline_data: [{
+        name: 'Mail',
+        data: [{date: '2026-01-01', average_internet_nl_score: 80, report: 'public-report-code'}],
+      }],
+      clickable_reports,
+      highlight_report_ids: ['public-report-code'],
+    },
+  })
+  const chart = wrapper.findComponent(EChart)
+  const options = chart.props('options')(800)
+  const data = options.series[0].data[0]
+  return {wrapper, chart, options, point: {data, value: data.value, seriesName: 'Mail'}}
+}
 
-const timelineData = [{
-  id: "mail",
-  name: "Mail",
-  data: [{
-    date: "2026-01-01",
-    urls: 10,
-    average_internet_nl_score: 80,
-    report: "public-report-code",
-  }],
-}];
+describe('timeline reports', () => {
+  it('opens the report from a point or its tooltip', () => {
+    const {wrapper, chart, options, point} = mountChart(true)
+    chart.vm.$emit('chart-click', point)
+    const tooltip = options.tooltip.formatter(point)
+    expect(tooltip.textContent).toContain('80%')
+    tooltip.click()
+    expect(wrapper.emitted('report-clicked')).toEqual([['public-report-code'], ['public-report-code']])
+  })
 
-const mountChart = (clickableReports) => shallowMount(RenderLineChart, {
-  props: {
-    timeline_data: timelineData,
-    clickable_reports: clickableReports,
-  },
-});
-
-const activeElement = {datasetIndex: 0, index: 0};
-
-const chartContext = ({points = [], tooltip} = {}) => ({
-  canvas: {style: {cursor: "default"}},
-  data: {datasets: [{data: [{report: "public-report-code"}]}]},
-  getElementsAtEventForMode: vi.fn(() => points),
-  tooltip: tooltip ?? {opacity: 0},
-});
-
-const chartEvent = {native: {}, x: 50, y: 50};
-
-describe("render-line-chart report interaction", () => {
-  it("emits a report code when a plotted point is clicked", () => {
-    const wrapper = mountChart(true);
-    const chart = chartContext({points: [activeElement]});
-
-    wrapper.vm.options.onHover(chartEvent, [], chart);
-    expect(chart.canvas.style.cursor).toBe("pointer");
-
-    wrapper.vm.options.onClick(chartEvent, [], chart);
-    expect(wrapper.emitted("report-clicked")).toEqual([["public-report-code"]]);
-  });
-
-  it("emits a report code when the visible tooltip is clicked", () => {
-    const wrapper = mountChart(true);
-    const chart = chartContext({
-      tooltip: {
-        opacity: 1,
-        x: 25,
-        y: 25,
-        width: 50,
-        height: 50,
-        getActiveElements: () => [activeElement],
-      },
-    });
-
-    wrapper.vm.options.onHover(chartEvent, [], chart);
-    expect(chart.canvas.style.cursor).toBe("pointer");
-
-    wrapper.vm.options.onClick(chartEvent, [], chart);
-    expect(wrapper.emitted("report-clicked")).toEqual([["public-report-code"]]);
-  });
-
-  it("does not emit when clickable reports are disabled", () => {
-    const wrapper = mountChart(false);
-    const chart = chartContext({points: [activeElement]});
-
-    wrapper.vm.options.onHover(chartEvent, [], chart);
-    wrapper.vm.options.onClick(chartEvent, [], chart);
-
-    expect(chart.canvas.style.cursor).toBe("default");
-    expect(wrapper.emitted("report-clicked")).toBeUndefined();
-  });
-});
+  it('highlights selected reports without enabling clicks on private timelines', () => {
+    const {wrapper, chart, options, point} = mountChart(false)
+    expect(options.series[0].label.formatter(point)).toBe('#public-report-code · 80%')
+    chart.vm.$emit('chart-click', point)
+    expect(wrapper.emitted('report-clicked')).toBeUndefined()
+  })
+})

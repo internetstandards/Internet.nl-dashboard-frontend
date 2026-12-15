@@ -68,7 +68,7 @@ declare module 'vue' {
     BThead: typeof import('bootstrap-vue-next/components/BTable')['BThead']
     BTooltip: typeof import('bootstrap-vue-next/components/BTooltip')['BTooltip']
     BTr: typeof import('bootstrap-vue-next/components/BTable')['BTr']
-    Chart_mixin: typeof import('./src/components/charts/chart_mixin.vue')['default']
+    ChartControls: typeof import('./src/components/charts/ChartControls.vue')['default']
     ChartDataTable: typeof import('./src/components/charts/ChartDataTable.vue')['default']
     CollapsePanel: typeof import('./src/components/CollapsePanel.vue')['default']
     ConfigurationModal: typeof import('./src/components/domains/list/ConfigurationModal.vue')['default']
@@ -87,6 +87,7 @@ declare module 'vue' {
     DonutChart: typeof import('./src/components/charts/donutChart.vue')['default']
     Donuts: typeof import('./src/components/charts/donuts.vue')['default']
     DownloadData: typeof import('./src/components/charts/DownloadData.vue')['default']
+    EChart: typeof import('./src/components/charts/EChart.vue')['default']
     EditDomain: typeof import('./src/components/domains/domain/editDomain.vue')['default']
     FeatureRow: typeof import('./src/components/tour/FeatureRow.vue')['default']
     FormatScanEligibility: typeof import('./src/components/domains/FormatScanEligibility.vue')['default']
@@ -128,8 +129,11 @@ declare module 'vue' {
     IBiSearch: typeof import('~icons/bi/search')['default']
     IBiShare: typeof import('~icons/bi/share')['default']
     IBiShieldLock: typeof import('~icons/bi/shield-lock')['default']
+    IBiTable: typeof import('~icons/bi/table')['default']
     IBiTools: typeof import('~icons/bi/tools')['default']
     IBiTrash: typeof import('~icons/bi/trash')['default']
+    IBiXLg: typeof import('~icons/bi/x-lg')['default']
+    IBiZoomOut: typeof import('~icons/bi/zoom-out')['default']
     IMdiEmailCheckOutline: typeof import('~icons/mdi/email-check-outline')['default']
     IMdiEmailRemove: typeof import('~icons/mdi/email-remove')['default']
     IMdiWebCheck: typeof import('~icons/mdi/web-check')['default']
@@ -147,7 +151,6 @@ declare module 'vue' {
     PublicReportsByList: typeof import('./src/components/home/PublicReportsByList.vue')['default']
     PublicReportsPerAccount: typeof import('./src/components/home/PublicReportsPerAccount.vue')['default']
     PublicReportsTable: typeof import('./src/components/home/PublicReportsTable.vue')['default']
-    RenderCumulativePercentageBarChart: typeof import('./src/components/charts/render-cumulative-percentage-bar-chart.vue')['default']
     RenderLineChart: typeof import('./src/components/charts/render-line-chart.vue')['default']
     RenderPercentageBarChart: typeof import('./src/components/charts/render-percentage-bar-chart.vue')['default']
     Report: typeof import('./src/components/reports/Report.vue')['default']
@@ -199,5 +202,6 @@ declare module 'vue' {
   export interface ComponentCustomProperties {
     vBModal: typeof import('bootstrap-vue-next/directives/BModal')['vBModal']
     vBToggle: typeof import('bootstrap-vue-next/directives/BToggle')['vBToggle']
+    vBTooltip: typeof import('bootstrap-vue-next/directives/BTooltip')['vBTooltip']
   }
 }

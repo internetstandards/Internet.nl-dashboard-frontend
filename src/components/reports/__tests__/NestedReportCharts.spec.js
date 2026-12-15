@@ -1,5 +1,6 @@
-import {describe, expect, it, vi} from "vitest";
+import {describe, expect, it} from "vitest";
 
+import {chartFilename} from "@/components/charts/chartFilename";
 import NestedReportCharts from "@/components/reports/NestedReportCharts.vue";
 
 describe("NestedReportCharts", () => {
@@ -21,6 +22,7 @@ describe("NestedReportCharts", () => {
   it("builds selectable options in the scan, category, subcategory hierarchy", () => {
     const context = {
       scan_methods: [scanForm],
+      visible_metrics: {ipv6: {visible: true}},
       reports: [{report_type: "web"}],
       visible_fields_from_scan_form: () => ["ipv6"],
       visible_fields_from_categories: () => ["name-servers", "web-server"],
@@ -44,40 +46,30 @@ describe("NestedReportCharts", () => {
     ]);
   });
 
-  it("uses separate chart table keys for regular and cumulative graphs", () => {
-    const selectedChart = {key: "category:ipv6"};
-
-    expect(NestedReportCharts.computed.selected_chart_store_key.call({
-      component: "percentage-bar-chart",
-      selected_chart: selectedChart,
-    })).toBe("percentage-bar-chart:category:ipv6");
-    expect(NestedReportCharts.computed.selected_chart_store_key.call({
-      component: "cumulative-percentage-bar-chart",
-      selected_chart: selectedChart,
-    })).toBe("cumulative-percentage-bar-chart:category:ipv6");
-  });
-
-  it("downloads a PNG named for the report, chart, category, and date", () => {
-    const download = vi.fn();
+  it('only offers zoom for overview categories with available detail data', () => {
     const context = {
-      reports: [{id: 49, urllist_name: "Example organisation"}],
-      component: "percentage-bar-chart",
-      selected_chart: {label: "TLS / certificates"},
-      download_date: () => "2026-09-01",
-      filename_part: NestedReportCharts.methods.filename_part,
-      $t: (key) => key === "report.report-charts.adoption_bar_chart.title"
-        ? "Adoption of standards per category"
-        : key,
-      $refs: {selected_chart_component: {download}},
-    };
+      selected_chart: {key: 'overall'},
+      bar_data: {metrics: ['ipv6', 'https', 'dnssec']},
+      charts_to_render: [
+        {key: 'category:ipv6', axis: ['ipv6-ns']},
+        {key: 'category:https', axis: ['tls']},
+      ],
+      reports: [{calculation: {statistics_per_issue_type: {'ipv6-ns': {pct_ok: 84}}}}],
+    }
+    const targets = NestedReportCharts.computed.zoom_targets
+    expect(targets.call(context)).toEqual(['category:ipv6', null, null])
+    context.selected_chart.key = 'category:ipv6'
+    expect(targets.call(context)).toEqual([])
+  })
 
-    NestedReportCharts.methods.download_selected_chart.call(context);
-
-    expect(download).toHaveBeenCalledWith(
-      "png",
-      "example-organisation-49_adoption-of-standards-per-category_tls-certificates_2026-09-01.png",
-    );
-  });
+  it('keeps report and category names in native PNG downloads', () => {
+    const reports = [{id: 49, urllist_name: 'Example organisation'}]
+    const date = new Date(2026, 8, 1)
+    expect(chartFilename(reports, 'Adoption of standards per category', 'TLS / certificates', date))
+      .toBe('example-organisation-49_adoption-of-standards-per-category_tls-certificates_2026-09-01')
+    expect(chartFilename(reports, 'donut', 'HTTPS', date))
+      .toBe('example-organisation-49_donut_https_2026-09-01')
+  })
 
   it("only creates donuts for selected metrics available in a report", () => {
     const context = {
@@ -96,23 +88,4 @@ describe("NestedReportCharts", () => {
       .toEqual(["starttls", "rpki"]);
   });
 
-  it("downloads an individual donut with its metric name", () => {
-    const download = vi.fn();
-    const report = {id: 49, urllist_name: "Example organisation"};
-    const metric = "internet_nl_web_tls";
-    const refName = `donut:${report.id}:${metric}`;
-    const context = {
-      download_date: () => "2026-09-01",
-      donut_ref_name: () => refName,
-      filename_part: NestedReportCharts.methods.filename_part,
-      $t: () => "HTTPS",
-      $refs: {[refName]: [{download}]},
-    };
-
-    NestedReportCharts.methods.download_donut.call(context, report, metric);
-
-    expect(download).toHaveBeenCalledWith(
-      "example-organisation-49_donut_https_2026-09-01.png",
-    );
-  });
 });

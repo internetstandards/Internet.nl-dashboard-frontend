@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<script>
+<script lang="ts">
 // Done: order of the fields, and possible sub sub categories
 // Done: allow filtering on what results to show
 // Done: store filter options for reports (as generic or per report? or as a re-applicable set?) Per user account.
@@ -164,7 +164,7 @@ export default {
         internet_nl_mail_starttls_tls_extendedmastersecret: {visible: true},
         internet_nl_mail_starttls_tls_pqkexsupport: {visible: true},
         internet_nl_mail_starttls_tls_caa: {visible: true},
-        internet_nl_web_legacy_tls_1_3: {visible: true},
+        internet_nl_web_legacy_tls_1_3: {visible: false},
         internet_nl_mail_legacy_mail_sending_domain: {visible: false},
         internet_nl_mail_legacy_mail_server_testable: {visible: false},
         internet_nl_mail_legacy_mail_server_reachable: {visible: false},

@@ -166,3 +166,56 @@ test.describe('mobile shared reports', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   })
 })
+
+test('shared report charts have a single keyboard-accessible table and PNG download', async ({page}) => {
+  const report = mailReport(1)
+  report.calculation.statistics_per_issue_type = {
+    internet_nl_mail_dashboard_ipv6: {pct_ok: 75.13, pct_high: 24.87},
+    internet_nl_mail_dashboard_tls: {pct_ok: 65, pct_high: 35},
+  }
+  await page.route('**/api/v1/public-reports/*', route => route.fulfill({json: report}))
+  await page.goto('/shared/report/00000000-0000-4000-8000-000000000001')
+
+  const donuts = page.locator('.donut-layout').first()
+  await expect(donuts.locator('canvas')).toHaveCount(2)
+  const bounds = await donuts.locator('.echart').evaluateAll(charts => charts.map(chart => ({
+    bottom: chart.querySelector('canvas').getBoundingClientRect().bottom,
+    top: chart.querySelector('button').getBoundingClientRect().top,
+  })))
+  expect(Math.min(...bounds.map(b => b.top))).toBeGreaterThan(Math.max(...bounds.map(b => b.bottom)))
+
+  const checkChart = async chart => {
+    const toggle = chart.getByRole('button', {name: /^Table – /})
+    const table = chart.getByRole('table')
+    await expect(table).toHaveCount(1)
+    await expect(table).toHaveAccessibleName(/IPv6|Adoption/)
+    await expect(table.getByRole('cell', {name: '75.13%'})).toHaveCount(1)
+    await toggle.focus()
+    await page.keyboard.press('Enter')
+    const panel = chart.getByRole('region')
+    await expect(panel).toBeFocused()
+    await expect(table).toHaveCount(1)
+    const close = chart.getByRole('button', {name: /^Close – /})
+    await expect(close).toHaveAttribute('aria-expanded', 'true')
+    await expect(close).toHaveAttribute('aria-controls', await panel.getAttribute('id'))
+    await page.keyboard.press('Escape')
+    await expect(toggle).toBeFocused()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await page.keyboard.press('Space')
+    await expect(panel).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(close).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(toggle).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(chart.getByRole('button', {name: /^Download graph – /})).toBeFocused()
+    const download = page.waitForEvent('download')
+    await page.keyboard.press('Enter')
+    expect((await download).suggestedFilename()).toMatch(/\.png$/)
+  }
+
+  await checkChart(donuts.locator('.echart').first())
+  await checkChart(page.locator('.report-bars'))
+  await page.getByLabel('Show as donuts').check()
+  await checkChart(page.locator('.donut-layout').last().locator('.echart').first())
+})

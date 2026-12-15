@@ -18,7 +18,7 @@
       <h2>{{ $t("report.report-charts.adoption_bar_chart.title") }}</h2>
       <p>{{ $t("report.report-charts.adoption_bar_chart.intro") }}</p>
       <applied-tags/>
-      <nested-report-charts component="percentage-bar-chart" :reports="reports"></nested-report-charts>
+      <nested-report-charts :reports="reports"></nested-report-charts>
     </content-block>
 
     <content-block class="start-on-new-page"  v-if='reports.length > 1'>
@@ -26,14 +26,14 @@
       <p>{{ $t("report.report-charts.cumulative_adoption_bar_chart.intro") }}</p>
       <applied-tags/>
 
-      <nested-report-charts component="cumulative-percentage-bar-chart" :reports="reports"></nested-report-charts>
+      <nested-report-charts cumulative :reports="reports"></nested-report-charts>
 
     </content-block>
   </div>
 
 </template>
 
-<script>
+<script lang="ts">
 import Timeline from "@/components/charts/timeline.vue";
 import NestedReportCharts from "@/components/reports/NestedReportCharts.vue";
 import Donuts from "@/components/charts/donuts.vue";
@@ -62,12 +62,3 @@ export default {
   }
 }
 </script>
-
-<style>
-@media print {
-  #report-template canvas.graph-image {
-    height: 60% !important;
-    width: 60% !important;
-  }
-}
-</style>

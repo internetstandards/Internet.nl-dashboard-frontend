@@ -1,116 +1,98 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <template>
-  <div>
-    <canvas ref="canvas" role="img" class="graph-image" :aria-label='$t("chart.percentage-bar-chart.title")'>
-      <p>{{ $t("chart.percentage-bar-chart.accessibility_text") }}</p>
-    </canvas>
+  <div class="report-bars">
+    <EChart
+      controls="top"
+      role="group"
+      :table="{...chartData.table, caption: caption || title}"
+      :filename="filename"
+      @chart-click="zoom"
+      :options="options"
+      :class="{dense: chartData.labels.length > 8}"
+      :style="{'--rows': chartData.labels.length}"
+      :aria-label="title"
+    />
   </div>
 </template>
-<script>
-import chart_mixin from './chart_mixin.vue'
-import { dashboardStore } from '@/dashboardStore'
-import {mapState} from 'pinia'
 
-export default {
-  mixins: [chart_mixin],
+<script setup lang="ts">
+import type {PropType} from 'vue'
+import type {reportBars} from './reportBars'
+import EChart from './EChart.vue'
+import {ratingColors} from './reportColors'
 
-  props: {
-    chartName: {type: String, required: false, default: ''},
-  },
+const props = defineProps({
+  chartData: {type: Object as PropType<ReturnType<typeof reportBars>>, required: true},
+  title: {type: String, required: true},
+  filename: String,
+  caption: String,
+  zoomTargets: {type: Array as PropType<(string | null)[]>, default: () => []},
+})
+const emit = defineEmits(['zoom'])
 
-  methods: {
-    renderData: function () {
+function zoom({seriesType, dataIndex}) {
+  const target = props.zoomTargets[dataIndex]
+  if (seriesType === 'bar' && target) emit('zoom', target)
+}
 
-      this.configure_barchart();
-      // console.log("Rendering bar chart.");
-
-      // prevent the grapsh from ever growing (it's called twice at first render)
-      this.chart.data.axis_names = [];
-      this.chart.data.labels = [];
-      this.chart.data.datasets = [];
-
-      for (let i = 0; i < this.chart_data.length; i++) {
-        // console.log(`Rendering set ${i}`);
-
-        // it's possible the report data is not yet in, but the item in the array has been made.
-        // so well:
-        if (this.chart_data[i] === undefined)
-          return;
-
-        const data = this.chart_data[i].calculation.statistics_per_issue_type;
-
-        if (data === undefined) {
-          // nothing to show
-          // console.log('nothing to show, probably because not all reports in compare charts are in...');
-          this.chart.data.axis_names = [];
-          this.chart.data.labels = [];
-          this.chart.data.datasets = [];
-          this.chart.update();
-          return;
-        }
-
-        this.shown_values.forEach((shown_value) => {
-          const axis_names = [];
-          const labels = [];
-          const chartdata = [];
-          let average = 0;
-
-          this.axis.forEach((ax) => {
-            if (ax in data) {
-              if (!this.only_show_dynamic_average) {
-                labels.push([this.$i18n.t("metric." + ax + ".title"), this.field_name_to_category_names[ax] ? this.field_name_to_category_names[ax] : ""]);
-                axis_names.push(ax);
-                chartdata.push(data[ax][shown_value]);
-              }
-              average += parseFloat(data[ax][shown_value]);
-            }
-          });
-
-          if ((labels.length > 1 && this.show_average) || this.only_show_dynamic_average) {
-            // Remove the extra fields, they are never in the first graph. Extra fields categories are enabled
-            // automatically if one of the field is selected. And are disabled when none of the fields is selected.
-            if (["internet_nl_mail_legacy_category", "internet_nl_web_legacy_category"].includes(this.axis[this.axis.length - 1])) {
-              chartdata.push(Math.round((average / (this.axis.length - 1)) * 100) / 100);
-            } else {
-              chartdata.push(Math.round((average / this.axis.length) * 100) / 100);
-            }
-            labels.push(this.$i18n.t("chart.percentage-bar-chart.average"));
-            axis_names.push("Average");
-          }
-
-          this.chart.data.axis_names = axis_names;
-          this.chart.data.labels = labels;
-          this.chart.data.datasets.push({
-            // The stack name has to be pretty unique, even if the list names are the same a comparsion must be made.
-            stack: this.chart_data[i].id,
-            data: chartdata,
-            backgroundColor: this.background_colors[shown_value],
-            borderWidth: 0,
-            lineTension: 0,
-            hidden: shown_value === "pct_high",
-            label: this.chart_data.length > 1 ? `#${this.chart_data[i].id}: ${this.$i18n.t("metric.rating." + shown_value)}` : `${this.$i18n.t("metric.rating." + shown_value)}`,
-            // ${this.chart_data[i].calculation.name} ${moment(this.chart_data[i].at_when).format('LL')} n=${this.chart_data[i].total_urls}
-          });
-        });
-      }
-      if (this.rendered_chart_to_table === undefined) {
-        this.rendered_chart_to_table = {}
-      }
-      this.chart.update('none');
-      this.sync_chart_data_table();
+function options(width: number) {
+  const {labels, datasets} = props.chartData
+  const horizontal = width < 700 || labels.length > 8
+  const visible = datasets.filter(dataset => dataset.data.some(value => value > 0))
+  const category = {
+    type: 'category', inverse: horizontal,
+    data: labels.map(label => Array.isArray(label) ? label.filter(Boolean).join('\n') : label),
+    axisLabel: {
+      interval: 0, overflow: 'break', lineHeight: 15,
+      width: horizontal ? Math.min(280, width * 0.4) : (width - 65) / Math.max(1, labels.length) - 8,
     },
-    renderTitle: function () {
-      this.chart.options.plugins.title.text = this.title;
+  }
+  const percent = {
+    type: 'value', min: 0, max: 100, interval: horizontal ? 25 : 10,
+    axisLabel: {formatter: '{value}%', hideOverlap: true},
+  }
+  return {
+    title: {
+      text: props.title, top: 2, left: width < 700 ? 0 : 'center',
+      textStyle: {fontSize: 13, width: width - (width < 700 ? 84 : 158), overflow: 'truncate'},
     },
-  },
-  computed: {
-    title: function () {
-      if (this.chart_data.length === 1)
-        return this.report_titles[0]
-
-      return this.report_titles.join(" vs ");
+    legend: {
+      type: 'scroll', top: 38, left: 'center', width: '96%',
+      data: visible.map(dataset => dataset.label),
+      selected: Object.fromEntries(visible.map(dataset => [dataset.label, dataset.key !== 'pct_high'])),
     },
-    ...mapState(dashboardStore, ['rendered_chart_to_table']),
+    tooltip: {trigger: 'axis', confine: true, valueFormatter: value => value == null ? '—' : value + '%'},
+    grid: {top: 78, left: 6, right: 16, bottom: 8},
+    xAxis: horizontal ? percent : category,
+    yAxis: horizontal ? category : percent,
+    series: visible.map(({key, stack, label, data}) => ({
+      type: 'bar', name: label, stack, barMaxWidth: 100, cursor: 'default',
+      data: data.map((value, i) => props.zoomTargets[i] ? {value, cursor: 'zoom-in'} : value),
+      itemStyle: {color: ratingColors[key]},
+      label: {
+        show: true, silent: true, position: 'inside', fontWeight: 'bold',
+        color: key === 'pct_medium' ? '#212529' : '#fff',
+        formatter: ({value}) => value >= (horizontal ? 10 : 5) ? Math.round(value) + '%' : '',
+      },
+      labelLayout: {hideOverlap: true},
+    })),
   }
 }
 </script>
+
+<style scoped>
+.report-bars {
+  container-type: inline-size;
+}
+.echart {
+  height: 480px;
+}
+.echart.dense {
+  height: calc(120px + var(--rows) * 55px);
+}
+@container (width < 700px) {
+  .echart, .echart.dense {
+    height: max(360px, calc(120px + var(--rows) * 84px));
+  }
+}
+</style>

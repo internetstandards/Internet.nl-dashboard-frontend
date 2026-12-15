@@ -1,43 +1,5 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<style scoped>
-.report-chart__canvas {
-  height: clamp(320px, 75vw, 480px);
-  min-width: 0;
-  position: relative;
-  width: 100%;
-}
-
-.donut-layout {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  justify-content: center;
-}
-
-.donut-layout__item {
-  flex: 1 1 100%;
-  max-width: 300px;
-  min-width: 0;
-}
-
-@media (min-width: 576px) {
-  .donut-layout__item {
-    flex-basis: 260px;
-  }
-}
-
-@media (min-width: 992px) {
-  .report-chart__canvas {
-    height: 480px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .donut-layout__item {
-    flex-basis: 165px;
-  }
-}
-</style>
+<style scoped src="../charts/donut-layout.css"></style>
 <template>
   <div>
     <b-form-group
@@ -46,31 +8,30 @@
     >
       <b-form-select
         v-model="selected_chart_key"
+        :aria-label="$t('report.nested-report-charts.category') + ' – ' + chart_type"
         :options="chart_options"
       />
     </b-form-group>
 
     <div v-if="selected_chart && !show_as_donuts" class="report-chart not-on-new-page">
-      <!-- Do not show canvas chart element in accessibility, use the table below -->
-      <div class="report-chart__canvas">
-        <component
-          :is="my_component"
-          class="h-100"
-          :chart_data="reports"
-          :show_average="show_chart_averages"
-          :axis="selected_chart.axis"
-          :chart-name="selected_chart_store_key"
-          aria-hidden="true"
-          ref="selected_chart_component"
-        />
-      </div>
-      <div class="d-flex justify-content-end mt-2 mb-3 d-print-none">
-        <b-button variant="secondary" size="sm" @click="download_selected_chart">
-          <i-bi-download aria-hidden="true" />
-          {{ $t('report.nested-report-charts.download_graph') }}
-        </b-button>
-      </div>
-      <chart-data-table :chart-data="rendered_chart_to_table[selected_chart_store_key]"/>
+      <b-button
+        v-if="selected_chart.key !== 'overall'"
+        variant="outline-secondary"
+        size="sm"
+        class="mb-3 d-print-none"
+        @click="selected_chart_key = 'overall'"
+      >
+        <i-bi-zoom-out aria-hidden="true" />
+        {{ $t('report.report-table-virtual-list.report.zoom.buttons.remove_zoom') }}
+      </b-button>
+      <percentage-bar-chart
+        :chart-data="bar_data"
+        :title="chart_title"
+        :caption="chart_caption"
+        :filename="bar_filename"
+        :zoom-targets="zoom_targets"
+        @zoom="selected_chart_key = $event"
+      />
     </div>
 
     <div v-if="selected_chart && show_as_donuts" class="not-on-new-page">
@@ -85,7 +46,8 @@
             class="donut-layout__item"
           >
             <donut
-              :ref="donut_ref_name(report, metric)"
+              :report="report"
+              :comparison="reports.length > 1"
               :data="report.calculation.statistics_per_issue_type[metric]"
               :datalabels="false"
               :elements="['donut', 'subtitle']"
@@ -93,12 +55,6 @@
               :title="metric"
               :tooltip="false"
             />
-            <div class="text-center mt-2 d-print-none">
-              <b-button variant="secondary" size="sm" @click="download_donut(report, metric)">
-                <i-bi-download aria-hidden="true" />
-                {{ $t('report.nested-report-charts.download_graph') }}
-              </b-button>
-            </div>
           </div>
         </div>
       </section>
@@ -115,29 +71,26 @@
   </div>
 </template>
 
-<script>
-import CumulativePercentageBarChart from './../charts/render-cumulative-percentage-bar-chart.vue'
+<script lang="ts">
+import {reportBars} from '../charts/reportBars'
 import PercentageBarChart from './../charts/render-percentage-bar-chart.vue'
-import ChartDataTable from '@/components/charts/ChartDataTable.vue'
+import {chartFilename} from '../charts/chartFilename'
 import Donut from '@/components/charts/donut.vue'
-import report_mixin from "@/components/reports/report_mixin.vue";
 import VisibleFields from "@/components/reports/VisibleFields.vue";
 import { dashboardStore } from '@/dashboardStore'
-import {mapState, mapWritableState} from 'pinia'
+import {mapWritableState} from 'pinia'
 
 export default {
-  mixins: [report_mixin, VisibleFields],
+  mixins: [VisibleFields],
 
   name: "NestedReportCharts.vue",
   components: {
-    CumulativePercentageBarChart,
     PercentageBarChart,
-    ChartDataTable,
     Donut,
   },
 
   props: {
-    component: {type: String, required: true},
+    cumulative: Boolean,
     reports: {type: Array, required: true}
   },
 
@@ -149,59 +102,61 @@ export default {
   },
 
   computed: {
-    my_component() {
-      return this.component === 'percentage-bar-chart' ? PercentageBarChart : CumulativePercentageBarChart
+    chart_title() {
+      const titles = this.reports.map(report =>
+        `#${report.id}: ${report.urllist_name} ${this.humanize_date_date_only(report.at_when)} n=${report.total_urls}`)
+      return this.cumulative ? `(${titles.join(' + ')}) / ${titles.length}` : titles.join(' vs ')
+    },
+    chart_type() {
+      return this.cumulative
+        ? this.$t('report.report-charts.cumulative_adoption_bar_chart.title')
+        : this.$t('report.report-charts.adoption_bar_chart.title')
+    },
+    chart_caption() {
+      return `${this.chart_type} – ${this.selected_chart.label}`
+    },
+    bar_filename() {
+      return chartFilename(this.reports, this.chart_type, this.selected_chart.label)
+    },
+    zoom_targets() {
+      if (this.selected_chart.key !== 'overall') return []
+      return this.bar_data.metrics.map(metric => {
+        const category = this.charts_to_render.find(chart => chart.key === `category:${metric}`)
+        const hasDetails = category?.axis.some(key =>
+          this.reports.some(report => report.calculation?.statistics_per_issue_type?.[key]))
+        return hasDetails ? category.key : null
+      })
+    },
+    bar_data() {
+      return reportBars({
+        reports: this.reports,
+        axis: this.selected_chart.axis,
+        cumulative: this.cumulative,
+        showAverage: this.show_chart_averages,
+        categoryNames: this.field_name_to_category_names,
+        t: this.$t,
+      })
     },
 
     charts_to_render() {
-      const charts = [];
+      const form = this.scan_methods.find(method => method.name === this.reports[0].report_type)
+      if (!form) return []
 
-      this.scan_methods.forEach((scan_form) => {
-        // make web axis-charts for web and mail axis charts for mail.
-        if (scan_form.name !== this.reports[0].report_type)
-          return
-
-        charts.push({
-          'key': 'overall',
-          'axis': this.visible_fields_from_scan_form(scan_form),
-          'level': 1,
-          'label': scan_form.label
-        });
-        // The first nesting deals with categories
-        scan_form.categories.forEach((category) => {
-          charts.push({
-            'key': `category:${category.key}`,
-            'axis': this.visible_fields_from_categories(category),
-            'level': 2,
-            'label': category.label
-          });
-          category.categories.forEach((subcategory) => {
-
-            // The DNSSEC subcategory has the same fields as the category, adding an additional chart is useless.
-            // So if the fields from the parent match the child, don't add the graph for it.
-            // Same goes for http security options. The category already shows all (albeit with a different label).
-            if (this.visible_fields_from_categories(category).join("") !== this.fields_from_self(subcategory).join(""))
-              charts.push({
-                'key': `subcategory:${subcategory.key}`,
-                'axis': this.fields_from_self(subcategory),
-                'level': 3,
-                'label': subcategory.label
-              });
-
-            // Special chart for forum standaardisatie that cannot have fields disabled:
-            // if (['category_mail_forum_standardisation_magazine', 'category_web_forum_standardisation_magazine'].includes(subcategory.key))
-            //   charts.push({
-            //     'axis': this.fields_from_self_and_do_not_filter(subcategory),
-            //     'level': 3,
-            //     'label': 'This shows the average for Forum Standardisation, it is not possible to show the average or to select what fields should be visible.'
-            //   });
-
-          })
-        })
-      });
-
-      // remove all charts that do not have any axis, as that would result in an empty chart.
-      return charts.filter(chart => chart.axis.length > 0);
+      const charts = [{
+        key: 'overall', axis: this.visible_fields_from_scan_form(form), level: 1, label: form.label,
+      }]
+      for (const category of form.categories) {
+        if (!this.visible_metrics[category.key]?.visible) continue
+        const axis = this.visible_fields_from_categories(category)
+        charts.push({key: `category:${category.key}`, axis, level: 2, label: category.label})
+        for (const subcategory of category.categories) {
+          const fields = this.fields_from_self(subcategory)
+          // Skip subcategories that repeat all of the parent's visible fields.
+          if (fields.length === axis.length && fields.every((field, i) => field === axis[i])) continue
+          charts.push({key: `subcategory:${subcategory.key}`, axis: fields, level: 3, label: subcategory.label})
+        }
+      }
+      return charts.filter(chart => chart.axis.length > 0)
     },
     chart_options() {
       return this.charts_to_render.map((chart) => ({
@@ -214,10 +169,6 @@ export default {
         ?? this.charts_to_render[0]
         ?? null
     },
-    selected_chart_store_key() {
-      return this.selected_chart ? `${this.component}:${this.selected_chart.key}` : ''
-    },
-    ...mapState(dashboardStore, ['rendered_chart_to_table']),
     ...mapWritableState(dashboardStore, ['show_chart_averages']),
   },
 
@@ -230,56 +181,10 @@ export default {
   },
 
   methods: {
-    filename_part(value) {
-      return String(value ?? '')
-        .normalize('NFKD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-zA-Z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '')
-        .toLowerCase()
-        .slice(0, 80)
-    },
-    download_date() {
-      const today = new Date()
-      const month = String(today.getMonth() + 1).padStart(2, '0')
-      const day = String(today.getDate()).padStart(2, '0')
-      return `${today.getFullYear()}-${month}-${day}`
-    },
-    download_selected_chart() {
-      const reportName = this.reports
-        .map((report) => `${report.urllist_name || 'report'}-${report.id}`)
-        .join('-vs-')
-      const chartType = this.component === 'percentage-bar-chart'
-        ? this.$t('report.report-charts.adoption_bar_chart.title')
-        : this.$t('report.report-charts.cumulative_adoption_bar_chart.title')
-      const filenameParts = [
-        reportName,
-        chartType,
-        this.selected_chart?.label,
-        this.download_date(),
-      ].map(this.filename_part).filter(Boolean)
-
-      this.$refs.selected_chart_component?.download('png', `${filenameParts.join('_')}.png`)
-    },
     donut_metrics_for_report(report) {
       const statistics = report.calculation?.statistics_per_issue_type ?? {}
       return (this.selected_chart?.axis ?? []).filter((metric) => statistics[metric])
     },
-    donut_ref_name(report, metric) {
-      return `donut:${report.id}:${metric}`
-    },
-    download_donut(report, metric) {
-      const ref = this.$refs[this.donut_ref_name(report, metric)]
-      const donut = Array.isArray(ref) ? ref[0] : ref
-      const filenameParts = [
-        `${report.urllist_name || 'report'}-${report.id}`,
-        'donut',
-        this.$t(`metric.${metric}.title`),
-        this.download_date(),
-      ].map(this.filename_part).filter(Boolean)
-
-      donut?.download(`${filenameParts.join('_')}.png`)
-    },
-  }
+  },
 }
 </script>
