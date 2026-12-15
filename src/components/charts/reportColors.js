@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
+// Primary report followed by the two comparison slots.
+export const comparisonColors = ['#154273', '#00746f', '#803c75']
+
 export const ratingColors = {
   pct_ok: '#009E46',
   pct_low: '#08236B',

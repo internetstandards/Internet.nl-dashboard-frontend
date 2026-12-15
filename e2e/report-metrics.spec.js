@@ -33,6 +33,159 @@ function mailReport(id) {
   }
 }
 
+test('compare picker matches the list and scan type and keeps actions with each report', async ({page}) => {
+  await page.route('**/auth/session', route => route.fulfill({
+    json: {status: 200, data: {user: {id: 1, account_id: 1, account_name: 'Browser test'}}},
+  }))
+  const first = {id: 1, list_name: 'Mail', urllist_id: 1, type: 'mail', at_when: '2026-01-01T12:00:00Z'}
+  const second = {...first, id: 2, at_when: '2025-12-01T12:00:00Z'}
+  const reports = [first, second, {...first, id: 3, type: 'web'}, {...first, id: 4, urllist_id: 2}]
+  await page.route('**/api/v1/reports', route => route.fulfill({json: reports}))
+  await page.route('**/api/v1/urllists/1/tags', route => route.fulfill({json: ['infra']}))
+  await page.route('**/api/v1/reports/*/differences', route => route.fulfill({json: {both_are_equal: true, number_of_urls_in_urllist: 500}}))
+  await page.route('**/api/v1/reports/1', route => route.fulfill({json: mailReport(1)}))
+  await page.route('**/api/v1/reports/2', route => route.fulfill({
+    json: {...mailReport(2), at_when: second.at_when, average_internet_nl_score: 78.2},
+  }))
+  await page.route('**/api/v1/reports/2/share', route => route.fulfill({
+    json: {is_publicly_shared: true, public_report_code: 'example-code'},
+  }))
+  await page.route('**/api/v1/reports/2/share/report-code', route => route.fulfill({
+    json: {public_report_code: 'refreshed-code'},
+  }))
+  await page.goto('/report/1')
+  const picker = page.getByLabel('Compare with another report')
+  await expect(picker.locator('option:enabled')).toHaveCount(1)
+  await expect(picker.locator('option:enabled')).toContainText('#2')
+  await picker.selectOption('2')
+  await expect(page).toHaveURL(/\/report\/1\/2$/)
+  await expect(picker).toHaveCount(0)
+  const primary = page.getByRole('article', {name: /Report #1/})
+  const comparison = page.getByRole('article', {name: /Compared to #2/})
+  await expect(primary.getByRole('img', {name: /40%/})).toBeVisible()
+  await expect(comparison.getByRole('img', {name: /78.2%/})).toBeVisible()
+  expect((await primary.boundingBox()).y).toEqual((await comparison.boundingBox()).y)
+  for (const format of ['xlsx', 'ods', 'csv']) {
+    await expect(comparison.getByText(format.toUpperCase(), {exact: true})).toHaveAttribute('href', new RegExp('/reports/2/spreadsheets/' + format + '$'))
+  }
+  await comparison.getByRole('button', {name: /sharing options of report #2/}).click()
+  const dialog = page.getByRole('dialog')
+  const feedback = dialog.getByRole('alert')
+  const reportLink = dialog.getByLabel('Report link')
+  const ok = dialog.locator('.modal-footer').getByRole('button', {name: 'OK'})
+  await expect(ok).toBeVisible()
+  await dialog.getByRole('button', {name: /Share with anyone/}).click()
+  await expect(feedback).toContainText('Report shared')
+  await expect(reportLink).toHaveValue(new URL('/shared/report/example-code', page.url()).href)
+  expect((await feedback.boundingBox()).y).toBeLessThan((await reportLink.boundingBox()).y)
+  await dialog.getByRole('button', {name: 'Refresh link'}).click()
+  await expect(feedback).toContainText('Report link updated')
+  await expect(reportLink).toHaveValue(new URL('/shared/report/refreshed-code', page.url()).href)
+  await expect(dialog.getByRole('link', {name: 'Open'})).toHaveAttribute('href', /refreshed-code$/)
+  await ok.click()
+  await expect(dialog).toBeHidden()
+  await expect(comparison.getByRole('button', {name: /^Shared/})).toBeVisible()
+  await expect(primary.getByRole('button')).toHaveAccessibleName(/^Not Shared/)
+  await page.setViewportSize({width: 390, height: 844})
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+  expect((await comparison.boundingBox()).y).toBeGreaterThan((await primary.boundingBox()).y)
+  await expect(comparison.getByRole('combobox')).toBeDisabled()
+  await comparison.getByRole('button', {name: 'Remove report #2 from comparison'}).click()
+  await expect(page).toHaveURL(/\/report\/1$/)
+  await expect(picker).toBeEnabled()
+  await page.route('**/api/v1/reports', route => route.fulfill({json: [first]}))
+  await page.getByRole('button', {name: 'Update', exact: true}).click()
+  await expect(picker).toBeDisabled()
+  await expect(picker).toContainText('No reports available.')
+})
+
+test('sharing feedback stays visible and password changes only take effect on success', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 480})
+  await page.route('**/auth/session', route => route.fulfill({
+    json: {status: 200, data: {user: {id: 1, account_id: 1, account_name: 'Browser test'}}},
+  }))
+  await page.route('**/api/v1/reports', route => route.fulfill({json: []}))
+  await page.route('**/api/v1/reports/1', route => route.fulfill({
+    json: {...mailReport(1), is_publicly_shared: true, public_report_code: 'example-code', public_share_code: 'example'},
+  }))
+  await page.route('**/api/v1/reports/1/differences', route => route.fulfill({json: {both_are_equal: true, number_of_urls_in_urllist: 500}}))
+  await page.route('**/api/v1/reports/1/share', route => route.fulfill({json: {is_publicly_shared: false}}))
+  await page.route('**/api/v1/reports/1/share/share-code', route => route.fulfill({json: route.request().postDataJSON()}))
+  await page.route('**/api/v1/reports/1/share/share-code', route => route.fulfill({
+    status: 400, json: {detail: 'Could not remove password.'},
+  }), {times: 1})
+  await page.goto('/report/1')
+  await page.getByRole('button', {name: /sharing options of report #1/}).click()
+  const dialog = page.getByRole('dialog')
+  const feedback = dialog.getByRole('alert')
+  const password = dialog.getByLabel('Password (optional)')
+  const remove = dialog.getByRole('button', {name: 'Remove password'})
+  await remove.click()
+  await expect(feedback).toContainText('Could not remove password.')
+  await expect(feedback).toBeInViewport()
+  await expect(password).toHaveValue('example')
+  await remove.click()
+  await expect(password).toHaveValue('')
+  await expect(remove).toHaveCount(0)
+  await password.fill('replacement')
+  await dialog.getByRole('button', {name: 'Set password'}).click()
+  await expect(remove).toBeVisible()
+  await expect(feedback).toBeInViewport()
+  await dialog.getByRole('button', {name: 'Stop sharing'}).click()
+  await expect(feedback).toContainText('Stopped sharing report')
+  await expect(dialog.getByLabel('Report link')).toHaveCount(0)
+  await dialog.getByRole('button', {name: 'OK'}).click()
+  await expect(dialog).toBeHidden()
+  await expect(page.getByRole('article').getByRole('button')).toHaveAccessibleName(/^Not Shared/)
+})
+
+test('three reports can be replaced and removed independently while keeping the timeline open', async ({page}) => {
+  await page.route('**/auth/session', route => route.fulfill({
+    json: {status: 200, data: {user: {id: 1, account_id: 1, account_name: 'Browser test'}}},
+  }))
+  const reports = [1, 2, 3, 4, 5].map(id => ({
+    id, urllist_id: 1, list_name: 'Mail', type: 'mail', at_when: `2026-0${id}-01T12:00:00Z`,
+  }))
+  const data = reports.map(report => ({
+    report: String(report.id), date: report.at_when.slice(0, 10), average_internet_nl_score: 40,
+  }))
+  await page.route('**/api/v1/reports', route => route.fulfill({json: reports}))
+  await page.route('**/api/v1/urllists/1/tags', route => route.fulfill({json: []}))
+  await page.route('**/api/v1/reports/*', route => {
+    const id = Number(route.request().url().split('/').pop())
+    return route.fulfill({json: {...mailReport(id), at_when: reports[id - 1].at_when}})
+  })
+  await page.route('**/urllists/1/timeline-graph/mail', route => route.fulfill({json: [{name: 'Mail', data}]}))
+  await page.goto('/report/1/2/3')
+  await expect(page.getByRole('article').getByRole('img', {name: /40%/})).toHaveCount(3)
+  const graphs = page.getByRole('tab', {name: 'Graphs', exact: true})
+  await expect(graphs).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tab', {name: 'Metrics table'})).toHaveCount(0)
+
+  const timeline = page.getByRole('group', {name: 'Application of internet standards over time'})
+  await expect(page.getByRole('tab', {name: 'Table', exact: true})).toHaveCount(0)
+  await expect(timeline.getByRole('table')).toHaveCount(1)
+  await timeline.getByRole('button', {name: /^Table/}).click()
+  await expect(timeline.getByRole('region')).toBeFocused()
+  await expect(timeline.getByRole('row')).toHaveCount(6)
+  await page.keyboard.press('Escape')
+
+  const second = page.getByLabel('Change comparison report #2')
+  await expect(second.locator('option:enabled')).toHaveCount(2)
+  await second.selectOption('4')
+  await expect(page).toHaveURL(/\/report\/1\/4\/3$/)
+  await page.getByLabel('Change comparison report #3').selectOption('5')
+  await expect(page).toHaveURL(/\/report\/1\/4\/5$/)
+  await page.getByRole('button', {name: 'Remove report #5 from comparison'}).click()
+  await expect(page).toHaveURL(/\/report\/1\/4$/)
+  await expect(graphs).toHaveAttribute('aria-selected', 'true')
+  await page.goBack()
+  await page.getByRole('button', {name: 'Remove report #4 from comparison'}).click()
+  await expect(page).toHaveURL(/\/report\/1\/5$/)
+  await expect(page.getByLabel('Change comparison report #5')).toBeVisible()
+  await expect(timeline.locator('canvas')).toBeVisible()
+})
+
 test('normal reports retain filtering and comparisons when zooming into mail metrics', async ({page}) => {
   await page.route('**/auth/session', route => route.fulfill({
     json: {status: 200, data: {user: {id: 1, account_id: 1, account_name: 'Browser test'}}},
@@ -95,6 +248,9 @@ test('missing metrics stay blank and the optional switch works alongside domain 
   await page.route('**/api/v1/public-reports/*', route => route.fulfill({json: report}))
   await page.goto('/shared/report/00000000-0000-4000-8000-000000000001')
 
+  await expect(page.getByRole('article')).toHaveCount(1)
+  await expect(page.getByRole('article').locator('a, button')).toHaveCount(0)
+  await expect(page.getByLabel('Compare with another report')).toHaveCount(0)
   const rows = page.locator('#report-table .tabulator-row')
   const count = page.locator('.report-metrics [role=status]')
   const toggle = page.getByLabel('Hide domains without metric results')

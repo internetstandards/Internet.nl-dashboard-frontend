@@ -8,7 +8,9 @@
     <a class="anchor" name="report"></a>
     <AppliedTags />
     <template v-if="load_comparison_with_current">
-      <p>{{ $t('report.report-table-virtual-list.report.intro') }}</p>
+      <p v-if="reports.length === 2" class="mb-0 pb-0">
+        {{ $t('report.report-table-virtual-list.report.intro', [reports[0].id, reports[1].id]) }}
+      </p>
       <DifferencesToCurrentList :report_id="reports[0].id" />
     </template>
     <div class="d-flex flex-wrap gap-2 align-items-center my-3">

@@ -2388,10 +2388,14 @@
 			"xlsx": "Microsoft Excel (xlsx)"
 		},
 		"header": {
+			"change_report": "Změnit porovnávanou zprávu č. {0}",
+			"compare_with": "Porovnat s jinou zprávou",
 			"compared_to": "V porovnání s",
 			"data_from": "Údaje z",
 			"number_of_domains": "Počet domén",
 			"only_graphs": "Zobrazuje pouze časovou osu a grafy, protože jsou vybrány více než dvě sestavy.",
+			"remove_report": "Odebrat zprávu č. {0} z porovnání",
+			"same_list_and_type": "Zobrazují se pouze zprávy pro stejný seznam domén a stejný typ kontroly.",
 			"type_of_scan_performed": "Typ vztahu"
 		},
 		"improvement-regressions": {
@@ -2507,7 +2511,7 @@
 			"report": {
 				"empty_report": "Vypadá to, že tato zpráva je prázdná... filtrovali jste příliš mnoho?",
 				"hide_empty_domains": "Skrýt domény bez výsledků měření",
-				"intro": "V této tabulce jsou uvedeny podrobné výsledky pro jednotlivé kategorie. Tuto zprávu je možné porovnat s druhou zprávou. V takovém případě jsou ukazatele pokroku případně doplněny do první zprávy. Domény druhé zprávy se pouze porovnávají, nezobrazují se.",
+				"intro": "Tabulka zobrazuje domény ze zprávy č. {0}. Ukazatele pokroku porovnávají jejich výsledky se zprávou č. {1}.",
 				"title": "Tabulka metrik",
 				"url_filter": "Filtr na doméně...",
 				"zoom": {
@@ -2532,12 +2536,13 @@
 		},
 		"sharing_configuration": {
 			"and_password": " a heslo",
-			"change_link": "Nový odkaz",
-			"configure_password": "Konfigurace hesla (volitelné)",
+			"change_link": "Obnovit odkaz",
+			"configure_password": "Heslo (volitelné)",
 			"intro": "Možnosti sdílení této zprávy:",
 			"not_shared": "Není sdíleno",
 			"open": "Otevřít",
-			"password_description": "Po zadání musí prohlížející sestavy zadat toto heslo.",
+			"password_description": "Pokud nastavíte heslo, bude nutné ho zadat při otevření zprávy.",
+			"refresh_hint": "Po obnovení odkazu přestane původní odkaz fungovat.",
 			"remove_password": "Odstranění hesla",
 			"response_no_report_found": "Zprávu se nepodařilo najít.",
 			"response_shared": "Sdílené zprávy",
@@ -2547,16 +2552,17 @@
 			"set_password": "Nastavení hesla",
 			"share_to_anyone_with_url": "Sdílet zprávu komukoli pomocí url",
 			"shared": "Sdílené stránky",
-			"shared_at_url": "Zpráva je sdílena na této adrese",
-			"stop_sharing": "Přestaňte sdílet",
+			"shared_at_url": "Odkaz na zprávu",
+			"stop_sharing": "Ukončit sdílení",
 			"title": "{1} - Změna možností sdílení sestavy #{0}",
-			"with_password": "s heslem nastaveným na",
-			"without_password": "bez hesla."
+			"with_password": "K otevření této zprávy je nutné heslo.",
+			"without_password": "Tuto zprávu může otevřít každý, kdo má odkaz."
 		},
 		"tag-filter": {
 			"apply": "Použít",
 			"filter_by_tag": "-- filtrovat podle štítku",
 			"reset": "Obnovení",
+			"filters": "Filtry zprávy",
 			"save-as-new-report": "Uložit jako novou zprávu",
 			"tag_explanation": "Tato zpráva podporuje štítky. Pomocí štítků lze filtrovat data v sestavě a vytvářet nové dílčí sestavy na základě vybraných štítků. Filtrování probíhá přímo v databázi, takže může chvíli trvat, než se vykreslí. Výběr více štítků znamená, že se všechny použijí na doménu."
 		},

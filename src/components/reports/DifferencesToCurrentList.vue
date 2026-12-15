@@ -3,7 +3,6 @@
   <p v-if="differences.number_of_urls_in_urllist">
     <template v-if="differences.both_are_equal">
       {{ $t("report.differences.equal") }}
-      {{ $t("report.differences.both_list_contain_n_urls", [differences.number_of_urls_in_urllist]) }}
     </template>
     <template v-else>
       ⚠️ {{ $t("report.differences.not_equal") }}
@@ -30,7 +29,7 @@
   </p>
 </template>
 
-<script>
+<script lang="ts">
 import http from "@/httpclient";
 
 export default {

@@ -1,57 +1,64 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <template>
-  <div>
-    <h2>
-        📊 <span v-if="show_application_links">#{{ reports[0].id }} - </span>{{ reports[0].urllist_name }}
-    </h2>
-    <applied-tags/>
-    <donut class="me-3 float-start" :data="{'score': reports[0].average_internet_nl_score, 'rest': 100-reports[0].average_internet_nl_score}" :axis="['score', 'rest']" :tooltip="false" :datalabels="false" :height='100' :width='100' :elements="['donut']" />
-    <span>{{ $t("report.header.type_of_scan_performed") }}:
-      <scan-type-icon :type="reports[0].report_type" />
-
-      {{ reports[0].report_type }}<br>
-      {{ $t("report.header.number_of_domains") }}: {{reports[0].total_urls }}<br>
-      {{ $t("report.header.data_from") }} {{ humanize_date(reports[0].at_when) }}<br>
-        <template v-if="show_application_links">
-      📘 <router-link :to="{ name: 'domains', query: {open: String(reports[0].urllist_id)}, hash: `#${reports[0].urllist_id}` }">
-        {{reports[0].urllist_name }}
-        </router-link><br>
-             </template>
-    </span><br>
-
-    <template v-if="reports.length > 1">
-      <div v-for="report in reports"  class="pl-1" :key="report.id">
-        <!-- Skip the first report -->
-        <template v-if="report.id !== reports[0].id">
-          <h3>{{ $t("report.header.compared_to") }}: <span v-if="show_application_links">#{{ report.id }} - </span>{{ report.urllist_name }}</h3>
-          <span>
-            {{ $t("report.header.number_of_domains") }}: {{ report.total_urls }}<br>
-            {{ $t("report.header.data_from") }}: {{ humanize_date(report.at_when) }}<br>
-              <template v-if="show_application_links">
-            📘 <router-link :to="{ name: 'domains', query: {open: String(report.urllist_id)}, hash: `#${report.urllist_id}` }">
-            {{report.urllist_name }}</router-link><br>
-                  </template>
-          </span>
-        </template>
-      </div>
-    </template>
-
-    <template v-if="reports.length > 2">
-      <p class="pt-2">⚠️ {{ $t("report.header.only_graphs") }}</p>
-    </template>
-
+  <div class="mb-3">
+    <AppliedTags />
+    <div class="d-flex flex-column gap-3" :class="reports.length === 3 ? 'flex-lg-row' : 'flex-md-row'">
+      <article
+        v-for="(report, index) in reports" :key="report.id"
+        class="card w-100 border-0 shadow-sm" :aria-labelledby="`report-title-${index}`"
+      >
+        <div class="card-body d-flex align-items-center gap-3">
+          <Donut
+            class="flex-shrink-0"
+            :data="{score: report.average_internet_nl_score, rest: 100 - report.average_internet_nl_score}"
+            :axis="['score', 'rest']" :elements="['donut']" :tooltip="false" :width="96" :height="96"
+          />
+          <div class="text-break w-100">
+            <h2 :id="`report-title-${index}`" class="mt-0 mb-1">
+              <span class="d-block fs-6 lh-sm mb-1" :style="{color: comparisonColors[index]}">
+                <i-bi-arrow-left-right v-if="index" aria-hidden="true" />
+                {{ index ? $t('report.header.compared_to') : $t('chart.timeline.report') }}
+                <span v-if="show_application_links"> #{{ report.id }}</span>
+              </span>
+              {{ report.urllist_name }}
+            </h2>
+            <slot v-if="index && $slots.edit" name="edit" :report="report" />
+            <time :datetime="report.at_when" :class="{'d-none d-print-inline': index && $slots.edit}">
+              {{ humanize_date(report.at_when) }}
+            </time>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span><ScanTypeIcon :type="report.report_type" /> {{ report.report_type }}</span>
+              <span aria-hidden="true">·</span>
+              <router-link
+                v-if="show_application_links"
+                :to="{name: 'domains', query: {open: String(report.urllist_id)}, hash: `#${report.urllist_id}`}"
+              >{{ $t('public-reports.table.domains', report.total_urls) }}</router-link>
+              <span v-else>{{ $t('public-reports.table.domains', report.total_urls) }}</span>
+            </div>
+          </div>
+        </div>
+        <div v-if="$slots.actions" class="card-footer bg-white do-not-print">
+          <slot name="actions" :report="report" />
+        </div>
+      </article>
+      <slot v-if="reports.length === 1" name="comparison" />
+    </div>
+    <p v-if="reports.length > 2" class="mb-0">⚠️ {{ $t('report.header.only_graphs') }}</p>
   </div>
 </template>
-<script lang="ts">
 
-import ScanTypeIcon from "@/components/ScanTypeIcon.vue";
-import Donut from "@/components/charts/donut.vue";
-import AppliedTags from "@/components/reports/AppliedTags.vue";
+<script lang="ts">
+import ScanTypeIcon from '@/components/ScanTypeIcon.vue'
+import Donut from '@/components/charts/donut.vue'
+import {comparisonColors} from '@/components/charts/reportColors'
+import AppliedTags from '@/components/reports/AppliedTags.vue'
+
 export default {
   components: {AppliedTags, Donut, ScanTypeIcon},
+  setup: () => ({comparisonColors}),
   props: {
     reports: {type: Array, required: true},
-      show_application_links: {type: Boolean, default: true, required:false}
+    show_application_links: {type: Boolean, default: true},
   },
 }
 </script>

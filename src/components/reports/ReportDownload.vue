@@ -1,29 +1,28 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <template>
-
-    <b-row>
-      <b-col cols="3">
-        ⬇️ {{$t("report.download.title", [report.id, report.urllist_name])}}
-      </b-col>
-      <b-col>
-        <i-bi-file-earmark-spreadsheet/> <a :href="make_downloadlink(report.id, 'xlsx')">{{ $t("report.download.xlsx") }}</a>
-      </b-col>
-      <b-col>
-        <i-bi-file-earmark-spreadsheet/> <a :href="make_downloadlink(report.id, 'ods')">{{ $t("report.download.ods") }}</a>
-      </b-col>
-      <b-col>
-       <i-bi-file-text/> <a :href="make_downloadlink(report.id, 'csv')">{{ $t("report.download.csv") }}</a>
-      </b-col>
-    </b-row>
-
+  <div class="d-flex align-items-center gap-3 small" role="group" :aria-label="title">
+    <i-bi-download aria-hidden="true" :title="title" />
+    <a
+      v-for="format in ['xlsx', 'ods', 'csv']" :key="format"
+      :href="make_downloadlink(report.id, format)"
+      :title="$t('report.download.' + format)"
+      :aria-label="`${title} ${$t('report.download.' + format)}`"
+    >{{ format.toUpperCase() }}</a>
+  </div>
 </template>
-<script>
+
+<script lang="ts">
 export default {
   props: {
     report: {type: Object, required: true}
   },
+  computed: {
+    title() {
+      return this.$t('report.download.title', [this.report.id, this.report.urllist_name])
+    },
+  },
   methods: {
-    make_downloadlink: function (report_id, filetype) {
+    make_downloadlink(report_id, filetype) {
       return `${import.meta.env.VITE_VUE_APP_DJANGO_PATH}/api/v1/reports/${report_id}/spreadsheets/${filetype}`
     },
   }

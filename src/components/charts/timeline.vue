@@ -1,33 +1,19 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <template>
   <div>
-    <h2>{{ $t("chart.timeline.title") }}</h2>
-    <p>{{ $t("chart.timeline.intro") }}</p>
-
-    <b-tabs content-class="mt-3">
-      <b-tab :title='$t("chart.timeline.graph")' active>
-        <time-line-chart
-            :timeline_data="timeline_data"
-            :table="timelineTable"
-            :highlight_report_ids="highlight_report_ids"
-            :title='$t("chart.timeline.title")'
-            :x_axis_label='$t("chart.timeline.x_axis_label")'
-            :y_axis_label='$t("chart.timeline.y_axis_label")'
-            :accessibility_text='$t("chart.timeline.accessibility_text")'
-        />
-      </b-tab>
-
-      <b-tab :title='$t("chart.timeline.table")'>
-        <download-data :data="data_from_graph" :fields="table_fields"></download-data>
-        <b-table striped hover small :items="data_from_graph" :fields="table_fields">
-          <template #table-caption>{{ $t("chart.timeline.title") }}</template>
-          <template #cell(value)="data">
-            {{ data.value }}%
-          </template>
-        </b-table>
-      </b-tab>
-
-    </b-tabs>
+    <div class="d-flex align-items-center justify-content-between gap-2">
+      <h2 class="m-0">{{ $t('chart.timeline.title') }}</h2>
+      <DownloadData :data="data_from_graph" :fields="table_fields" />
+    </div>
+    <TimeLineChart
+      :timeline_data="timeline_data"
+      :table="timelineTable"
+      :highlight_report_ids="highlight_report_ids"
+      :title="$t('chart.timeline.title')"
+      :x_axis_label="$t('chart.timeline.x_axis_label')"
+      :y_axis_label="$t('chart.timeline.y_axis_label')"
+      :accessibility_text="$t('chart.timeline.accessibility_text')"
+    />
   </div>
 </template>
 
@@ -40,9 +26,6 @@ export default {
   name: 'ReportTimeline',
   components: {TimeLineChart, DownloadData},
 
-  mounted() {
-    this.get_timeline();
-  },
   props: {
     urllist_ids: {type: Array, required: true},
     highlight_report_ids: {type: Array, required: false},
@@ -50,21 +33,24 @@ export default {
   },
 
   data() {
-    return {
-      timeline_data: [],
-
-      table_fields: [
-        {key: 'series', label: this.$t("chart.timeline.series"), sortable: true},
-        {key: 'date', label: this.$t("chart.timeline.x_axis_label"), sortable: true},
-        {key: 'value', label: this.$t("chart.timeline.y_axis_label"), sortable: true},
-        {key: 'report', label: this.$t("chart.timeline.report"), sortable: true},
-      ]
-    }
+    return {timeline_data: []}
   },
 
   computed: {
+    timelinePath() {
+      return `/api/v1/urllists/${this.urllist_ids}/timeline-graph/${this.report_type}`
+    },
+    table_fields() {
+      return [
+        {key: 'series', label: this.$t('chart.timeline.series')},
+        {key: 'date', label: this.$t('chart.timeline.x_axis_label')},
+        {key: 'value', label: this.$t('chart.timeline.y_axis_label')},
+        {key: 'report', label: this.$t('chart.timeline.report')},
+      ]
+    },
     timelineTable() {
       return {
+        caption: this.$t('chart.timeline.title'),
         headers: this.table_fields.map(field => field.label),
         rows: this.data_from_graph.map(row => [row.series, row.date, row.value + '%', row.report]),
       }
@@ -80,19 +66,12 @@ export default {
   },
 
   watch: {
-    urllist_ids() {
-      this.get_timeline();
-    },
-    highlight_report_ids() {
-      this.get_timeline();
-    }
-  },
-
-  methods: {
-    get_timeline() {
-      http.get(`/api/v1/urllists/${this.urllist_ids}/timeline-graph/${this.report_type}`).then(data => {
-        this.timeline_data = data.data;
-      });
+    timelinePath: {
+      immediate: true,
+      async handler(path) {
+        const {data} = await http.get(path)
+        if (path === this.timelinePath) this.timeline_data = data
+      },
     },
   },
 }

@@ -2388,10 +2388,14 @@
 			"xlsx": "Microsoft Excel (xlsx)"
 		},
 		"header": {
+			"change_report": "Skift sammenligningsrapport nr. {0}",
+			"compare_with": "Sammenlign med en anden rapport",
 			"compared_to": "Sammenlignet med",
 			"data_from": "Data fra",
 			"number_of_domains": "Antal domæner",
 			"only_graphs": "Viser kun tidslinjen og graferne, fordi der er valgt mere end to rapporter.",
+			"remove_report": "Fjern rapport nr. {0} fra sammenligningen",
+			"same_list_and_type": "Kun rapporter med samme domæneliste og scanningstype vises.",
 			"type_of_scan_performed": "Type af relation"
 		},
 		"improvement-regressions": {
@@ -2507,7 +2511,7 @@
 			"report": {
 				"empty_report": "Det ser ud til, at denne rapport er tom ... har du filtreret for meget?",
 				"hide_empty_domains": "Skjul domæner uden måleresultater",
-				"intro": "Denne tabel viser detaljerede resultater pr. kategori. Det er muligt at sammenligne denne rapport med en anden rapport. I så fald tilføjes fremskridtsindikatorer til den første rapport, hvor det er relevant. Domænerne i den anden rapport sammenlignes kun, de vises ikke.",
+				"intro": "Tabellen viser domæner fra rapport nr. {0}. Indikatorerne viser ændringer i forhold til rapport nr. {1}.",
 				"title": "Tabel med målinger",
 				"url_filter": "Filtrer på domæne...",
 				"zoom": {
@@ -2532,12 +2536,13 @@
 		},
 		"sharing_configuration": {
 			"and_password": " og adgangskode",
-			"change_link": "Nyt link",
-			"configure_password": "Konfigurer adgangskode (valgfrit)",
+			"change_link": "Forny link",
+			"configure_password": "Adgangskode (valgfri)",
 			"intro": "Delingsmuligheder for denne rapport:",
 			"not_shared": "Ikke delt",
-			"open": "Åben",
-			"password_description": "Når den er indtastet, skal seeren af en rapport indtaste denne adgangskode.",
+			"open": "Åbn",
+			"password_description": "Hvis du angiver en adgangskode, skal den bruges til at åbne rapporten.",
+			"refresh_hint": "Når du fornyer linket, virker det gamle link ikke længere.",
 			"remove_password": "Fjern adgangskode",
 			"response_no_report_found": "Kunne ikke finde rapporten.",
 			"response_shared": "Rapport delt",
@@ -2547,16 +2552,17 @@
 			"set_password": "Indstil adgangskode",
 			"share_to_anyone_with_url": "Del rapporten til alle med url'en",
 			"shared": "Fælles",
-			"shared_at_url": "Rapporten er delt på følgende url",
-			"stop_sharing": "Stop med at dele",
+			"shared_at_url": "Link til rapport",
+			"stop_sharing": "Stop deling",
 			"title": "{1} - Skift delingsindstillinger for rapport #{0}.",
-			"with_password": "med adgangskoden indstillet til",
-			"without_password": "uden en adgangskode."
+			"with_password": "Der kræves en adgangskode for at åbne rapporten.",
+			"without_password": "Alle med linket kan åbne rapporten."
 		},
 		"tag-filter": {
 			"apply": "Anvend",
 			"filter_by_tag": "-- filtrer efter etiket",
 			"reset": "Nulstil",
+			"filters": "Rapportfiltre",
 			"save-as-new-report": "Gem som ny rapport",
 			"tag_explanation": "Denne rapport understøtter etiketter. Etiketter kan bruges til at filtrere dataene i rapporten og oprette nye underrapporter baseret på de valgte tags. Filtreringen sker direkte i databasen, så det kan tage et stykke tid, før det vises. Hvis du vælger flere tags, betyder det, at de alle anvendes pr. domæne."
 		},

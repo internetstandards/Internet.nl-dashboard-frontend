@@ -2388,10 +2388,14 @@
 			"xlsx": "Microsoft Excel (xlsx)"
 		},
 		"header": {
+			"change_report": "Alterar o relatório de comparação n.º {0}",
+			"compare_with": "Comparar com outro relatório",
 			"compared_to": "Em comparação com",
 			"data_from": "Dados de",
 			"number_of_domains": "Número de domínios",
 			"only_graphs": "Só mostra a linha de tempo e os gráficos porque há mais de dois relatórios selecionados.",
+			"remove_report": "Remover o relatório n.º {0} da comparação",
+			"same_list_and_type": "Apenas são apresentados relatórios da mesma lista de domínios e do mesmo tipo de análise.",
 			"type_of_scan_performed": "Tipo de relação"
 		},
 		"improvement-regressions": {
@@ -2507,7 +2511,7 @@
 			"report": {
 				"empty_report": "Parece que este relatório está vazio... filtrou demasiado?",
 				"hide_empty_domains": "Ocultar domínios sem resultados de medição",
-				"intro": "Este quadro apresenta resultados pormenorizados por categoria. É possível comparar este relatório com um segundo relatório. Nesse caso, os indicadores de progresso são acrescentados ao primeiro relatório, quando aplicável. Os domínios do segundo relatório são apenas comparados, não apresentados.",
+				"intro": "A tabela mostra os domínios do relatório n.º {0}. Os indicadores de progresso comparam os resultados com os do relatório n.º {1}.",
 				"title": "Tabela de métricas",
 				"url_filter": "Filtro no domínio...",
 				"zoom": {
@@ -2532,12 +2536,13 @@
 		},
 		"sharing_configuration": {
 			"and_password": " e palavra-passe",
-			"change_link": "Nova ligação",
-			"configure_password": "Configurar a palavra-passe (opcional)",
+			"change_link": "Renovar ligação",
+			"configure_password": "Palavra-passe (opcional)",
 			"intro": "Opções de partilha para este relatório:",
 			"not_shared": "Não partilhado",
-			"open": "Aberto",
-			"password_description": "Quando introduzida, o visualizador de um relatório tem de introduzir esta palavra-passe.",
+			"open": "Abrir",
+			"password_description": "Se definir uma palavra-passe, será necessário introduzi-la para abrir o relatório.",
+			"refresh_hint": "Ao renovar a ligação, a anterior deixará de funcionar.",
 			"remove_password": "Remover a palavra-passe",
 			"response_no_report_found": "Não foi possível encontrar o relatório.",
 			"response_shared": "Relatório partilhado",
@@ -2547,16 +2552,17 @@
 			"set_password": "Definir palavra-passe",
 			"share_to_anyone_with_url": "Partilhar o relatório a qualquer pessoa com o url",
 			"shared": "Partilhado",
-			"shared_at_url": "O relatório é partilhado no seguinte endereço",
+			"shared_at_url": "Ligação do relatório",
 			"stop_sharing": "Parar de partilhar",
 			"title": "{1} - Alterar as opções de partilha do relatório #{0}",
-			"with_password": "com a palavra-passe definida para",
-			"without_password": "sem uma palavra-passe."
+			"with_password": "É necessária uma palavra-passe para abrir este relatório.",
+			"without_password": "Qualquer pessoa com a ligação pode abrir este relatório."
 		},
 		"tag-filter": {
 			"apply": "Aplicar",
 			"filter_by_tag": "-- filtrar por etiqueta",
 			"reset": "Reiniciar",
+			"filters": "Filtros do relatório",
 			"save-as-new-report": "Guardar como novo relatório",
 			"tag_explanation": "Este relatório suporta etiquetas. As etiquetas podem ser utilizadas para filtrar os dados no relatório e criar novos sub-relatórios com base nas etiquetas selecionadas. A filtragem ocorre diretamente na base de dados, pelo que pode demorar algum tempo até ser apresentada. A seleção de várias etiquetas significa que todas elas são aplicadas por domínio."
 		},

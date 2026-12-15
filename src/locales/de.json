@@ -2388,10 +2388,14 @@
 			"xlsx": "Microsoft Excel (xlsx)"
 		},
 		"header": {
+			"change_report": "Vergleichsbericht Nr. {0} ändern",
+			"compare_with": "Mit einem anderen Bericht vergleichen",
 			"compared_to": "Verglichen mit",
 			"data_from": "Daten von",
 			"number_of_domains": "Anzahl der Domänen",
 			"only_graphs": "Es werden nur die Zeitleiste und die Diagramme angezeigt, da mehr als zwei Berichte ausgewählt sind.",
+			"remove_report": "Bericht Nr. {0} aus dem Vergleich entfernen",
+			"same_list_and_type": "Nur Berichte zur selben Domainliste mit demselben Scan-Typ werden angezeigt.",
 			"type_of_scan_performed": "Art des Verhältnisses"
 		},
 		"improvement-regressions": {
@@ -2507,7 +2511,7 @@
 			"report": {
 				"empty_report": "Es sieht so aus, als ob dieser Bericht leer ist... haben Sie zu viel gefiltert?",
 				"hide_empty_domains": "Domains ohne Messergebnisse ausblenden",
-				"intro": "Diese Tabelle zeigt detaillierte Ergebnisse pro Kategorie. Es ist möglich, diesen Bericht mit einem zweiten Bericht zu vergleichen. In diesem Fall werden die Fortschrittsindikatoren dem ersten Bericht hinzugefügt, sofern zutreffend. Die Bereiche des zweiten Berichts werden nur verglichen, nicht angezeigt.",
+				"intro": "Die Tabelle zeigt die Domains aus Bericht Nr. {0}. Die Fortschrittsanzeigen vergleichen ihre Ergebnisse mit Bericht Nr. {1}.",
 				"title": "Tabelle der Metriken",
 				"url_filter": "Filter auf Domäne...",
 				"zoom": {
@@ -2532,12 +2536,13 @@
 		},
 		"sharing_configuration": {
 			"and_password": " und Passwort",
-			"change_link": "Neuer Link",
-			"configure_password": "Passwort konfigurieren (optional)",
+			"change_link": "Link erneuern",
+			"configure_password": "Passwort (optional)",
 			"intro": "Freigabeoptionen für diesen Bericht:",
 			"not_shared": "Nicht geteilt",
-			"open": "Öffnen Sie",
-			"password_description": "Bei der Eingabe muss der Betrachter eines Berichts dieses Passwort eingeben.",
+			"open": "Öffnen",
+			"password_description": "Wenn Sie ein Passwort festlegen, wird es zum Öffnen des Berichts benötigt.",
+			"refresh_hint": "Nach dem Erneuern funktioniert der alte Link nicht mehr.",
 			"remove_password": "Passwort entfernen",
 			"response_no_report_found": "Der Bericht konnte nicht gefunden werden.",
 			"response_shared": "Gemeinsamer Bericht",
@@ -2547,16 +2552,17 @@
 			"set_password": "Passwort festlegen",
 			"share_to_anyone_with_url": "Freigabe des Berichts an jeden mit der Url",
 			"shared": "Gemeinsame",
-			"shared_at_url": "Der Bericht ist unter der folgenden Adresse abrufbar",
-			"stop_sharing": "Stop Sharing",
+			"shared_at_url": "Berichtslink",
+			"stop_sharing": "Freigabe beenden",
 			"title": "{1} - Freigabeoptionen des Berichts ändern #{0}",
-			"with_password": "mit einem Passwort, das auf",
-			"without_password": "ohne ein Passwort."
+			"with_password": "Zum Öffnen dieses Berichts ist ein Passwort erforderlich.",
+			"without_password": "Alle mit dem Link können diesen Bericht öffnen."
 		},
 		"tag-filter": {
 			"apply": "Bewerbung",
 			"filter_by_tag": "-- Filter nach Bezeichnung",
 			"reset": "Zurücksetzen",
+			"filters": "Berichtsfilter",
 			"save-as-new-report": "Als neuen Bericht speichern",
 			"tag_explanation": "Dieser Bericht unterstützt Etiketten. Mit Hilfe von Beschriftungen können die Daten im Bericht gefiltert und neue Unterberichte auf der Grundlage der ausgewählten Tags erstellt werden. Die Filterung erfolgt direkt in der Datenbank, so dass es eine Weile dauern kann, bis der Bericht gerendert wird. Die Auswahl mehrerer Tags bedeutet, dass sie alle pro Bereich angewendet werden."
 		},

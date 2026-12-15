@@ -2,11 +2,17 @@
 <template>
   <b-alert v-if="hasResponse" :model-value="show || force_show"
            @update:model-value="show = $event" :variant="failed ? 'danger' : 'success'" dismissible>
-    <h2>{{ failed ? '❌' : '✅' }} {{ $t(`app.server-response.${failed ? 'error' : 'success'}`) }}</h2>
-    <p role="alert">{{ responseText }}</p>
+    <template v-if="compact">
+      <strong class="me-1">{{ $t(`app.server-response.${failed ? 'error' : 'success'}`) }}</strong>
+      {{ responseText }}
+    </template>
+    <template v-else>
+      <h2>{{ failed ? '❌' : '✅' }} {{ $t(`app.server-response.${failed ? 'error' : 'success'}`) }}</h2>
+      <p role="alert">{{ responseText }}</p>
+    </template>
   </b-alert>
 </template>
-<script>
+<script lang="ts">
 import {problemTranslationKey} from "@/apiProblems";
 
 export default {
@@ -35,6 +41,7 @@ export default {
     },
   },
   props: {
+    compact: Boolean,
     response: {type: Object, default: null},
     message: {type: String, default: ''},
     force_show: {type: Boolean, default: false},

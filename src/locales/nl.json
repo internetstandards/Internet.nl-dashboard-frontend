@@ -2389,10 +2389,14 @@
 			"xlsx": "Microsoft Excel (xlsx)"
 		},
 		"header": {
+			"change_report": "Vergelijkingsrapport #{0} wijzigen",
+			"compare_with": "Vergelijk met een ander rapport",
 			"compared_to": "Vergeleken met",
 			"data_from": "Rapportage van",
 			"number_of_domains": "Aantal domeinen",
 			"only_graphs": "Enkel de tijdlijn en grafieken worden getoond omdat er meer dan twee rapporten zijn geselecteerd.",
+			"remove_report": "Rapport #{0} uit de vergelijking verwijderen",
+			"same_list_and_type": "Je ziet alleen rapporten van dezelfde domeinlijst en hetzelfde scantype.",
 			"type_of_scan_performed": "Soort rapport"
 		},
 		"improvement-regressions": {
@@ -2508,7 +2512,7 @@
 			"report": {
 				"empty_report": "Geen meetgegevens gevonden, wordt er misschien teveel gefilterd?",
 				"hide_empty_domains": "Domeinen zonder meetresultaten verbergen",
-				"intro": "Deze tabel toont de details van het rapport. Het is mogelijk dit rapport te vergelijken met een vorig of ander rapport. Wanneer deze vergelijking wordt gemaakt, wordt bij de gegevens van het eerste rapport voortgangsindicatoren geplaats waar relevant. De domeinen van het tweede rapport worden alleen vergeleken, niet getoond.",
+				"intro": "De tabel toont de domeinen uit rapport #{0}. De voortgangsindicatoren vergelijken de resultaten met rapport #{1}.",
 				"title": "Meetwaardentabel",
 				"url_filter": "Filter op domein...",
 				"zoom": {
@@ -2533,12 +2537,13 @@
 		},
 		"sharing_configuration": {
 			"and_password": " en het wachtwoord",
-			"change_link": "Nieuwe link",
-			"configure_password": "Wachtwoord instellen (optioneel)",
+			"change_link": "Link vernieuwen",
+			"configure_password": "Wachtwoord (optioneel)",
 			"intro": "Deelopties voor dit rapport:",
 			"not_shared": "Niet gedeeld",
-			"open": "open",
-			"password_description": "Wanneer ingesteld moet de bezoeker ook een wachtwoord ingeven.",
+			"open": "Openen",
+			"password_description": "Als je een wachtwoord instelt, hebben lezers dit nodig om het rapport te openen.",
+			"refresh_hint": "Na het vernieuwen werkt de oude link niet meer.",
 			"remove_password": "Wachtwoord verwijderen",
 			"response_no_report_found": "Rapport kon niet worden gevonden.",
 			"response_shared": "Rapport is nu gedeeld",
@@ -2548,16 +2553,17 @@
 			"set_password": "Wachtwoord instellen",
 			"share_to_anyone_with_url": "Deel voor iedereen met de link ",
 			"shared": "Gedeeld",
-			"shared_at_url": "Rapport gedeeld op de volgende link",
+			"shared_at_url": "Rapportlink",
 			"stop_sharing": "Stop delen",
 			"title": "{1} - Delen van rapport #{0} instellen",
-			"with_password": "met het wachtwoord ",
-			"without_password": "zonder wachtwoord."
+			"with_password": "Lezers hebben een wachtwoord nodig om dit rapport te openen.",
+			"without_password": "Iedereen met de link kan dit rapport openen."
 		},
 		"tag-filter": {
 			"apply": "Toepassen",
 			"filter_by_tag": "-- filter op label",
 			"reset": "Ongedaan maken",
+			"filters": "Rapportfilters",
 			"save-as-new-report": "Opslaan als nieuw rapport",
 			"tag_explanation": "Dit rapport ondersteund label, hierop kan worden gefilterd. Dit gebeurd direct op de database, daardoor kan het even duren voordat het filter is toegepast. Meerdere labels selecteren betekent dat deze per domein allemaal worden gebruikt."
 		},

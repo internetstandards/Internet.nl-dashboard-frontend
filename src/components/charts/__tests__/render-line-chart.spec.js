@@ -52,6 +52,35 @@ describe('timeline reports', () => {
     chart.vm.$emit('chart-click', point)
     expect(wrapper.emitted('report-clicked')).toBeUndefined()
   })
+
+  it('keeps three adjacent comparisons labelled on a dense timeline in selection order', async () => {
+    const {wrapper, chart} = mountChart(false)
+    const data = Array.from({length: 24}, (_, index) => ({
+      date: `2026-01-${String(index + 1).padStart(2, '0')}`,
+      report: String(index + 1), average_internet_nl_score: 83.2,
+    }))
+    await wrapper.setProps({timeline_data: [{name: 'Mail', data}], highlight_report_ids: [24, 22, 23]})
+    for (const width of [340, 1000]) {
+      const [line] = chart.props('options')(width).series
+      const points = line.data.filter(point => point.selected)
+      expect(points.map(point => point.report)).toEqual(['22', '23', '24'])
+      expect(new Set(points.map(point => point.itemStyle.color)).size).toBe(3)
+      for (const point of points) {
+        expect(point.itemStyle.opacity).toBe(1)
+        expect(point.label.show).toBe(true)
+        expect(point.labelLine.show).toBe(true)
+        expect(line.label.formatter({data: point})).toContain('#' + point.report)
+        expect(line.label.formatter({data: point})).toContain('83.2%')
+      }
+      const layout = line.labelLayout({dataIndex: 23, rect: {x: width - 10, width: 15}, labelRect: {width: 100}})
+      expect(layout.moveOverlap).toBe('shiftX')
+      expect(layout.x + 50).toBeLessThanOrEqual(width)
+    }
+    await wrapper.setProps({highlight_report_ids: [24, 23]})
+    const [updated] = chart.props('options')(1000).series
+    expect(updated.data[21].itemStyle.opacity).toBe(0)
+    expect(updated.data[22].itemStyle.color).toBeDefined()
+  })
 })
 
 describe('admin trends', () => {

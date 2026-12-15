@@ -1,9 +1,12 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <template>
-  <b-button variant="warning" @click="download_data_as_csv">Download</b-button>
+  <b-button variant="outline-secondary" size="sm" class="do-not-print text-nowrap" @click="download_data_as_csv">
+    <i-bi-download aria-hidden="true" />
+    <span class="visually-hidden">{{ $t('domain.urllist.button.download') }}</span> CSV
+  </b-button>
 </template>
 
-<script>
+<script lang="ts">
 export default {
 name: "DownloadData",
   props: {

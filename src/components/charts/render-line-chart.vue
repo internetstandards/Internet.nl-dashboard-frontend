@@ -5,6 +5,7 @@
     :style="{height: typeof height === 'number' ? height + 'px' : height}"
     :options="options"
     :table="table"
+    :controls="table ? 'top' : undefined"
     :filename="title"
     :role="table ? 'group' : 'img'"
     :aria-label="title || accessibility_text"
@@ -15,6 +16,7 @@
 <script setup lang="ts">
 import type {PropType} from 'vue'
 import EChart from './EChart.vue'
+import {comparisonColors} from './reportColors'
 
 type ReportId = string | number
 type TimelineSeries = {
@@ -52,16 +54,18 @@ function reportTooltip(point) {
 function options(width: number) {
   const dates = new Set(props.timeline_data.flatMap(series => series.data.map(item => item.date)))
   const labels = [...dates].sort((a, b) => Date.parse(a) - Date.parse(b) || a.localeCompare(b))
-  const titleHeight = props.title ? 28 : 0
+  const highlighted = new Map((props.clickable_reports ? [] : props.highlight_report_ids)
+    .map((id, index) => [String(id), comparisonColors[index]]))
+  const compact = width < 410
+  const colors = ['#154273', '#e17000', '#39870c', '#731542', '#59585c', '#000']
   return {
-    color: ['#154273', '#e17000', '#39870c', '#731542', '#59585c', '#000'],
-    title: {
-      text: props.title, top: 0, left: width < 700 ? 0 : 'center',
-      textStyle: {fontSize: 14, width: width - (width < 700 ? 84 : 158), overflow: 'truncate'},
+    color: colors,
+    legend: {
+      show: props.show_legend, type: 'scroll', top: 6, left: 'center',
+      width: width - (props.table ? 168 : 0), icon: 'rect', itemHeight: 3,
     },
-    legend: {show: props.show_legend, type: 'scroll', top: titleHeight, left: 'center', icon: 'rect', itemHeight: 3},
     grid: {
-      top: titleHeight + (props.show_legend ? 30 : 0) + 35,
+      top: highlighted.size ? 104 : (props.show_legend ? 30 : 0) + 35,
       bottom: props.x_axis_label ? 46 : 10,
       left: props.y_axis_label ? 74 : 40,
       right: 24,
@@ -84,15 +88,36 @@ function options(width: number) {
       symbolSize: series.data.length === 1 ? [18, 6] : 12,
       cursor: props.clickable_reports ? 'pointer' : 'default',
       label: {
-        show: true, position: 'top', opacity: 1,
-        formatter: ({data}) => (data.selected ? '#' + data.report + ' · ' : '') + Math.round(data.value[1]) + '%',
+        show: !highlighted.size || labels.length * 45 < width, position: 'top', opacity: 1,
+        formatter: ({data}) => data.selected
+          ? '#' + data.report + (compact ? '\n' : ' · ') + Math.round(data.value[1] * 10) / 10 + '%'
+          : Math.round(data.value[1]) + '%',
       },
-      labelLayout: {hideOverlap: true},
-      data: series.data.map(item => ({
-        value: [item.date, item.average_internet_nl_score],
-        report: item.report, selected: props.highlight_report_ids.includes(item.report),
-        itemStyle: {opacity: series.data.length === 1 ? 1 : 0},
-      })),
+      labelLayout({dataIndex, rect, labelRect}) {
+        if (!highlighted.has(String(series.data[dataIndex].report))) return {hideOverlap: true}
+        // Reserve a row above the plot so adjacent labels never cover the selected points.
+        const inset = labelRect.width / 2 + 4
+        const x = Math.min(width - inset, Math.max(inset, rect.x + rect.width / 2))
+        return {x, y: compact ? 56 : 49, align: 'center', verticalAlign: 'middle', moveOverlap: 'shiftX'}
+      },
+      data: series.data.map(item => {
+        const color = highlighted.get(String(item.report))
+        const point = {
+          value: [item.date, item.average_internet_nl_score],
+          report: item.report, selected: !!color,
+        }
+        if (!color) return {...point, itemStyle: {opacity: series.data.length === 1 ? 1 : 0}}
+        return {
+          ...point, symbol: 'circle', symbolSize: compact ? 10 : 15,
+          itemStyle: {opacity: 1, color, borderColor: '#fff', borderWidth: 2},
+          label: {
+            show: true, backgroundColor: color, color: '#fff', fontWeight: 'bold',
+            padding: [5, 7], borderRadius: 6, borderColor: '#fff', borderWidth: 3,
+          },
+          // Start inside the label so a line at the chart edge exits below its own tag.
+          labelLine: {show: true, length2: compact ? -32 : -53, lineStyle: {color, width: 1.5}},
+        }
+      }),
     })),
   }
 }

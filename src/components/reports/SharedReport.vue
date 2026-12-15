@@ -30,9 +30,7 @@
         <ReportPasswords :reports="shallow_reports" @retry="retry"></ReportPasswords>
       </template>
       <template v-else>
-        <content-block>
-          <report-header :show_application_links="false" :reports="shallow_reports"/>
-        </content-block>
+        <report-header :show_application_links="false" :reports="shallow_reports"/>
 
         <ReportCharts :show_timeline="false" :reports="reports"/>
 
@@ -54,7 +52,7 @@
   </div>
 </template>
 
-<script>
+<script lang="ts">
 import ReportCharts from './ReportCharts.vue'
 import ReportPasswords from './ReportPasswords.vue'
 import report_mixin from './report_mixin.vue'
