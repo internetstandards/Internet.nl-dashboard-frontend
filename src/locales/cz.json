@@ -2395,7 +2395,6 @@
 			"number_of_domains": "Počet domén",
 			"only_graphs": "Zobrazuje pouze časovou osu a grafy, protože jsou vybrány více než dvě sestavy.",
 			"remove_report": "Odebrat zprávu č. {0} z porovnání",
-			"same_list_and_type": "Zobrazují se pouze zprávy pro stejný seznam domén a stejný typ kontroly.",
 			"type_of_scan_performed": "Typ vztahu"
 		},
 		"improvement-regressions": {

@@ -56321,41 +56321,6 @@
 										</translations>
 									</concept_node>
 									<concept_node>
-										<name>same_list_and_type</name>
-										<description/>
-										<comment/>
-										<translations>
-											<translation>
-												<language>cs-CZ</language>
-												<approved>false</approved>
-											</translation>
-											<translation>
-												<language>da-DK</language>
-												<approved>false</approved>
-											</translation>
-											<translation>
-												<language>de-DE</language>
-												<approved>false</approved>
-											</translation>
-											<translation>
-												<language>en-US</language>
-												<approved>false</approved>
-											</translation>
-											<translation>
-												<language>fr-FR</language>
-												<approved>false</approved>
-											</translation>
-											<translation>
-												<language>nl-NL</language>
-												<approved>false</approved>
-											</translation>
-											<translation>
-												<language>pt-PT</language>
-												<approved>false</approved>
-											</translation>
-										</translations>
-									</concept_node>
-									<concept_node>
 										<name>type_of_scan_performed</name>
 										<description/>
 										<comment/>

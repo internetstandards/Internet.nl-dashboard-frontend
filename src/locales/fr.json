@@ -2395,7 +2395,6 @@
 			"number_of_domains": "Nombre de domaines",
 			"only_graphs": "Ne montre que la ligne du temps et les graphiques parce qu'il y a plus de deux rapports sélectionnés.",
 			"remove_report": "Retirer le rapport nº {0} de la comparaison",
-			"same_list_and_type": "Seuls les rapports de la même liste de domaines et du même type d’analyse sont affichés.",
 			"type_of_scan_performed": "Type de rapport"
 		},
 		"improvement-regressions": {

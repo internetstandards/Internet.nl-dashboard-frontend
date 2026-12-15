@@ -2396,7 +2396,6 @@
 			"number_of_domains": "Aantal domeinen",
 			"only_graphs": "Enkel de tijdlijn en grafieken worden getoond omdat er meer dan twee rapporten zijn geselecteerd.",
 			"remove_report": "Rapport #{0} uit de vergelijking verwijderen",
-			"same_list_and_type": "Je ziet alleen rapporten van dezelfde domeinlijst en hetzelfde scantype.",
 			"type_of_scan_performed": "Soort rapport"
 		},
 		"improvement-regressions": {

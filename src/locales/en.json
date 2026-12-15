@@ -2396,7 +2396,6 @@
 			"number_of_domains": "Number of domains",
 			"only_graphs": "Only showing the timeline and graphs because there are more than two reports selected.",
 			"remove_report": "Remove report #{0} from comparison",
-			"same_list_and_type": "Only reports from the same domain list and scan type are shown.",
 			"type_of_scan_performed": "Type of rapport"
 		},
 		"improvement-regressions": {

@@ -2395,7 +2395,6 @@
 			"number_of_domains": "Anzahl der Domänen",
 			"only_graphs": "Es werden nur die Zeitleiste und die Diagramme angezeigt, da mehr als zwei Berichte ausgewählt sind.",
 			"remove_report": "Bericht Nr. {0} aus dem Vergleich entfernen",
-			"same_list_and_type": "Nur Berichte zur selben Domainliste mit demselben Scan-Typ werden angezeigt.",
 			"type_of_scan_performed": "Art des Verhältnisses"
 		},
 		"improvement-regressions": {

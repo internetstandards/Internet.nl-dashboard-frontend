@@ -3,7 +3,6 @@
   <b-input-group class="do-not-print" :size="editing ? 'sm' : undefined">
     <b-form-select
       :id="editing ? undefined : 'compare-report'"
-      :aria-describedby="editing ? undefined : 'compare-hint'"
       :aria-label="editing ? $t('report.header.change_report', [report.id]) : undefined"
       :model-value="editing ? report.id : null" :disabled="!options.length"
       :options="options" @update:model-value="$emit('select', $event)"
@@ -47,10 +46,19 @@ export default {
     },
     options() {
       if (!this.recentReports || this.report.urllist_id == null) return []
-      return this.recentReports
+      const candidates = this.recentReports
         .filter(item => item.urllist_id === this.report.urllist_id && item.type === this.report.report_type
           && !this.selectedIds.includes(item.id))
-        .map(item => ({value: item.id, text: `${this.humanize_date(item.at_when)} · #${item.id}`}))
+        .map(item => ({item, date: parseISO(item.at_when)}))
+        .sort((a, b) => b.date.getTime() - a.date.getTime())
+
+      const groups = new Map()
+      for (const {item, date} of candidates) {
+        const year = date.getFullYear()
+        if (!groups.has(year)) groups.set(year, {label: String(year), options: []})
+        groups.get(year).options.push({value: item.id, text: `${this.humanize_date(item.at_when)} · #${item.id}`})
+      }
+      return [...groups.values()]
     },
   },
 }

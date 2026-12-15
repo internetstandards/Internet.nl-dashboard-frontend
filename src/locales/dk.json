@@ -2395,7 +2395,6 @@
 			"number_of_domains": "Antal domæner",
 			"only_graphs": "Viser kun tidslinjen og graferne, fordi der er valgt mere end to rapporter.",
 			"remove_report": "Fjern rapport nr. {0} fra sammenligningen",
-			"same_list_and_type": "Kun rapporter med samme domæneliste og scanningstype vises.",
 			"type_of_scan_performed": "Type af relation"
 		},
 		"improvement-regressions": {

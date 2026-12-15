@@ -34,12 +34,11 @@
         </template>
         <template #comparison>
           <div class="card w-100 bg-light do-not-print">
-            <div class="card-body d-flex flex-column justify-content-center gap-2">
+            <div class="card-body d-flex flex-column gap-2">
               <label for="compare-report" class="h5 mb-0">
                 <i-bi-arrow-left-right class="me-1" aria-hidden="true" />
                 {{ $t('report.header.compare_with') }}
               </label>
-              <div id="compare-hint" class="small text-body-secondary">{{ $t('report.header.same_list_and_type') }}</div>
               <ReportComparisonPicker
                 :report="shallow_reports[0]" :recent-reports="recent_reports" :selected-ids="report_ids"
                 @select="compare_with"
