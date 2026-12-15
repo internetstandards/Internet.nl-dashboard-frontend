@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+.donut-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  gap: 1rem;
+}
+
+.donut-layout__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 300px;
+  min-width: 0;
+  justify-self: center;
+  break-inside: avoid;
+}

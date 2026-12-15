@@ -1,7 +1,7 @@
 <template>
-  <div v-if="available_tags.length > 0">
-
-    <small>{{ $t("report.tag-filter.tag_explanation" )}}</small>
+  <details v-if="available_tags.length" class="mt-2">
+    <summary class="text-primary">{{ $t('report.tag-filter.filters') }}</summary>
+    <small class="d-block my-2">{{ $t("report.tag-filter.tag_explanation" )}}</small>
 
     <loading :loading="loading"/>
 
@@ -73,10 +73,10 @@
 
     <server-response :response="server_response" class="mt-2"></server-response>
 
-  </div>
+  </details>
 </template>
 
-<script>
+<script lang="ts">
 import {requestError} from "@/requestError";
 import http from "@/httpclient";
 import Tag from "@/components/domains/domain/tag.vue";

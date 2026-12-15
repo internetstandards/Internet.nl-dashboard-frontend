@@ -2388,10 +2388,13 @@
 			"xlsx": "Microsoft Excel (xlsx)"
 		},
 		"header": {
+			"change_report": "Changer le rapport de comparaison nº {0}",
+			"compare_with": "Comparer avec un autre rapport",
 			"compared_to": "Par rapport à",
 			"data_from": "Données de",
 			"number_of_domains": "Nombre de domaines",
 			"only_graphs": "Ne montre que la ligne du temps et les graphiques parce qu'il y a plus de deux rapports sélectionnés.",
+			"remove_report": "Retirer le rapport nº {0} de la comparaison",
 			"type_of_scan_performed": "Type de rapport"
 		},
 		"improvement-regressions": {
@@ -2506,7 +2509,8 @@
 			},
 			"report": {
 				"empty_report": "Il semble que ce rapport soit vide... avez-vous trop filtré ?",
-				"intro": "Ce tableau présente les résultats détaillés par catégorie. Il est possible de comparer ce rapport à un second rapport. Dans ce cas, les indicateurs de progrès sont ajoutés au premier rapport, le cas échéant. Les domaines du second rapport sont seulement comparés, ils ne sont pas affichés.",
+				"hide_empty_domains": "Masquer les domaines sans résultats de mesure",
+				"intro": "Le tableau présente les domaines du rapport nº {0}. Les indicateurs de progression comparent leurs résultats à ceux du rapport nº {1}.",
 				"title": "Tableau des métriques",
 				"url_filter": "Filtre sur le domaine...",
 				"zoom": {
@@ -2531,12 +2535,13 @@
 		},
 		"sharing_configuration": {
 			"and_password": " et le mot de passe",
-			"change_link": "Nouveau lien",
-			"configure_password": "Configurer le mot de passe (optionnel)",
+			"change_link": "Renouveler le lien",
+			"configure_password": "Mot de passe (facultatif)",
 			"intro": "Options de partage pour ce rapport :",
 			"not_shared": "Non partagé",
 			"open": "Ouvrir",
-			"password_description": "Lorsqu'il est saisi, le spectateur d'un rapport doit entrer ce mot de passe.",
+			"password_description": "Si vous définissez un mot de passe, il sera nécessaire pour ouvrir le rapport.",
+			"refresh_hint": "Le renouvellement du lien désactivera le lien précédent.",
 			"remove_password": "Supprimer le mot de passe",
 			"response_no_report_found": "Impossible de trouver le rapport.",
 			"response_shared": "Rapport partagé",
@@ -2546,16 +2551,17 @@
 			"set_password": "Définir le mot de passe",
 			"share_to_anyone_with_url": "Partager le rapport avec n'importe qui grâce à l'url",
 			"shared": "Partagé",
-			"shared_at_url": "Le rapport est partagé sur l'url suivante",
+			"shared_at_url": "Lien du rapport",
 			"stop_sharing": "Arrêter le partage",
 			"title": "{1} - Modifier les options de partage du rapport #{0}",
-			"with_password": "avec le mot de passe défini sur",
-			"without_password": "sans mot de passe."
+			"with_password": "Un mot de passe est nécessaire pour ouvrir ce rapport.",
+			"without_password": "Toute personne disposant du lien peut ouvrir ce rapport."
 		},
 		"tag-filter": {
 			"apply": "Appliquer",
 			"filter_by_tag": "-- filtre par étiquette",
 			"reset": "Remise à zéro",
+			"filters": "Filtres du rapport",
 			"save-as-new-report": "Sauvegarder comme nouveau rapport",
 			"tag_explanation": "Ce rapport prend en charge les étiquettes. Les étiquettes peuvent être utilisées pour filtrer les données du rapport et créer de nouveaux sous-rapports basés sur les balises sélectionnées. Le filtrage s'effectue directement dans la base de données, ce qui peut prendre un certain temps avant d'être rendu. La sélection de plusieurs étiquettes signifie qu'elles sont toutes appliquées par domaine."
 		},

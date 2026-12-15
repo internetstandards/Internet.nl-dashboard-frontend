@@ -2,7 +2,7 @@
 <template>
   <shared-report :requested_report_ids="requested_report_ids" v-if="requested_report_ids"/>
 </template>
-<script>
+<script lang="ts">
 
 import SharedReport from "@/components/reports/SharedReport.vue";
 export default {
@@ -13,9 +13,19 @@ export default {
     }
   },
   mounted() {
-    const router_params = this.$route.params;
-    // the route to this component can determine what is shown
-    this.requested_report_ids = [router_params.report, router_params.compare_with].filter(Boolean);
+    this.syncReportIds(this.$route)
+  },
+  watch: {
+    $route: 'syncReportIds',
+  },
+  methods: {
+    syncReportIds(route) {
+      if (route.name !== 'shared_report') return
+      const {report, compare_with} = route.params
+      if (this.requested_report_ids[0] !== report || this.requested_report_ids[1] !== compare_with) {
+        this.requested_report_ids = [report, compare_with].filter(Boolean)
+      }
+    },
   },
 }
 </script>

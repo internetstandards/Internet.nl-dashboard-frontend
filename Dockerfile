@@ -1,18 +1,13 @@
 # Build container to serve static content
-FROM node:20 AS build
-
-RUN corepack enable
-
-RUN mkdir /src
+FROM node:26 AS build
 WORKDIR /src
 
 # Build dependencies first to allow them to be cached in a docker layer
-ADD Makefile Makefile
-ADD package.json package.json
-ADD pnpm-lock.yaml pnpm-lock.yaml
+COPY Makefile package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN npm install --global "$(node -p 'require("./package.json").packageManager')"
 RUN make setup
 
-ADD . /src/
+COPY . /src/
 RUN make build
 
 # Copy all compiled content into simple http server container

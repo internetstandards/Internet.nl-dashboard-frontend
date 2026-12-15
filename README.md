@@ -1,11 +1,14 @@
 # dashboard_frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+The dashboard uses Vue 3 and Vite.
 
 ## Project Setup
 
+Use Node.js 26 and the pnpm version pinned in `package.json`. With Nix,
+run `nix develop` to enter the development shell.
+
 ```sh
-npm install
+make setup
 ```
 
 ### Compile and Hot-Reload for Development
@@ -14,7 +17,16 @@ npm install
 make run
 ```
 
-### Type-Check, Compile and Minify for Production
+To develop against the live API at `https://dashboard.internet.nl`, run
+
+```sh
+make run-internetnl
+```
+
+Open the `127.0.0.1` URL printed by Vite. Use a separate browser profile to keep
+live session cookies separate from other local apps. **Changes affect production data.**
+
+### Compile and Minify for Production
 
 ```sh
 make build
@@ -23,14 +35,33 @@ make build
 ### Run Unit Tests with [Vitest](https://vitest.dev/)
 
 ```sh
-npm run test:unit
+make test
 ```
 
 ### Lint with [ESLint](https://eslint.org/)
 
 ```sh
-npm run lint
+pnpm run lint
 ```
+
+### Measure page and report performance
+
+```sh
+pnpm exec playwright install --only-shell chromium
+pnpm run perf
+```
+
+This builds the deploy version and serves it locally. Chromium runs each page
+five times with a fresh browser context, 2× CPU slowdown and a 100 ms delay per
+mock API response. No backend or account is required. Compare medians on the
+same machine under similar load.
+
+The home page uses 68 public reports across four timelines. The signed-in
+report uses 500 domains. `rowsMs` measures navigation to the first table row,
+`fcpMs` and `lcpMs` measure first and largest contentful paint, and `filterMs`
+measures input to a single matching row, including the debounce delay. `jsKB`
+is the decoded JavaScript size in decimal kilobytes. The benchmark excludes
+real server latency, external analytics and production network conditions.
 
 
 

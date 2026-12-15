@@ -18,16 +18,18 @@
           {{ report_set.name }}
         </h5>
 
-        <time-line-chart
-          :timeline_data="report_set.timeline_data"
-          :highlight_report_ids="[]"
-          :y_axis_label="$t('chart.timeline.y_axis_label')"
-          :accessibility_text="$t('chart.timeline.accessibility_text')"
-          :show_legend="false"
-          :clickable_reports="true"
-          height="200px"
-          @report-clicked="open_report"
-        />
+        <div class="public-timeline">
+          <time-line-chart
+            :timeline_data="report_set.timeline_data"
+            :highlight_report_ids="[]"
+            :y_axis_label="$t('chart.timeline.y_axis_label')"
+            :accessibility_text="$t('chart.timeline.accessibility_text')"
+            :show_legend="false"
+            :clickable_reports="true"
+            height="100%"
+            @report-clicked="open_report"
+          />
+        </div>
 
         <b-table
           :items="report_set.reports"
@@ -41,17 +43,7 @@
           class="mt-3"
         >
           <template #cell(average_internet_nl_score)="data">
-            <donut
-              class="float-start"
-              :data="{score: data.value, rest: 100 - data.value}"
-              :show_number_in_center="false"
-              :axis="['score', 'rest']"
-              :tooltip="false"
-              :datalabels="false"
-              :height="25"
-              :width="25"
-              :elements="['donut']"
-            />
+            <ScoreRing class="float-start" :score="data.value" :size="25" />
             <div class="ps-4">&nbsp;{{ data.value }}%</div>
           </template>
 
@@ -99,14 +91,17 @@
 </template>
 
 <script lang="ts">
-import Donut from "@/components/charts/donut.vue";
-import TimeLineChart from "@/components/charts/render-line-chart.vue";
+import ScoreRing from "@/components/charts/ScoreRing.vue";
+import {defineAsyncComponent} from "vue";
 import ScanTypeIcon from "@/components/ScanTypeIcon.vue";
 import {RouterLink} from "vue-router";
 
 export default {
   name: "PublicReportsByList",
-  components: {Donut, RouterLink, ScanTypeIcon, TimeLineChart},
+  components: {
+    ScoreRing, RouterLink, ScanTypeIcon,
+    TimeLineChart: defineAsyncComponent(() => import("@/components/charts/render-line-chart.vue")),
+  },
 
   props: {
     reports: {type: Array, required: true},
@@ -116,7 +111,12 @@ export default {
     return {
       current_pages: new Map(),
       reports_per_page: 3,
-      fields: [
+    };
+  },
+
+  computed: {
+    fields() {
+      return [
         {
           key: "average_internet_nl_score",
           sortable: false,
@@ -137,11 +137,8 @@ export default {
           sortable: false,
           label: this.$t("public-reports.table.open"),
         },
-      ],
-    };
-  },
-
-  computed: {
+      ];
+    },
     report_groups() {
       const groups = new Map();
 
@@ -254,6 +251,9 @@ export default {
 </script>
 
 <style scoped>
+.public-timeline {
+  height: 200px;
+}
 
 h4 {
   font-size: 1.3em;

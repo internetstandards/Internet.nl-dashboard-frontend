@@ -151,9 +151,12 @@ describe('mutation flows', () => {
 
   it('reads report sharing fields from the resource representation', async () => {
     http.post.mockResolvedValue({status: 200, data: {is_publicly_shared: true, public_report_code: 'public-code'}})
-    const context = {report: {id: 8, public_share_code: ''}, response: {}, loading: false, $t: key => key}
+    const context = {report: {id: 8, public_share_code: ''}, password: 'example', response: {}, loading: false, $t: key => key}
     SharingConfiguration.methods.share.call(context)
+    expect(http.post).toHaveBeenCalledWith('/api/v1/reports/8/share', {public_share_code: 'example'})
+    expect(context.report.public_share_code).toBe('')
     await flushPromises()
+    expect(context.report.public_share_code).toBe('example')
     expect(context.report.public_report_code, 'Sharing data should be read without a nested envelope.').toBe('public-code')
     expect(context.report.is_publicly_shared, 'The report should reflect the persisted sharing state.').toBe(true)
   })

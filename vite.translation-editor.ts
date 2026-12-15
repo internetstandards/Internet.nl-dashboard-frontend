@@ -6,7 +6,7 @@ import type { TLSSocket } from 'node:tls'
 import { fileURLToPath } from 'node:url'
 import { applyEdits, modify } from 'jsonc-parser'
 import type { Plugin } from 'vite'
-import { registerTranslationKey } from './vite.translation-metadata'
+import { registerTranslationKey } from './vite.translation-metadata.ts'
 
 const apiPath = '/__translation-editor/key'
 const loopbackAddresses = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1'])

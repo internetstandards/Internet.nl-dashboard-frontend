@@ -35,10 +35,6 @@
   background-color: #5897FB !important;
 }
 
-.w-87 {
-  width: 87%
-}
-
 </style>
 <template>
   <div aria-live="polite">
@@ -49,11 +45,14 @@
         :options="filtered_recent_reports"
         label="label"
         :spinner="loading"
-        class="w-87"
+        class="w-50 flex-grow-1"
         :multiple="true"
         :selectable="() => selected_reports.length < 3"
     >
-      <slot name="no-options">{{ $t("report.report-selection.no_options") }}</slot>
+      <template #no-options>{{ $t("report.report-selection.no_options") }}</template>
+      <template #selected-option="option">
+        #{{ option.id }}<span class="d-none d-md-inline ms-1">· {{ humanize_date_date_only(option.at_when) }}</span>
+      </template>
       <template v-slot:option="option">
         <div class="rowline d-block">
           <div class="d-inline-block col-1">{{ option.id }}</div>
@@ -70,20 +69,27 @@
     </v-select>
 
 
-    <b-button class="lastbutton" variant="warning" role="link" @click="get_recent_reports()">🔁 {{ $t("report.report-selection.reload_list") }}</b-button>
+    <b-button class="lastbutton" variant="warning" :aria-label="$t('report.report-selection.reload_list')" @click="get_recent_reports()">
+      <i-bi-arrow-repeat aria-hidden="true" />
+      <span class="d-none d-md-inline ms-1">{{ $t('report.report-selection.reload_list') }}</span>
+    </b-button>
 
     </b-input-group>
+    <server-response v-if="load_error" :response="load_error" />
 
-    <br>
-    <report-tag-filter :urllist_id="this.selected_reports[0].urllist_id" v-if="this.selected_reports.length > 0" @tags_applied="$emit('tags_applied')"/>
+    <report-tag-filter
+      v-if="selected_reports.length" :key="selected_reports[0].id"
+      :urllist_id="selected_reports[0].urllist_id" @tags_applied="$emit('tags_applied')"
+    />
 
     <!-- The dropdown with recent reports is updated automatically when scans finish. But if that page
      had never loaded, this is a fallback that still tries to get the recent report every ten minutes. -->
     <autorefresh :visible="false" :callback="get_recent_reports" :refresh_per_seconds="600" />
   </div>
 </template>
-<script>
+<script lang="ts">
 import http from "@/httpclient";
+import {requestError} from '@/requestError'
 import ReportTagFilter from "@/components/reports/ReportTagFilter.vue";
 import ScanTypeIcon from "@/components/ScanTypeIcon.vue";
 import vSelect from 'vue-select';
@@ -92,6 +98,7 @@ import { dashboardStore } from '@/dashboardStore'
 import {reportIdsFromRoute, routeForReportIds, sameReportIds} from '@/components/reports/reportRoutes'
 
 export default {
+  emits: ['reports-loaded', 'tags_applied'],
   components: {ScanTypeIcon, ReportTagFilter, vSelect, autorefresh},
   /**
    * Manipulates the following globals:
@@ -106,6 +113,7 @@ export default {
       store: dashboardStore(),
 
       loading: false,
+      load_error: null,
 
       // List of all available reports for selection. These reports are fetched on load or on change of length of the
       // amount of finished reports.
@@ -139,6 +147,11 @@ export default {
         data.forEach(o => {o.label = `#${o.id} - ${o.list_name} - type: ${o.type} - from: ${this.humanize_date(o.at_when)}`});
         this.available_recent_reports = this.filtered_recent_reports = data;
         this.match_with_environment(this.$route);
+        this.load_error = null
+      }).catch(error => {
+        this.load_error = requestError(error)
+      }).finally(() => {
+        this.$emit('reports-loaded', this.available_recent_reports)
         this.loading = false;
       });
     },

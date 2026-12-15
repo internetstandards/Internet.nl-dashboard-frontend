@@ -20,7 +20,7 @@
     </template>
 
     <template #cell(average_internet_nl_score)="data">
-      <donut class="float-start" :data="{'score': data.value, 'rest': 100-data.value}" :show_number_in_center="false" :axis="['score', 'rest']" :tooltip="false" :datalabels="false" :height='25' :width='25' :elements="['donut']" />
+      <ScoreRing class="float-start" :score="data.value" :size="25" />
       <div class="ml-2 pl-4">&nbsp;{{data.value}}%</div>
     </template>
 
@@ -44,11 +44,11 @@
 </style>
 
 <script>
-import Donut from "@/components/charts/donut.vue";
+import ScoreRing from "@/components/charts/ScoreRing.vue";
 import ScanTypeIcon from "@/components/ScanTypeIcon.vue";
 
 export default {
-  components: {ScanTypeIcon, Donut},
+  components: {ScanTypeIcon, ScoreRing},
 
   props: {
     reports: {type: Array, required: true},

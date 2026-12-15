@@ -18,10 +18,9 @@
 
 import http from "@/httpclient";
 import PublicReportsByList from "@/components/home/PublicReportsByList.vue";
-import PublicReportsTable from "@/components/home/PublicReportsTable.vue";
 
 export default {
-  components: {PublicReportsByList, PublicReportsTable},
+  components: {PublicReportsByList},
   data() {
     return {
       reports: [],

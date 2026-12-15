@@ -1,323 +1,124 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <template>
-  <div class="timeline-chart" :style="{height: chart_height}">
-    <line-chart :data="testData" :height="canvas_height" :options="options">
-      <p>{{ accessibility_text }}</p>
-    </line-chart>
-  </div>
+  <EChart
+    class="timeline-chart"
+    :style="{height: typeof height === 'number' ? height + 'px' : height}"
+    :options="options"
+    :table="table"
+    :controls="table ? 'top' : undefined"
+    :filename="title"
+    :role="table ? 'group' : 'img'"
+    :aria-label="title || accessibility_text"
+    @chart-click="openReport"
+  />
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
+import type {PropType} from 'vue'
+import EChart from './EChart.vue'
+import {comparisonColors} from './reportColors'
 
-
-import {computed, defineComponent, ref} from 'vue';
-import {Line as LineChart} from 'vue-chartjs';
-import ChartDataLabels from 'chartjs-plugin-datalabels';
-import {
-  CategoryScale,
-  Chart as ChartJS,
-  Legend,
-  LinearScale,
-  LineElement,
-  PointElement,
-  Title,
-  Tooltip,
-} from 'chart.js';
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-  ChartDataLabels,
-);
-
-export default defineComponent({
-  components: {LineChart},
-  emits: ['graph-data-updated', 'report-clicked'],
-
-  props: {
-    timeline_data: {type: Array, required: true},
-    highlight_report_ids: {type: Array, required: false, default: () => []},
-    title: {type: String, required: false, default: ""},
-    x_axis_label: {type: String, required: false, default: ""},
-    y_axis_label: {type: String, required: false, default: ""},
-    accessibility_text: {type: String, required: false, default: ""},
-    show_legend: {type: Boolean, required: false, default: true},
-    clickable_reports: {type: Boolean, required: false, default: false},
-    height: {
-      type: [Number, String],
-      required: false,
-      default: "300px",
-      validator: (value) => {
-        if (typeof value === "number") {
-          return Number.isFinite(value) && value > 0;
-        }
-
-        return /^\d+(\.\d+)?px$/.test(value) && Number.parseFloat(value) > 0;
-      },
-    },
-  },
-
-  setup(props, {emit}) {
-    const chartRef = ref();
-    const chart_height = computed(() => {
-      return typeof props.height === "number" ? `${props.height}px` : props.height;
-    });
-    const canvas_height = computed(() => {
-      return typeof props.height === "number" ? props.height : Number.parseFloat(props.height);
-    });
-
-    const point_at_event = (event, chart) => {
-      const native_event = event.native ?? event;
-      return chart.getElementsAtEventForMode(
-        native_event,
-        'nearest',
-        {intersect: true},
-        true,
-      )[0];
-    };
-
-    const tooltip_at_event = (event, chart) => {
-      const tooltip = chart.tooltip;
-      if (!tooltip || tooltip.opacity === 0) {
-        return undefined;
-      }
-
-      const is_inside_tooltip = event.x >= tooltip.x
-        && event.x <= tooltip.x + tooltip.width
-        && event.y >= tooltip.y
-        && event.y <= tooltip.y + tooltip.height;
-
-      if (!is_inside_tooltip) {
-        return undefined;
-      }
-
-      return tooltip.getActiveElements()[0];
-    };
-
-    const report_at_event = (event, chart) => {
-      const active_element = point_at_event(event, chart) ?? tooltip_at_event(event, chart);
-      if (!active_element) {
-        return undefined;
-      }
-
-      return chart.data.datasets[active_element.datasetIndex]
-        ?.data[active_element.index]
-        ?.report;
-    };
-
-    const my_labels = computed(() => {
-        const dates = new Set();
-        props.timeline_data.forEach((item) => {
-          for (let i = 0; i < item.data.length; i++) {
-            dates.add(item.data[i].date);
-          }
-        });
-
-        return Array.from(dates).sort((left, right) => {
-          const left_timestamp = Date.parse(left);
-          const right_timestamp = Date.parse(right);
-
-          if (Number.isNaN(left_timestamp) || Number.isNaN(right_timestamp)) {
-            return left.localeCompare(right);
-          }
-
-          return left_timestamp - right_timestamp;
-        });
-    })
-
-    const my_datasets = computed(() => {
-      /*
-      [
-        {
-          "id": 3,
-          "name": "testsites",
-          "data": [
-            {
-              "date": "2020-01-07",
-              "urls": 3,
-              "average_internet_nl_score": 87.33
-            },
-            {
-              "date": "2020-01-07",
-              "urls": 3,
-              "average_internet_nl_score": 87.33
-            },
-            {
-              "date": "2020-01-07",
-              "urls": 3,
-              "average_internet_nl_score": 87.33
-            }
-          ]
-        },
-      */
-
-      const color_scheme = [
-          {background: 'rgba(21, 66, 115, 1)', border: 'rgba(21, 66, 115, 1)'},
-          {background: 'rgba(225, 112, 0, 1)', border: 'rgba(225, 112, 0, 1)'},
-          {background: 'rgba(57, 135, 12, 1)', border: 'rgba(57, 135, 12, 1)'},
-          {background: 'rgba(115, 21, 66, 1)', border: 'rgba(115, 21, 66, 1)'},
-          {background: 'rgb(89, 88, 92)', border: 'rgb(89, 88, 92)'},
-          {background: 'rgb(0, 0, 0)', border: 'rgba(0, 0, 0, 1)'},
-      ];
-
-      const datasets = [];
-        let colorset = 0;
-        props.timeline_data.forEach((item) => {
-
-          const line_data = [];
-          item.data.forEach((item_data) => {
-            line_data.push({
-              x: item_data.date,
-              y: item_data.average_internet_nl_score,
-              z: item_data.urls,
-              is_selected: props.highlight_report_ids.includes(item_data.report),
-              report: item_data.report
-            })
-          });
-
-          const line_dataset =
-              {
-                // Each report has their own set of dates and such, there will be many gaps.
-                spanGaps: true,
-                label: item.name,
-                data: line_data,
-                // backgrounds do not work with multiple sets, only lines.
-                fill: false,
-                backgroundColor: color_scheme[colorset].background,
-                borderColor: color_scheme[colorset].background,
-                borderWidth: 3,
-                lineTension: 0,
-              };
-
-          colorset += 1;
-          datasets.push(line_dataset);
-        });
-
-        emit('graph-data-updated', datasets)
-        return datasets;
-    })
-
-    const options = computed(() => ({
-
-      plugins: {
-        legend: {
-          display: props.show_legend,
-        },
-        datalabels: {
-          color: '#262626',
-          // setting this to true will look very ugly on the long run. See
-          // https://github.com/internetstandards/Internet.nl-dashboard/issues/471
-          display: 'auto',
-          clamp: true, // always shows the number, also when the number 100%
-          anchor: 'end', // show the number at the top of the bar.
-          align: 'end', // shows the value outside of the bar,
-          // format as a percentage
-          formatter: function (value) {
-            if (value.is_selected) {
-              return `#${value.report}\n${Math.round(value.y)}%`;
-            } else {
-              // https://github.com/internetstandards/Internet.nl-dashboard/issues/37
-              return Math.round(value.y) + '%';
-            }
-          }
-        },
-        tooltip: {
-          mode: 'index',
-          intersect: false,
-          callbacks: {
-            // https://www.chartjs.org/docs/latest/configuration/tooltip.html#label-callback
-            label: function (context) {
-              let label = context.dataset.label || '';
-
-              if (label)
-                label += ': ';
-
-              label += Math.round(context.parsed.y * 100) / 100;
-              return label + "%";
-            }
-          },
-          // add the Z axis to the data, is harder, so (n) is unclear...
-        },
-        title: {
-          display: props.title.length > 0,
-          text: props.title
-        },
-      },
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: false,
-      onHover: (event, _active_elements, chart) => {
-        const report = props.clickable_reports ? report_at_event(event, chart) : undefined;
-        chart.canvas.style.cursor = report ? 'pointer' : 'default';
-      },
-      onClick: (event, _active_elements, chart) => {
-        if (!props.clickable_reports) {
-          return;
-        }
-
-        const report = report_at_event(event, chart);
-        if (report) {
-          emit('report-clicked', report);
-        }
-      },
-      hover: {
-        mode: 'index',
-        intersect: false
-      },
-      scales: {
-        x: {
-          // adapters: {
-          //   date: nl
-          // },
-          // type: 'time',
-          // time: {
-          //   display: true,
-          //   unit: 'month',
-          //   tooltipFormat: 'dd'
-          // },
-          title: {
-            display: props.x_axis_label.length > 0 ,
-            text: props.x_axis_label,
-          }
-        },
-        y: {
-          stacked: false,
-          min: 0,
-          max: 100,
-          ticks: {
-            padding: 20,
-            stepSize: 10,
-            callback: function (label) {
-              return label + '%';
-            }
-          },
-          title: {
-            display: props.y_axis_label.length > 0,
-            text: props.y_axis_label,
-          },
-        }
-      }
-    }))
-
-    const testData = computed(() => ({
-      datasets: my_datasets.value,
-      labels: my_labels.value,
-      options
-    }));
-
-    return {testData, chartRef, options, chart_height, canvas_height};
-  },
-})
-</script>
-
-<style scoped>
-.timeline-chart {
-  position: relative;
-  width: 100%;
+type ReportId = string | number
+type TimelineSeries = {
+  name: string
+  data: {date: string, report: ReportId, average_internet_nl_score: number}[]
 }
-</style>
+
+const props = defineProps({
+  timeline_data: {type: Array as PropType<TimelineSeries[]>, required: true},
+  highlight_report_ids: {type: Array as PropType<ReportId[]>, default: () => []},
+  title: String,
+  table: Object,
+  x_axis_label: String,
+  y_axis_label: String,
+  accessibility_text: String,
+  show_legend: {type: Boolean, default: true},
+  clickable_reports: Boolean,
+  height: {type: [Number, String], default: '300px'},
+})
+const emit = defineEmits(['report-clicked'])
+
+function openReport({data}) {
+  if (props.clickable_reports && data?.report) emit('report-clicked', data.report)
+}
+
+function reportTooltip(point) {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.className = 'btn btn-link p-0'
+  button.textContent = point.value[0] + ' · ' + point.seriesName + ' ' + point.value[1] + '%'
+  button.onclick = () => openReport(point)
+  return button
+}
+
+function options(width: number) {
+  const dates = new Set(props.timeline_data.flatMap(series => series.data.map(item => item.date)))
+  const labels = [...dates].sort((a, b) => Date.parse(a) - Date.parse(b) || a.localeCompare(b))
+  const highlighted = new Map((props.clickable_reports ? [] : props.highlight_report_ids)
+    .map((id, index) => [String(id), comparisonColors[index]]))
+  const compact = width < 410
+  const colors = ['#154273', '#e17000', '#39870c', '#731542', '#59585c', '#000']
+  return {
+    color: colors,
+    legend: {
+      show: props.show_legend, type: 'scroll', top: 6, left: 'center',
+      width: width - (props.table ? 168 : 0), icon: 'rect', itemHeight: 3,
+    },
+    grid: {
+      top: highlighted.size ? 104 : (props.show_legend ? 30 : 0) + 35,
+      bottom: props.x_axis_label ? 46 : 10,
+      left: props.y_axis_label ? 74 : 40,
+      right: 24,
+    },
+    tooltip: props.clickable_reports
+      ? {trigger: 'item', enterable: true, confine: true, formatter: reportTooltip}
+      : {trigger: 'axis', confine: true, valueFormatter: value => value + '%'},
+    xAxis: {
+      type: 'category', data: labels, name: props.x_axis_label,
+      nameLocation: 'middle', nameGap: 30, axisLabel: {hideOverlap: true},
+    },
+    yAxis: {
+      type: 'value', min: 0, max: 100, splitNumber: 5, axisLabel: {formatter: '{value}%'},
+      name: props.y_axis_label, nameLocation: 'middle', nameGap: 52,
+    },
+    series: props.timeline_data.map(series => ({
+      type: 'line', name: series.name, connectNulls: true, smooth: 0.35, smoothMonotone: 'x',
+      // ECharts attaches labels, tooltips and report clicks to the symbols. Keep their hit areas.
+      showAllSymbol: true, symbol: 'rect', emphasis: {scale: false},
+      symbolSize: series.data.length === 1 ? [18, 6] : 12,
+      cursor: props.clickable_reports ? 'pointer' : 'default',
+      label: {
+        show: !highlighted.size || labels.length * 45 < width, position: 'top', opacity: 1,
+        formatter: ({data}) => data.selected
+          ? '#' + data.report + (compact ? '\n' : ' · ') + Math.round(data.value[1] * 10) / 10 + '%'
+          : Math.round(data.value[1]) + '%',
+      },
+      labelLayout({dataIndex, rect, labelRect}) {
+        if (!highlighted.has(String(series.data[dataIndex].report))) return {hideOverlap: true}
+        // Reserve a row above the plot so adjacent labels never cover the selected points.
+        const inset = labelRect.width / 2 + 4
+        const x = Math.min(width - inset, Math.max(inset, rect.x + rect.width / 2))
+        return {x, y: compact ? 56 : 49, align: 'center', verticalAlign: 'middle', moveOverlap: 'shiftX'}
+      },
+      data: series.data.map(item => {
+        const color = highlighted.get(String(item.report))
+        const point = {
+          value: [item.date, item.average_internet_nl_score],
+          report: item.report, selected: !!color,
+        }
+        if (!color) return {...point, itemStyle: {opacity: series.data.length === 1 ? 1 : 0}}
+        return {
+          ...point, symbol: 'circle', symbolSize: compact ? 10 : 15,
+          itemStyle: {opacity: 1, color, borderColor: '#fff', borderWidth: 2},
+          label: {
+            show: true, backgroundColor: color, color: '#fff', fontWeight: 'bold',
+            padding: [5, 7], borderRadius: 6, borderColor: '#fff', borderWidth: 3,
+          },
+          // Start inside the label so a line at the chart edge exits below its own tag.
+          labelLine: {show: true, length2: compact ? -32 : -53, lineStyle: {color, width: 1.5}},
+        }
+      }),
+    })),
+  }
+}
+</script>

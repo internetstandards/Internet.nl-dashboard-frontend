@@ -10,14 +10,18 @@ lint:
 audit:
 	pnpm audit
 
-test:
-	# TODO
+test: setup
+	pnpm run test:unit --run
 
-node_modules/.modules.yaml: package.json pnpm-lock.yaml
+node_modules/.modules.yaml: package.json pnpm-lock.yaml pnpm-workspace.yaml
 	pnpm install --frozen-lockfile
 
 run: setup
 	pnpm run dev --host 0.0.0.0
+
+run-internetnl: setup
+	@echo "Using the live Internet.nl dashboard. Changes affect production data."
+	VITE_VUE_APP_DJANGO_PATH= INTERNETNL_API=https://dashboard.internet.nl pnpm run dev --host 127.0.0.1
 
 # This option takes the env.deploy file and applies it during build.
 build: setup

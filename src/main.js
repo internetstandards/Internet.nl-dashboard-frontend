@@ -2,11 +2,11 @@ import '@/assets/css/styles.scss';
 
 import App from './App.vue'
 import {createApp} from 'vue'
-import {createPinia, mapState} from 'pinia'
+import {createPinia} from 'pinia'
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import VueMatomo from 'vue-matomo'
 import matomoConfig from './matomoConfig.js'
-import i18n from './i18n'
+import i18n, {activateLocale, dateLocales} from './i18n'
 import router from './router/router.js'
 import ContentBlock from '@/components/ContentBlock.vue'
 import loading from '@/components/loading.vue'
@@ -15,36 +15,29 @@ import {dashboardStore} from '@/dashboardStore'
 import {allauthStore} from '@/allauthStore'
 import {installAuthChangeRedirector} from '@/allauth/redirects'
 
+import {parseISO} from 'date-fns/parseISO'
+import {formatDistanceToNow} from 'date-fns/formatDistanceToNow'
+import {format} from 'date-fns/format'
+import {formatDuration} from 'date-fns/formatDuration'
+import {intervalToDuration} from 'date-fns/intervalToDuration'
+import {add} from 'date-fns/add'
+
 const app = createApp(App)
 app.config.globalProperties.$baseUrl = import.meta.env.VITE_VUE_APP_DJANGO_PATH;
 const pinia = createPinia()
 pinia.use(piniaPluginPersistedstate)
 app.use(pinia)
-app.use(VueMatomo, matomoConfig)
+// Vite can expose the UMD module with its plugin under the default export.
+app.use(VueMatomo.default ?? VueMatomo, matomoConfig)
 app.component('content-block', ContentBlock)
 app.component('loading', loading)
 app.component('server-response', server_response)
-
-
-
-import {parseISO, formatDistanceToNow, format, formatDuration, intervalToDuration, add} from 'date-fns'
-import {enGB, nl, pt, de, fr, da, cs} from 'date-fns/locale'
-
+app.config.globalProperties.dateLocales = dateLocales
 
 // todo: mixins are not recommended in vue3, but composables are. But i don't want to include the same file everywhere.
 // https://vuejs.org/guide/reusability/composables
 app.mixin(
   {
-    beforeMount: function () {
-      // translate everything based on the user preference in this browser, stored with persisted state.
-      this.$i18n.locale = this.locale;
-    },
-    computed: {
-      dateLocales: function () {
-        return {nl: nl, en: enGB, fr: fr, de: de, pt: pt, dk: da, cz: cs}
-      },
-      ...mapState(dashboardStore, ['locale']),
-    },
     methods: {
       copy_json_value: function (obj) {
         // currently only copies simple types, should be replaced with structuredClone if more is needed
@@ -64,7 +57,7 @@ app.mixin(
         return format(parseISO(date), 'PPP', {locale: this.dateLocales[this.$i18n.locale]});
       },
       humanize_relative_date: function (date) {
-        return formatDistanceToNow(parseISO(date), {addSuffix: true, locale: this.dateLocales[this.locale]})
+        return formatDistanceToNow(parseISO(date), {addSuffix: true, locale: this.dateLocales[this.$i18n.locale]})
       },
       humanize_duration: function (duration_in_milliseconds) {
         return formatDuration(
@@ -88,9 +81,11 @@ app.mixin(
 const authStore = allauthStore()
 let sessionCheck
 
-authStore.bootstrap().catch(error => {
+const sessionReady = authStore.bootstrap().catch(error => {
   console.error('Unable to bootstrap allauth configuration/session.', error)
-}).then(async () => {
+})
+
+Promise.all([sessionReady, activateLocale(dashboardStore().locale)]).then(async () => {
   router.beforeEach(async to => {
     if (to.fullPath.startsWith('/#')) {
       window.location = to.fullPath.substring(2)

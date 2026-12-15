@@ -30,9 +30,7 @@
         <ReportPasswords :reports="shallow_reports" @retry="retry"></ReportPasswords>
       </template>
       <template v-else>
-        <content-block>
-          <report-header :show_application_links="false" :reports="shallow_reports"/>
-        </content-block>
+        <report-header :show_application_links="false" :reports="shallow_reports"/>
 
         <ReportCharts :show_timeline="false" :reports="reports"/>
 
@@ -42,8 +40,11 @@
           class="start-on-new-page"
           :full-width="metrics_full_width"
         >
-          <ReportTableWidthToggle v-model="metrics_full_width" />
-          <ReportTableVirtualList :reports="reports" :load_comparison_with_current="false"/>
+          <ReportMetricsTable :reports="reports" :load_comparison_with_current="false">
+            <template #actions>
+              <ReportTableWidthToggle v-model="metrics_full_width" />
+            </template>
+          </ReportMetricsTable>
         </content-block>
       </template>
     </div>
@@ -51,20 +52,20 @@
   </div>
 </template>
 
-<script>
+<script lang="ts">
 import ReportCharts from './ReportCharts.vue'
 import ReportPasswords from './ReportPasswords.vue'
 import report_mixin from './report_mixin.vue'
 import report_mixin_2 from './report_mixin_2.vue'
 import ReportHeader from './ReportHeader.vue'
-import ReportTableVirtualList from "@/components/reports/ReportTableVirtualList.vue";
+import ReportMetricsTable from "@/components/reports/ReportMetricsTable.vue";
 import ReportTableWidthToggle from '@/components/reports/ReportTableWidthToggle.vue'
 
 
 export default {
   components: {
     ReportTableWidthToggle,
-    ReportTableVirtualList,
+    ReportMetricsTable,
     ReportCharts,
     ReportPasswords,
     ReportHeader,

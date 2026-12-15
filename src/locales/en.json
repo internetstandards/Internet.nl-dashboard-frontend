@@ -2389,10 +2389,13 @@
 			"xlsx": "Microsoft Excel (xlsx)"
 		},
 		"header": {
+			"change_report": "Change comparison report #{0}",
+			"compare_with": "Compare with another report",
 			"compared_to": "Compared to",
 			"data_from": "Data from",
 			"number_of_domains": "Number of domains",
 			"only_graphs": "Only showing the timeline and graphs because there are more than two reports selected.",
+			"remove_report": "Remove report #{0} from comparison",
 			"type_of_scan_performed": "Type of rapport"
 		},
 		"improvement-regressions": {
@@ -2507,7 +2510,8 @@
 			},
 			"report": {
 				"empty_report": "It looks like this report is empty... did you filter too much?",
-				"intro": "This table shows detailed results per category. It is possible to compare this report to a second report. In that case, progress indicators are added to the first report where applicable. The domains of the second report are only compared, not displayed.",
+				"hide_empty_domains": "Hide domains without metric results",
+				"intro": "The table shows domains from report #{0}. Progress indicators compare their results with report #{1}.",
 				"title": "Metrics table",
 				"url_filter": "Filter on domain...",
 				"zoom": {
@@ -2532,12 +2536,13 @@
 		},
 		"sharing_configuration": {
 			"and_password": " and password",
-			"change_link": "New link",
-			"configure_password": "Configure password (optional)",
+			"change_link": "Refresh link",
+			"configure_password": "Password (optional)",
 			"intro": "Sharing options for this report:",
 			"not_shared": "Not Shared",
-			"open": "open",
-			"password_description": "When entered, the viewer of a report has to enter this password.",
+			"open": "Open",
+			"password_description": "If you set a password, viewers will need it to open the report.",
+			"refresh_hint": "Refreshing the link will disable the previous one.",
 			"remove_password": "Remove password",
 			"response_no_report_found": "Could not find report.",
 			"response_shared": "Report shared",
@@ -2545,18 +2550,19 @@
 			"response_updated_report_code": "Report link updated",
 			"response_updated_share_code": "Password updated",
 			"set_password": "Set password",
-			"share_to_anyone_with_url": "Share report to anyone with the url",
+			"share_to_anyone_with_url": "Share with anyone who has the link",
 			"shared": "Shared",
-			"shared_at_url": "The report is shared on the following url",
-			"stop_sharing": "Stop Sharing",
+			"shared_at_url": "Report link",
+			"stop_sharing": "Stop sharing",
 			"title": "{1} - Change sharing options of report #{0}",
-			"with_password": "with the password set to",
-			"without_password": "without a password."
+			"with_password": "Viewers need a password to open this report.",
+			"without_password": "Anyone with the link can open this report."
 		},
 		"tag-filter": {
 			"apply": "Apply",
 			"filter_by_tag": "-- filter by label",
 			"reset": "Reset",
+			"filters": "Report filters",
 			"save-as-new-report": "Save as new report",
 			"tag_explanation": "This report supports labels. Labels can be used to filter the data in the report and create new sub-reports based on the selected tags. Filtering happens directly on the database, so this may take a while before it's rendered. Selecting multiple tags means that they are all applied per domain."
 		},
